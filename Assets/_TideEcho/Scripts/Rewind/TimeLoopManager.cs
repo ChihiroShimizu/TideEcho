@@ -22,6 +22,10 @@ namespace TideEcho
         public Vector3 dockSpawnPosition = Vector3.zero;
         public Transform player;
 
+        [Header("回溯起点（有 AreaManager 时使用）")]
+        public string rewindAreaId = "harbor";
+        public string rewindSpawnId = "dock";
+
         [Header("剧情节点")]
         public string rewindNodeId = "REWIND_TEST";
         public string permanentSealNodeId = "BAD_END_C_ETERNAL_SUMMER";
@@ -201,7 +205,11 @@ namespace TideEcho
             string label = string.IsNullOrEmpty(reason) ? "回溯" : reason;
             game.Notebook?.AddEntry("第 " + state.loopIndex + " 周目开始：" + label);
 
-            if (player != null)
+            if (AreaManager.Instance != null && AreaManager.Instance.PlaceAt(rewindAreaId, rewindSpawnId))
+            {
+                // 已由 AreaManager 传送并切换镜头范围
+            }
+            else if (player != null)
             {
                 var guard = player.GetComponent<WalkableGuard>();
                 if (guard != null) guard.Teleport(dockSpawnPosition);

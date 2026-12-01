@@ -1,0 +1,163 @@
+using System.Collections;
+using UnityEngine;
+
+namespace TideEcho
+{
+    /// <summary>
+    /// 管理场景里的所有 MapArea：区域切换（淡出 → 传送 → 切换镜头范围 → 淡入）、回溯时回到起点。
+    /// </summary>
+    public class AreaManager : MonoBehaviour
+    {
+        public static AreaManager Instance { get; private set; }
+        public static bool IsTransitioning { get; private set; }
+
+        public MapArea[] areas;
+        public string startAreaId = "harbor";
+        public string startSpawnId = "dock";
+
+        [Header("References")]
+        public Transform player;
+        public CameraFollow2D cameraFollow;
+        public CanvasGroup fader;
+
+        [Header("Transition")]
+        public float fadeSeconds = 0.25f;
+        [Tooltip("到达新区域后，在这段时间内忽略出口，避免刚到就被送回去。")]
+        public float arrivalCooldown = 0.5f;
+
+        public MapArea CurrentArea { get; private set; }
+
+        private float _ignoreExitsUntil;
+
+        private void Awake()
+        {
+            Instance = this;
+            if (areas == null || areas.Length == 0) areas = GetComponentsInChildren<MapArea>(true);
+            if (fader != null)
+            {
+                fader.alpha = 0f;
+                fader.blocksRaycasts = false;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            IsTransitioning = false;
+        }
+
+        private void Start()
+        {
+            MapArea area = player != null ? FindAreaContaining(player.position) : null;
+            if (area == null) area = GetArea(startAreaId);
+            if (area != null) ApplyArea(area, true);
+        }
+
+        public MapArea GetArea(string areaId)
+        {
+            if (areas == null) return null;
+            foreach (var area in areas)
+            {
+                if (area != null && area.areaId == areaId) return area;
+            }
+            return null;
+        }
+
+        public MapArea FindAreaContaining(Vector2 worldPoint)
+        {
+            if (areas == null) return null;
+            foreach (var area in areas)
+            {
+                if (area != null && area.Contains(worldPoint)) return area;
+            }
+            return null;
+        }
+
+        /// <summary>走进出口时调用：带淡入淡出的区域切换。</summary>
+        public void Travel(string areaId, string spawnId)
+        {
+            if (IsTransitioning || Time.time < _ignoreExitsUntil) return;
+            if (DialogueManager.IsDialogueActive) return;
+            if (GetArea(areaId) == null)
+            {
+                Debug.LogWarning("[Tide Echo][Area] 找不到区域：" + areaId);
+                return;
+            }
+            StartCoroutine(TravelRoutine(areaId, spawnId));
+        }
+
+        private IEnumerator TravelRoutine(string areaId, string spawnId)
+        {
+            IsTransitioning = true;
+            yield return Fade(1f);
+            PlaceAt(areaId, spawnId);
+            yield return null;
+            yield return Fade(0f);
+            IsTransitioning = false;
+        }
+
+        /// <summary>立即把玩家放到指定区域的出生点（回溯、读档、剧情传送用）。</summary>
+        public bool PlaceAt(string areaId, string spawnId)
+        {
+            var area = GetArea(areaId);
+            if (area == null)
+            {
+                Debug.LogWarning("[Tide Echo][Area] 找不到区域：" + areaId);
+                return false;
+            }
+
+            var spawn = area.FindSpawn(spawnId);
+            Vector3 position = spawn != null ? spawn.transform.position : area.GetCameraBounds().center;
+
+            if (player != null)
+            {
+                var guard = player.GetComponent<WalkableGuard>();
+                if (guard != null) guard.Teleport(position);
+                else player.position = new Vector3(position.x, position.y, player.position.z);
+            }
+
+            ApplyArea(area, true);
+            _ignoreExitsUntil = Time.time + arrivalCooldown;
+            return true;
+        }
+
+        private void ApplyArea(MapArea area, bool snapCamera)
+        {
+            CurrentArea = area;
+
+            if (cameraFollow != null)
+            {
+                var cam = cameraFollow.GetComponent<Camera>();
+                if (cam != null && area.cameraSize > 0f) cam.orthographicSize = area.cameraSize;
+                cameraFollow.SetBounds(area.GetCameraBounds());
+                if (snapCamera) cameraFollow.SnapToTarget();
+            }
+
+            var game = TideEchoGame.Instance;
+            if (game != null)
+            {
+                game.State.loop.locationLabel = area.displayName;
+                game.RefreshHud();
+            }
+        }
+
+        private IEnumerator Fade(float target)
+        {
+            if (fader == null) yield break;
+
+            fader.blocksRaycasts = true;
+            float start = fader.alpha;
+            float elapsed = 0f;
+            float duration = Mathf.Max(0.01f, fadeSeconds);
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                fader.alpha = Mathf.Lerp(start, target, elapsed / duration);
+                yield return null;
+            }
+
+            fader.alpha = target;
+            fader.blocksRaycasts = target > 0.01f;
+        }
+    }
+}

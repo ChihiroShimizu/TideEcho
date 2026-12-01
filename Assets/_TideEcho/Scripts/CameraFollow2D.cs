@@ -48,6 +48,15 @@ namespace TideEcho
             return min > max ? boundsCenter.y : Mathf.Clamp(y, min, max);
         }
 
+        /// <summary>立即把镜头放到目标位置（区域切换、回溯后使用，避免镜头从远处滑过来）。</summary>
+        public void SnapToTarget()
+        {
+            if (target == null) return;
+            if (_camera == null) _camera = GetComponent<Camera>();
+            Vector3 p = target.position;
+            transform.position = new Vector3(ClampX(p.x), ClampY(p.y), transform.position.z);
+        }
+
         public void SetBounds(Bounds bounds)
         {
             boundsCenter = bounds.center;

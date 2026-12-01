@@ -1,0 +1,293 @@
+{
+  "note": "像素坐标以地图左上角为原点。由 Tools/MapAuthoring 生成，可直接手改后重新运行 Tide Echo/Map/Build Areas From Painted Maps。",
+  "areas": [
+    {
+      "id": "harbor",
+      "displayName": "星见岛码头",
+      "mapSprite": "Assets/_TideEcho/Art/Maps/02_harbor_day_map.png",
+      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/harbor_walkable.png",
+      "pixelsPerUnit": 40,
+      "cellPixels": 8,
+      "origin": [
+        0,
+        0
+      ],
+      "cameraSize": 5.0,
+      "spawns": [
+        {
+          "id": "dock",
+          "px": [
+            575,
+            1220
+          ]
+        },
+        {
+          "id": "north",
+          "px": [
+            560,
+            75
+          ]
+        },
+        {
+          "id": "east_path",
+          "px": [
+            980,
+            860
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "to_shop",
+          "rect": [
+            512,
+            0,
+            606,
+            20
+          ],
+          "targetArea": "shop",
+          "targetSpawn": "road_left"
+        }
+      ],
+      "npcs": [
+        {
+          "characterId": "wataru_nanase",
+          "px": [
+            380,
+            700
+          ]
+        },
+        {
+          "characterId": "renji_kuga",
+          "px": [
+            560,
+            170
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "dialogueNodeId": "GET_SHELL",
+          "px": [
+            585,
+            1110
+          ]
+        },
+        {
+          "dialogueNodeId": "DOCK_LOOK_AROUND",
+          "px": [
+            735,
+            1030
+          ]
+        },
+        {
+          "dialogueNodeId": "HARBOR_WET_FOOTPRINTS",
+          "px": [
+            577,
+            820
+          ]
+        },
+        {
+          "dialogueNodeId": "TIDE_GAUGE",
+          "px": [
+            690,
+            805
+          ]
+        },
+        {
+          "dialogueNodeId": "BREAKWATER_LAMP",
+          "px": [
+            290,
+            705
+          ]
+        },
+        {
+          "dialogueNodeId": "WAREHOUSE_DOOR",
+          "px": [
+            640,
+            300
+          ]
+        },
+        {
+          "dialogueNodeId": "KUGA_PATROL_NOTICE",
+          "px": [
+            585,
+            110
+          ]
+        },
+        {
+          "dialogueNodeId": "LIGHTHOUSE_BLOCKADE",
+          "px": [
+            400,
+            320
+          ]
+        },
+        {
+          "dialogueNodeId": "REWIND_TEST",
+          "px": [
+            460,
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "displayName": "七濑照相馆",
+      "mapSprite": "Assets/_TideEcho/Art/Maps/04_camera_shop_exterior_map.png",
+      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/shop_walkable.png",
+      "pixelsPerUnit": 75,
+      "cellPixels": 8,
+      "origin": [
+        100,
+        0
+      ],
+      "cameraSize": 4.0,
+      "spawns": [
+        {
+          "id": "road_left",
+          "px": [
+            60,
+            900
+          ]
+        },
+        {
+          "id": "door",
+          "px": [
+            640,
+            540
+          ]
+        },
+        {
+          "id": "alley_top",
+          "px": [
+            230,
+            60
+          ]
+        },
+        {
+          "id": "road_right",
+          "px": [
+            1030,
+            720
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "to_harbor",
+          "rect": [
+            0,
+            760,
+            18,
+            1045
+          ],
+          "targetArea": "harbor",
+          "targetSpawn": "north"
+        }
+      ],
+      "npcs": [
+        {
+          "characterId": "ruri_nanase",
+          "px": [
+            600,
+            530
+          ]
+        },
+        {
+          "characterId": "nagi_shiraishi",
+          "px": [
+            230,
+            330
+          ]
+        },
+        {
+          "characterId": "masago_mido",
+          "px": [
+            960,
+            700
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "dialogueNodeId": "S00_02_PHOTO_SHOP",
+          "px": [
+            640,
+            500
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_03_WATARU_PHOTO",
+          "px": [
+            500,
+            515
+          ]
+        },
+        {
+          "dialogueNodeId": "CAMERA_TUTORIAL",
+          "px": [
+            770,
+            525
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_04_DARKROOM_NEGATIVE",
+          "px": [
+            450,
+            570
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_05_DARKROOM_NOTE",
+          "px": [
+            820,
+            580
+          ]
+        },
+        {
+          "dialogueNodeId": "DEVELOPER_TRAY",
+          "px": [
+            360,
+            560
+          ]
+        },
+        {
+          "dialogueNodeId": "PHOTO_DRYING_RACK",
+          "px": [
+            890,
+            420
+          ]
+        },
+        {
+          "dialogueNodeId": "CLINIC_NOTICE",
+          "px": [
+            230,
+            200
+          ]
+        },
+        {
+          "dialogueNodeId": "CLINIC_MEDICINE_CABINET",
+          "px": [
+            230,
+            460
+          ]
+        },
+        {
+          "dialogueNodeId": "SHRINE_APPROACH_LOCKED",
+          "px": [
+            1000,
+            690
+          ]
+        },
+        {
+          "dialogueNodeId": "SHRINE_WATER_BASIN",
+          "px": [
+            900,
+            760
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -73,11 +73,12 @@ namespace TideEcho.EditorTools
             CreateCamera();
             var managers = CreateManagers();
             var player = CreatePlayer(managers);
-            CreateMap();
             CreateInteractables();
             CreateNpcSpawnManager();
             CreateCanvas(managers);
             ConnectReferences(managers, player);
+            // 地图改为美术底图 + 遮罩碰撞（Data/areas.json），旧的代码生成 Tile 地图（CreateMap）已停用。
+            TideEchoAreaBuilder.BuildAreas(false);
 
             string scenePath = Root + "/Scenes/Demo_TideEcho.unity";
             Directory.CreateDirectory(Path.GetDirectoryName(scenePath));
@@ -144,25 +145,8 @@ namespace TideEcho.EditorTools
 
         private static void RefreshHarborWalkableCollidersInternal(bool showDialog)
         {
-            foreach (var name in new[] { "Tilemap_ChapterOne_Harbor", "World_Boundary_Air_Walls", "World_Navigation_Blockers", "Map_Background_Harbor" })
-            {
-                var old = GameObject.Find(name);
-                if (old != null) UnityEngine.Object.DestroyImmediate(old);
-            }
-
-            CreateMap();
-            var player = UnityEngine.Object.FindObjectOfType<PlayerController2D>();
-            var cameraFollow = Camera.main != null ? Camera.main.GetComponent<CameraFollow2D>() : null;
-            if (cameraFollow != null && player != null)
-            {
-                cameraFollow.target = player.transform;
-                cameraFollow.SetBounds(_chapterOneMapBounds);
-            }
-            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-            if (showDialog)
-            {
-                EditorUtility.DisplayDialog("Tide Echo", "Chapter one Tilemap and collision bounds refreshed.\n\nSave the scene after checking the walls in Scene view.", "OK");
-            }
+            // 旧菜单保留入口，实际改为用美术地图重新搭建区域。
+            TideEchoAreaBuilder.BuildAreas(showDialog);
         }
 
         [MenuItem("Tide Echo/4. Refresh Scene Characters And Interactables")]
