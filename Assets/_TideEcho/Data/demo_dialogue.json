@@ -20,8 +20,8 @@
           "cameraTarget": "player",
           "setPosition": true,
           "position": {
-            "x": -26.4,
-            "y": -14.4,
+            "x": 0.8,
+            "y": -15.15,
             "z": 0.0
           },
           "face": "right",
@@ -34,8 +34,8 @@
           "cameraTarget": "player",
           "moveToPosition": true,
           "moveTo": {
-            "x": -25.4,
-            "y": -14.0,
+            "x": 0.8,
+            "y": -14.4,
             "z": 0.0
           },
           "moveSeconds": 0.8,
@@ -57,8 +57,8 @@
           "cameraTarget": "player",
           "moveToPosition": true,
           "moveTo": {
-            "x": -24.6,
-            "y": -13.65,
+            "x": 0.8,
+            "y": -13.4,
             "z": 0.0
           },
           "moveSeconds": 0.65,
@@ -73,8 +73,8 @@
           "cameraTarget": "player",
           "moveToPosition": true,
           "moveTo": {
-            "x": -24.0,
-            "y": -13.5,
+            "x": 0.8,
+            "y": -12.4,
             "z": 0.0
           },
           "moveSeconds": 0.55,

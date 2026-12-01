@@ -15,7 +15,7 @@ MonoBehaviour:
   pointPrefab: {fileID: 7442227175636438641, guid: 426eb07ffbec242c5978d47703fa1b92, type: 3}
   points:
   - displayName: "\u88C2\u7EB9\u8D1D\u58F3"
-    position: {x: -24, y: -15.5, z: 0}
+    position: {x: 1.05, y: -9.65, z: 0}
     dialogueNodeId: GET_SHELL
     evidenceId: anchor_shell
     notebookEntry: "\u83B7\u5F97\uFF1A\u88C2\u7EB9\u8D1D\u58F3\u3002\u5B83\u4F1A\u4F5C\u4E3A\u56DE\u6EAF\u951A\u70B9\u8BB0\u5F55\u5728\u9053\u5177\u680F\u3002"
@@ -24,7 +24,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u5019\u8239\u4EAD\u65F6\u523B\u8868"
-    position: {x: -16, y: -8.5, z: 0}
+    position: {x: 4.8, y: -7.65, z: 0}
     dialogueNodeId: DOCK_LOOK_AROUND
     evidenceId: dock_timetable
     notebookEntry: "\u7EBF\u7D22\uFF1A\u5019\u8239\u4EAD\u65F6\u523B\u8868\u505C\u5728
@@ -34,7 +34,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u6F6E\u6E7F\u811A\u5370"
-    position: {x: -5, y: -9.5, z: 0}
+    position: {x: 0.85, y: -2.4, z: 0}
     dialogueNodeId: HARBOR_WET_FOOTPRINTS
     evidenceId: wet_footprints
     notebookEntry: "\u7EBF\u7D22\uFF1A\u6F6E\u6E7F\u811A\u5370\u4ECE\u7801\u5934\u901A\u5411\u7167\u76F8\u9986\u3002"
@@ -43,7 +43,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u6D77\u5824\u65E7\u706F\u67F1"
-    position: {x: -22, y: -2.5, z: 0}
+    position: {x: -6.325, y: 0.475, z: 0}
     dialogueNodeId: BREAKWATER_LAMP
     evidenceId: breakwater_lamp
     notebookEntry: "\u7EBF\u7D22\uFF1A\u822A\u7684\u7167\u7247\u80CC\u666F\u91CC\u51FA\u73B0\u8FC7\u8FD9\u76CF\u65E7\u706F\u3002"
@@ -52,7 +52,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u6F6E\u4F4D\u5C3A"
-    position: {x: -12, y: -12.2, z: 0}
+    position: {x: 3.675, y: -2.025, z: 0}
     dialogueNodeId: TIDE_GAUGE
     evidenceId: tide_gauge
     notebookEntry: "\u7EBF\u7D22\uFF1A\u6F6E\u4F4D\u5C3A\u8BFB\u6570\u505C\u5728\u6EE1\u6F6E\u7EBF\u3002"
@@ -61,7 +61,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u65E7\u4ED3\u5E93\u95E8\u7F1D"
-    position: {x: -20, y: 3, z: 0}
+    position: {x: 2.425, y: 10.6, z: 0}
     dialogueNodeId: WAREHOUSE_DOOR
     evidenceId: warehouse_mark
     notebookEntry: "\u7EBF\u7D22\uFF1A\u65E7\u4ED3\u5E93\u95E8\u7F1D\u91CC\u6709\u672A\u5E72\u7684\u663E\u5F71\u6DB2\u75D5\u8FF9\u3002"
@@ -70,7 +70,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u7167\u76F8\u9986\u95E8\u53E3"
-    position: {x: 7, y: 2.2, z: 0}
+    position: {x: 101.293335, y: 2.9866667, z: 0}
     dialogueNodeId: S00_02_PHOTO_SHOP
     evidenceId: 
     notebookEntry: "\u5730\u70B9\uFF1A\u4E03\u6FD1\u5BB6\u7684\u65E7\u7167\u76F8\u9986\u3002"
@@ -79,7 +79,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u822A\u7684\u7167\u7247"
-    position: {x: 5.4, y: 0.8, z: 0}
+    position: {x: 99.42667, y: 2.7866666, z: 0}
     dialogueNodeId: S00_03_WATARU_PHOTO
     evidenceId: wataru_photo
     notebookEntry: "\u8BC1\u636E\uFF1A\u822A\u7684\u7167\u7247\u3002\u65E5\u671F\u662F\u6628\u5929\uFF0C\u7167\u7247\u91CC\u5374\u7AD9\u7740\u4E09\u5E74\u524D\u5931\u8E2A\u7684\u4EBA\u3002"
@@ -88,7 +88,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u65E7\u76F8\u673A"
-    position: {x: 8.9, y: 0.8, z: 0}
+    position: {x: 103.026665, y: 2.6533334, z: 0}
     dialogueNodeId: CAMERA_TUTORIAL
     evidenceId: old_camera
     notebookEntry: "\u83B7\u5F97\u9053\u5177\uFF1A\u65E7\u76F8\u673A\u3002\u53EF\u62CD\u6444\u56DE\u58F0\u6B8B\u7559\u3002"
@@ -97,7 +97,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u6697\u623F\u5E95\u7247"
-    position: {x: 10.7, y: 0.2, z: 0}
+    position: {x: 98.76, y: 2.0533333, z: 0}
     dialogueNodeId: S00_04_DARKROOM_NEGATIVE
     evidenceId: photo_negative
     notebookEntry: "\u8BC1\u636E\uFF1A\u5F02\u5E38\u5E95\u7247\u3002\u7F16\u53F7\u3001\u65E5\u671F\u548C\u7167\u7247\u5185\u5BB9\u4E92\u76F8\u77DB\u76FE\u3002"
@@ -106,7 +106,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u6697\u623F\u4FBF\u6761"
-    position: {x: 11.5, y: 2.3, z: 0}
+    position: {x: 103.69334, y: 1.92, z: 0}
     dialogueNodeId: S00_05_DARKROOM_NOTE
     evidenceId: darkroom_note
     notebookEntry: "\u4FBF\u6761\uFF1A\u6F6E\u949F\u54CD\u8D77\u524D\uFF0C\u522B\u8BA9\u76F8\u673A\u5BF9\u51C6\u6D77\u9762\u3002"
@@ -115,7 +115,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u663E\u5F71\u836F\u6C34\u69FD"
-    position: {x: 9.8, y: -1.2, z: 0}
+    position: {x: 97.56, y: 2.1866667, z: 0}
     dialogueNodeId: DEVELOPER_TRAY
     evidenceId: developer_tray
     notebookEntry: "\u7EBF\u7D22\uFF1A\u663E\u5F71\u6DB2\u8868\u9762\u6D6E\u7740\u50CF\u949F\u6446\u4E00\u6837\u7684\u767D\u7EBF\u3002"
@@ -124,7 +124,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u7167\u7247\u667E\u67B6"
-    position: {x: 4.4, y: 2.6, z: 0}
+    position: {x: 104.62666, y: 4.0533333, z: 0}
     dialogueNodeId: PHOTO_DRYING_RACK
     evidenceId: drying_photos
     notebookEntry: "\u7EBF\u7D22\uFF1A\u4E09\u5F20\u6D77\u5824\u7167\u7247\u663E\u5F71\u987A\u5E8F\u548C\u62CD\u6444\u65F6\u95F4\u76F8\u53CD\u3002"
@@ -133,7 +133,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u8BCA\u6240\u95E8\u524D\u8BB0\u5F55\u677F"
-    position: {x: -16, y: 3.2, z: 0}
+    position: {x: 95.82667, y: 6.9866667, z: 0}
     dialogueNodeId: CLINIC_NOTICE
     evidenceId: clinic_notice
     notebookEntry: "\u7EBF\u7D22\uFF1A\u8BCA\u6240\u8BB0\u5F55\u677F\u4E0A\u7684\u65F6\u95F4\u88AB\u6D82\u6539\u3002"
@@ -142,7 +142,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u8BCA\u6240\u836F\u67DC"
-    position: {x: -12.2, y: 1.8, z: 0}
+    position: {x: 95.82667, y: 3.52, z: 0}
     dialogueNodeId: CLINIC_MEDICINE_CABINET
     evidenceId: medicine_cabinet
     notebookEntry: "\u7EBF\u7D22\uFF1A\u836F\u67DC\u5C11\u4E86\u4E00\u5377\u7EF7\u5E26\uFF0C\u767B\u8BB0\u65F6\u95F4\u4E5F\u662F
@@ -152,7 +152,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u5DE1\u903B\u544A\u793A"
-    position: {x: 19.8, y: 14.4, z: 0}
+    position: {x: 1.05, y: 15.35, z: 0}
     dialogueNodeId: KUGA_PATROL_NOTICE
     evidenceId: patrol_notice
     notebookEntry: "\u7EBF\u7D22\uFF1A\u706F\u5854\u5C01\u9501\u7EBF\u6BCF\u5929
@@ -162,7 +162,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u795E\u793E\u53C2\u9053\u5165\u53E3"
-    position: {x: 12, y: 12.4, z: 0}
+    position: {x: 106.09333, y: 0.45333335, z: 0}
     dialogueNodeId: SHRINE_APPROACH_LOCKED
     evidenceId: shrine_gate
     notebookEntry: "\u7EBF\u7D22\uFF1A\u795E\u793E\u53C2\u9053\u88AB\u4E34\u65F6\u5C01\u9501\uFF0C\u6302\u7740\u6F6E\u796D\u524D\u591C\u7684\u7EF3\u7ED3\u3002"
@@ -171,7 +171,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u624B\u6C34\u820D\u6C34\u76D8"
-    position: {x: 15.2, y: 10.8, z: 0}
+    position: {x: 104.76, y: -0.48, z: 0}
     dialogueNodeId: SHRINE_WATER_BASIN
     evidenceId: water_basin
     notebookEntry: "\u7EBF\u7D22\uFF1A\u6C34\u76D8\u5012\u6620\u51FA\u706F\u5854\uFF0C\u800C\u4E0D\u662F\u73B0\u5728\u7684\u5929\u7A7A\u3002"
@@ -180,7 +180,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u706F\u5854\u5C01\u9501\u7EBF"
-    position: {x: 26, y: 15.2, z: 0}
+    position: {x: -3.575, y: 10.1, z: 0}
     dialogueNodeId: LIGHTHOUSE_BLOCKADE
     evidenceId: lighthouse_blockade
     notebookEntry: "\u76EE\u6807\uFF1A\u5BFB\u627E\u901A\u5F80\u706F\u5854\u7684\u94A5\u5319\u6216\u7ED5\u884C\u8DEF\u7EBF\u3002"
@@ -189,7 +189,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u624B\u52A8\u56DE\u6EAF\u6D4B\u8BD5\u70B9"
-    position: {x: -3, y: 12.3, z: 0}
+    position: {x: -2.075, y: 12.35, z: 0}
     dialogueNodeId: REWIND_TEST
     evidenceId: 
     notebookEntry: "\u6D4B\u8BD5\u56DE\u6EAF\uFF1A\u6F6E\u949F\u5F52\u96F6\uFF0C\u65F6\u95F4\u56DE\u5230\u7801\u5934\u3002"

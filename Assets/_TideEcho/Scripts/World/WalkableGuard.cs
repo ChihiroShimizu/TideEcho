@@ -60,6 +60,12 @@ namespace TideEcho
         public bool IsFeetInsideBlocker()
         {
             Vector2 feet = GetFeetPoint();
+
+            // 不在任何区域范围内（例如剧情用了旧地图的坐标）也视为不可站立。
+            var areas = AreaManager.Instance;
+            if (areas != null && areas.areas != null && areas.areas.Length > 0 && areas.FindAreaContaining(feet) == null)
+                return true;
+
             int count = Physics2D.OverlapPointNonAlloc(feet, _hits);
             for (int i = 0; i < count; i++)
             {
