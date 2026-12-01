@@ -4,7 +4,7 @@
       "id": "anchor_shell",
       "name": "裂纹贝壳",
       "type": "Anchor",
-      "description": "小时候璃送给澄人的护身符。裂痕像一条潮线。"
+      "description": "小时候璃送给澄人的护身符。三年前的某天裂开了，澄人不记得是怎么裂的。"
     },
     {
       "id": "old_camera",
@@ -128,6 +128,18 @@
       "name": "手水舍水盘",
       "type": "Clue",
       "description": "水盘倒映出灯塔，而不是现在的天空。"
+    },
+    {
+      "id": "clinic_recorder",
+      "name": "诊所录音笔",
+      "type": "Anchor",
+      "description": "白石佐和子 1996 年工作时用的录音笔，现由凪保管。能收到 1996 年的频段。"
+    },
+    {
+      "id": "police_badge",
+      "name": "旧警徽",
+      "type": "Anchor",
+      "description": "莲司当年没能用上的警徽。能感应灯塔下的旧门禁。"
     }
   ]
 }

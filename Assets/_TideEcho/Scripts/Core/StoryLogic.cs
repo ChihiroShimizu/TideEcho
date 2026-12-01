@@ -1,0 +1,162 @@
+using UnityEngine;
+
+namespace TideEcho
+{
+    /// <summary>
+    /// 对话 JSON 的条件判断与效果执行。
+    ///
+    /// 条件 op：">=" "<=" "==" "!=" ">" "<"（比较整数变量 key 与 value，省略 op 视为 ">="）
+    ///          "flag" "!flag"（旗标） "item" "!item"（持有道具） "anchored" "!anchored"（锚点物是否已锚定）
+    ///
+    /// 效果 op："add" "set"（整数变量） "flag" "clearFlag"（旗标，persistent=true 为跨周目）
+    ///          "item" "removeItem" "anchor"（锚定锚点物，key=道具 id）
+    ///          "notebook"（text=笔记内容） "seal"（key=剧情点 id，value=增量，默认 1）
+    ///          "time"（text="12 17:05"，即 8 月 12 日 17:05） "advance"（value=推进分钟）
+    ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
+    ///          "ending"（key=结局 id，记录已见结局）
+    /// </summary>
+    public static class StoryLogic
+    {
+        public static bool Check(DialogueCondition[] conditions)
+        {
+            if (conditions == null) return true;
+            foreach (var c in conditions)
+            {
+                if (c != null && !Check(c)) return false;
+            }
+            return true;
+        }
+
+        public static bool Check(DialogueCondition c)
+        {
+            var game = TideEchoGame.Instance;
+            if (game == null || c == null || string.IsNullOrEmpty(c.key)) return true;
+
+            var state = game.State;
+            var inventory = game.Inventory;
+            string op = string.IsNullOrEmpty(c.op) ? ">=" : c.op;
+
+            switch (op)
+            {
+                case "flag": return state.HasFlag(c.key);
+                case "!flag": return !state.HasFlag(c.key);
+                case "item": return inventory != null && inventory.HasItem(c.key);
+                case "!item": return inventory == null || !inventory.HasItem(c.key);
+                case "anchored": return state.IsAnchored(c.key);
+                case "!anchored": return !state.IsAnchored(c.key);
+            }
+
+            int v = state.GetInt(c.key);
+            switch (op)
+            {
+                case ">=": return v >= c.value;
+                case "<=": return v <= c.value;
+                case "==": return v == c.value;
+                case "!=": return v != c.value;
+                case ">": return v > c.value;
+                case "<": return v < c.value;
+                default:
+                    Debug.LogWarning("[Tide Echo] 未知条件 op：" + op);
+                    return false;
+            }
+        }
+
+        public static void Apply(DialogueEffect[] effects)
+        {
+            if (effects == null || effects.Length == 0) return;
+            var game = TideEchoGame.Instance;
+            if (game == null) return;
+
+            foreach (var e in effects)
+            {
+                if (e != null) Apply(e, game);
+            }
+
+            game.RefreshHud();
+        }
+
+        private static void Apply(DialogueEffect e, TideEchoGame game)
+        {
+            var state = game.State;
+            switch (e.op)
+            {
+                case "add":
+                    state.AddInt(e.key, e.value);
+                    if (e.key == StoryKeys.TideMark) game.TimeLoop?.CheckTideOverflow();
+                    break;
+                case "set":
+                    state.SetInt(e.key, e.value);
+                    if (e.key == StoryKeys.TideMark) game.TimeLoop?.CheckTideOverflow();
+                    break;
+                case "flag":
+                    state.SetFlag(e.key, true, e.persistent);
+                    break;
+                case "clearFlag":
+                    state.SetFlag(e.key, false);
+                    break;
+                case "item":
+                    game.Inventory?.AddItem(e.key);
+                    break;
+                case "removeItem":
+                    game.Inventory?.RemoveItem(e.key);
+                    break;
+                case "anchor":
+                    game.Inventory?.Anchor(e.key);
+                    break;
+                case "notebook":
+                    game.Notebook?.AddEntry(e.text);
+                    break;
+                case "seal":
+                    game.TimeLoop?.AddSealPoint(e.key, e.value <= 0 ? 1 : e.value);
+                    break;
+                case "time":
+                    if (TryParseTime(e.text, out int day, out int minute)) game.TimeLoop?.SetTime(day, minute);
+                    else Debug.LogWarning("[Tide Echo] time 效果格式应为 \"12 17:05\"：" + e.text);
+                    break;
+                case "advance":
+                    game.TimeLoop?.AdvanceMinutes(e.value);
+                    break;
+                case "location":
+                    state.loop.locationLabel = e.text;
+                    break;
+                case "rewind":
+                    game.TimeLoop?.TriggerRewind(e.text, ParseCause(e.key));
+                    break;
+                case "ending":
+                    if (!string.IsNullOrEmpty(e.key) && !state.persistent.endingsSeen.Contains(e.key))
+                        state.persistent.endingsSeen.Add(e.key);
+                    break;
+                default:
+                    Debug.LogWarning("[Tide Echo] 未知效果 op：" + e.op);
+                    break;
+            }
+        }
+
+        public static bool TryParseTime(string text, out int day, out int minuteOfDay)
+        {
+            day = LoopState.StartDay;
+            minuteOfDay = LoopState.StartMinute;
+            if (string.IsNullOrEmpty(text)) return false;
+
+            var parts = text.Trim().Split(' ');
+            if (parts.Length != 2 || !int.TryParse(parts[0], out day)) return false;
+
+            var hm = parts[1].Split(':');
+            if (hm.Length != 2 || !int.TryParse(hm[0], out int h) || !int.TryParse(hm[1], out int m)) return false;
+
+            minuteOfDay = h * 60 + m;
+            return true;
+        }
+
+        private static RewindCause ParseCause(string key)
+        {
+            switch (key)
+            {
+                case "Bell": return RewindCause.Bell;
+                case "Interruption": return RewindCause.Interruption;
+                case "BadEnd": return RewindCause.BadEnd;
+                default: return RewindCause.Debug;
+            }
+        }
+    }
+}

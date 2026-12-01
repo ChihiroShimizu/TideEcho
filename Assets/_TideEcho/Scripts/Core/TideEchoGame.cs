@@ -18,6 +18,10 @@ namespace TideEcho
         public bool playOpeningDialogueOnStart = true;
         public string openingDialogueNodeId = "S00_00_PROLOGUE";
 
+        [Header("Debug")]
+        public KeyCode quickSaveKey = KeyCode.F5;
+        public KeyCode quickLoadKey = KeyCode.F9;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -49,11 +53,18 @@ namespace TideEcho
             NpcSpawnManager.EnsureExists();
             InteractionSpawnManager.EnsureExists();
             InventoryPanelController.EnsureExists();
-            HUD.Refresh(State, Inventory, Notebook);
+            RefreshHud();
             if (playOpeningDialogueOnStart && !string.IsNullOrEmpty(openingDialogueNodeId))
             {
                 StartCoroutine(StartOpeningDialogueNextFrame());
             }
+        }
+
+        private void Update()
+        {
+            if (DialogueManager.IsDialogueActive) return;
+            if (Input.GetKeyDown(quickSaveKey)) SaveGame();
+            if (Input.GetKeyDown(quickLoadKey)) LoadGame();
         }
 
         private IEnumerator StartOpeningDialogueNextFrame()
@@ -63,47 +74,44 @@ namespace TideEcho
                 Dialogue?.StartNode(openingDialogueNodeId);
         }
 
+        /// <summary>旧版选项字段 trustDelta / tideDelta 的兼容入口：分别对应璃信任与潮痕。</summary>
         public void ApplyChoiceDelta(int trustDelta, int tideDelta)
         {
-            State.ruriTrust += trustDelta;
-            State.tideMark += tideDelta;
-            HUD.Refresh(State, Inventory, Notebook);
-        }
-    }
-
-    [System.Serializable]
-    public class GameState
-    {
-        public int loopIndex = 0;
-        public int tideMark = 0;
-
-        public int ruriTrust = 0;
-        public int nagiTrust = 0;
-        public int renjiTrust = 0;
-        public int masagoAlert = 0;
-        public int echoRuriHostility = 0;
-
-        public bool hasShellAnchor = false;
-        public bool hasOldCameraAnchor = false;
-        public bool hasRecorderAnchor = false;
-        public bool hasBadgeAnchor = false;
-        public bool hasLighthouseKeyAnchor = false;
-
-        public string currentTimeLabel = "8月12日 16:20";
-        public string currentLocationLabel = "星见岛码头";
-
-        public int AnchorCount
-        {
-            get
+            if (trustDelta != 0) State.AddInt(StoryKeys.RuriTrust, trustDelta);
+            if (tideDelta != 0)
             {
-                int count = 0;
-                if (hasShellAnchor) count++;
-                if (hasOldCameraAnchor) count++;
-                if (hasRecorderAnchor) count++;
-                if (hasBadgeAnchor) count++;
-                if (hasLighthouseKeyAnchor) count++;
-                return count;
+                State.AddInt(StoryKeys.TideMark, tideDelta);
+                TimeLoop?.CheckTideOverflow();
             }
+            RefreshHud();
+        }
+
+        public void RefreshHud()
+        {
+            HUD?.Refresh(State, Inventory, Notebook);
+        }
+
+        public void SaveGame()
+        {
+            Save?.Save(State, Inventory, Notebook);
+        }
+
+        public void LoadGame()
+        {
+            if (Save == null) return;
+            var data = Save.Load();
+            if (data == null)
+            {
+                HUD?.ShowToast("没有存档");
+                return;
+            }
+
+            State = data.state ?? new GameState();
+            Inventory?.Restore(data.itemIds);
+            Notebook?.Restore(data.notebookEntries);
+            InvestigationPoint.ResetAllForNewLoop();
+            RefreshHud();
+            HUD?.ShowToast("已读取存档");
         }
     }
 }

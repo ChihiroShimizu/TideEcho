@@ -17,6 +17,8 @@ namespace TideEcho
         private int _lineIndex;
         private bool _currentUsesCinematic;
         private Coroutine _lineRoutine;
+        private readonly List<DialogueChoice> _visibleChoices = new List<DialogueChoice>();
+        private const int MaxBranchDepth = 16;
 
         private void Start()
         {
@@ -43,6 +45,13 @@ namespace TideEcho
         {
             if (_nodes.Count == 0) LoadDatabase();
 
+            id = ResolveBranches(id);
+            if (string.IsNullOrEmpty(id) || id == "END")
+            {
+                if (IsDialogueActive) EndDialogue();
+                return;
+            }
+
             if (!_nodes.TryGetValue(id, out _currentNode))
             {
                 TideEchoGame.Instance?.HUD?.ShowToast("找不到剧情节点：" + id);
@@ -62,7 +71,34 @@ namespace TideEcho
             IsDialogueActive = true;
             _currentUsesCinematic = nextUsesCinematic;
             ApplyNodeRewards(_currentNode);
+            StoryLogic.Apply(_currentNode.effects);
             ShowCurrentLine();
+        }
+
+        /// <summary>沿着节点的 branches 跳转，直到落在一个没有满足分支的节点。</summary>
+        private string ResolveBranches(string id)
+        {
+            for (int depth = 0; depth < MaxBranchDepth; depth++)
+            {
+                if (string.IsNullOrEmpty(id) || id == "END") return id;
+                if (!_nodes.TryGetValue(id, out var node) || node.branches == null) return id;
+
+                string next = null;
+                foreach (var branch in node.branches)
+                {
+                    if (branch != null && !string.IsNullOrEmpty(branch.nextNode) && StoryLogic.Check(branch.conditions))
+                    {
+                        next = branch.nextNode;
+                        break;
+                    }
+                }
+
+                if (next == null || next == id) return id;
+                id = next;
+            }
+
+            Debug.LogWarning("[Tide Echo] 对话分支跳转超过 " + MaxBranchDepth + " 层，可能存在循环：" + id);
+            return id;
         }
 
         public void Continue()
@@ -81,11 +117,13 @@ namespace TideEcho
 
         public void Choose(int index)
         {
-            if (_currentNode == null || _currentNode.choices == null || index < 0 || index >= _currentNode.choices.Length)
+            if (_currentNode == null || index < 0 || index >= _visibleChoices.Count)
                 return;
 
-            var choice = _currentNode.choices[index];
-            TideEchoGame.Instance?.ApplyChoiceDelta(choice.trustDelta, choice.tideDelta);
+            var choice = _visibleChoices[index];
+            if (choice.trustDelta != 0 || choice.tideDelta != 0)
+                TideEchoGame.Instance?.ApplyChoiceDelta(choice.trustDelta, choice.tideDelta);
+            StoryLogic.Apply(choice.effects);
 
             if (string.IsNullOrEmpty(choice.nextNode) || choice.nextNode == "END")
             {
@@ -161,12 +199,22 @@ namespace TideEcho
         private void ShowChoicesOrEnd()
         {
             if (view == null && cinematicDirector == null) return;
-            if (_currentNode.choices != null && _currentNode.choices.Length > 0)
+            _visibleChoices.Clear();
+            if (_currentNode.choices != null)
             {
-                var choices = new string[_currentNode.choices.Length];
-                for (int i = 0; i < _currentNode.choices.Length; i++)
+                foreach (var choice in _currentNode.choices)
                 {
-                    choices[i] = _currentNode.choices[i] != null ? _currentNode.choices[i].text : "";
+                    if (choice != null && StoryLogic.Check(choice.conditions))
+                        _visibleChoices.Add(choice);
+                }
+            }
+
+            if (_visibleChoices.Count > 0)
+            {
+                var choices = new string[_visibleChoices.Count];
+                for (int i = 0; i < _visibleChoices.Count; i++)
+                {
+                    choices[i] = _visibleChoices[i].text ?? "";
                 }
 
                 if (_currentUsesCinematic && cinematicDirector != null)
@@ -225,6 +273,7 @@ namespace TideEcho
             }
 
             _currentNode = null;
+            _visibleChoices.Clear();
             IsDialogueActive = false;
 
             if (_currentUsesCinematic && cinematicDirector != null)

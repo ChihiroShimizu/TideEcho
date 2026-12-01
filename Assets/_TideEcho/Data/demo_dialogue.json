@@ -146,7 +146,7 @@
           "text": "结束观察",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -158,8 +158,8 @@
       "grantItemId": "anchor_shell",
       "notebookEntry": "获得锚点：裂纹贝壳。它会在回溯后保留微弱触感。",
       "lines": [
-        "获得锚点物：裂纹贝壳。",
-        "回溯笔记记录：裂纹像一条细小的潮线。",
+        "获得：裂纹贝壳。",
+        "它还没有被“锚定”。只有璃亲口承认它的来历，它才会跟着你穿过回溯。",
         "道具界面中可以查看已获得的道具、证据和线索。"
       ],
       "choices": [
@@ -178,9 +178,10 @@
       "emotion": "serious",
       "lines": [
         "你终于回来了。",
-        "我知道你不想再听见我哥的名字，可这一次不一样。",
-        "这张照片是昨天拍的。照片里的人，是航。",
-        "我没有改日期，也没有找人伪造。底片还在暗房，你可以自己看。"
+        "三年，一条消息都没有。我哥不见的第二个星期，你们家就搬走了。",
+        "……算了，先看这个。昨天拍的，西岸礁石。",
+        "大人们说他在外地打工，三年没打过一通电话的那种打工。",
+        "底片是我昨天自己冲的。想质疑我的暗房技术，可以，先排队。"
       ],
       "choices": [
         {
@@ -202,7 +203,163 @@
           "tideDelta": 0
         }
       ],
-      "useCinematic": true
+      "useCinematic": true,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "anchor_shell",
+              "op": "item"
+            },
+            {
+              "key": "anchor_shell",
+              "op": "!anchored"
+            }
+          ],
+          "nextNode": "S01_02_DARKROOM_REVISIT"
+        }
+      ],
+      "effects": [
+        {
+          "op": "time",
+          "text": "12 17:05"
+        },
+        {
+          "op": "location",
+          "text": "七濑照相馆"
+        }
+      ]
+    },
+    {
+      "id": "S01_02_DARKROOM_REVISIT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "你把我的台词全抢了。",
+        "如果你真的听过一次……那就说出第二件我没告诉过任何人的事。",
+        "……“第七次潮响之前，把我忘了吧”。这句话，我没告诉过任何人。",
+        "行，你赢了。那上一次，我最后怎么样了？"
+      ],
+      "effects": [
+        {
+          "op": "time",
+          "text": "12 17:20"
+        },
+        {
+          "op": "location",
+          "text": "七濑照相馆·暗房"
+        },
+        {
+          "op": "notebook",
+          "text": "第 1 周目：璃相信了循环。她问我，上一次她最后怎么样了。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "如实告诉她：你在送潮夜失踪了",
+          "nextNode": "S01_02_TOLD_TRUTH",
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "add",
+              "key": "ruriTrust",
+              "value": 1
+            },
+            {
+              "op": "flag",
+              "key": "ruriKnowsDisappearance"
+            }
+          ]
+        },
+        {
+          "text": "“没什么，你一直在骂我。”",
+          "nextNode": "S01_02_KEPT_SECRET",
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "add",
+              "key": "concealCount",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S01_02_TOLD_TRUTH",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "……我会失踪？",
+        "好，那这一轮你得盯紧我。别想一个人跑。"
+      ],
+      "choices": [
+        {
+          "text": "继续",
+          "nextNode": "S01_02_SHELL_CONFIRM",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S01_02_KEPT_SECRET",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "那确实像我。"
+      ],
+      "choices": [
+        {
+          "text": "继续",
+          "nextNode": "S01_02_SHELL_CONFIRM",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S01_02_SHELL_CONFIRM",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "……你还带着它。",
+        "那是我送你的。裂成这样都没扔？",
+        "带着吧。要是真的还有下一次，它会帮你记住。"
+      ],
+      "effects": [
+        {
+          "op": "anchor",
+          "key": "anchor_shell"
+        },
+        {
+          "op": "notebook",
+          "text": "璃确认了裂纹贝壳的来历。锚定后，它会跟着我进入下一个周目。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "收好贝壳",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
     },
     {
       "id": "RURI_TRUST_PLUS",
@@ -337,7 +494,7 @@
           "text": "收起异常底片",
           "nextNode": "NEGATIVE_RECORDED",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         },
         {
           "text": "暂时离开暗房",
@@ -357,7 +514,7 @@
       "notebookEntry": "证据：异常底片。编号、日期和照片内容互相矛盾。",
       "lines": [
         "获得证据：异常底片。",
-        "潮痕 +1。你感觉某段时间被重复冲洗过。"
+        "你感觉某段时间被重复冲洗过。"
       ],
       "choices": [
         {
@@ -452,7 +609,7 @@
           "text": "记录脚印",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -473,7 +630,7 @@
           "text": "收起胶片碎片",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -515,7 +672,7 @@
           "text": "记录潮位异常",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -557,7 +714,7 @@
           "text": "记录药水槽",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -620,7 +777,7 @@
           "text": "记录水盘倒影",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -757,7 +914,7 @@
           "text": "记录凪的证词",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ]
     },
@@ -798,7 +955,7 @@
           "text": "记录回声",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 2
+          "tideDelta": 0
         }
       ],
       "useCinematic": true
@@ -810,17 +967,77 @@
       "emotion": "neutral",
       "lines": [
         "蓝光吞没会场。所有声音被海浪抹平。",
-        "你再次听见客船靠岸的汽笛。时间回到 8 月 12 日 16:20。"
+        "你再次听见客船靠岸的汽笛。时间回到 8 月 12 日 16:20。",
+        "行李箱里，只剩下被锚定过的东西。回溯笔记还在。"
       ],
       "choices": [
         {
           "text": "开始下一轮",
           "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 1
+          "tideDelta": 0
         }
       ],
       "useCinematic": true
+    },
+    {
+      "id": "BAD_END_C_ETERNAL_SUMMER",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "BAD END C：永恒夏天",
+        "祭典烟花永远停在最高处。码头的船永远不会离开，街上的招牌一块一块变回 1996 年的字体。",
+        "璃：明天也去看海吧。",
+        "澄人：你昨天也这么说。",
+        "回声璃：别吵醒他们。醒来的人会疼。你是潮母留下的看守……就像三年前，你想要的那样，不是吗？"
+      ],
+      "effects": [
+        {
+          "op": "ending",
+          "key": "BAD_END_C"
+        },
+        {
+          "op": "notebook",
+          "text": "不要把平静误认为幸福。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "结束",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "BAD_END_E_NO_ONE_BELIEVES",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "BAD END E：无人相信",
+        "潮痕爬满了贝壳的裂缝。你说出口的每一句未来，都被当成梦话。",
+        "证据被解释成幻觉，同伴们礼貌地避开你的眼睛。",
+        "你一个人站在码头，等着潮钟归零。"
+      ],
+      "effects": [
+        {
+          "op": "ending",
+          "key": "BAD_END_E"
+        }
+      ],
+      "choices": [
+        {
+          "text": "结束",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
     }
   ]
 }

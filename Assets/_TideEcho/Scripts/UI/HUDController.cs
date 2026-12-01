@@ -18,10 +18,10 @@ namespace TideEcho
         public void Refresh(GameState state, InventorySystem inventory, RewindNotebook notebook)
         {
             if (state == null) return;
-            if (loopText != null) loopText.text = "Loop: " + state.loopIndex;
-            if (tideText != null) tideText.text = "潮痕: " + state.tideMark;
+            if (loopText != null) loopText.text = "第 " + state.loopIndex + " 周目 | 封存 " + state.sealProgress + "/" + StoryKeys.SealMax;
+            if (tideText != null) tideText.text = "潮痕: " + state.tideMark + "/" + StoryKeys.TideMax;
             if (trustText != null) trustText.text = "璃信任: " + state.ruriTrust;
-            if (anchorText != null) anchorText.text = "锚点: " + state.AnchorCount + "/5";
+            if (anchorText != null) anchorText.text = "锚定: " + state.AnchorCount + "/" + StoryKeys.AnchorTotal;
             if (locationText != null) locationText.text = state.currentTimeLabel + " | " + state.currentLocationLabel;
             if (notebookText != null && notebook != null) notebookText.text = "回溯笔记: " + notebook.GetLatest();
 

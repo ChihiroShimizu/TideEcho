@@ -1,0 +1,71 @@
+潮汐回声 Prototype v0.3：按剧本修订版 v2 重做循环系统
+
+【变更的文件】
+新增  Scripts/Core/GameState.cs      变量模型：跨周目（PersistentState）/ 本周目（LoopState）
+新增  Scripts/Core/StoryLogic.cs     对话条件判断与效果执行
+重写  Scripts/Core/TideEchoGame.cs   移出 GameState；F5 存档 / F9 读档
+重写  Scripts/Rewind/TimeLoopManager.cs
+重写  Scripts/Save/SaveSystem.cs     存档含状态 + 背包 + 回溯笔记（v0.2 旧存档不再读取）
+修改  Scripts/Rewind/RewindNotebook.cs、Inventory/InventorySystem.cs、Interaction/InvestigationPoint.cs、
+      Dialogue/DialogueData.cs、Dialogue/DialogueManager.cs、UI/HUDController.cs、
+      Editor/TideEchoChapterOneFlowValidator.cs（新增 branches 目标检查）
+数据  Data/demo_dialogue.json、Data/items.json
+
+【循环规则】
+- 回溯：周目 +1，回到 8/12 16:20 码头；信任、本周目旗标、时间、地点重置；回溯笔记保留。
+- 背包：回溯后只保留 InventorySystem.loopStartItemIds（开局道具）与已锚定的锚点物；
+  被拾取的调查点会重新出现。
+- 锚点物：anchor_shell / clinic_recorder / police_badge / lighthouse_key / old_camera。
+  拾起 ≠ 锚定。所有者亲口承认后用效果 {"op":"anchor","key":"<id>"} 锚定。
+- 潮痕：不再每次回溯 +1；只有坏结局回溯（RewindCause.BadEnd）和剧情效果会增加；满 10 → BAD_END_E_NO_ONE_BELIEVES。
+- 封存进度：只由剧情点 {"op":"seal","key":"<剧情点id>"} 推进，同一剧情点只计一次，最多 6/7。
+  6/7 之后的 8/14 23:17 第七响 = 7/7 永久封存 → BAD_END_C_ETERNAL_SUMMER。
+- 时间：默认只由剧情推进（time / advance 效果）。TimeLoopManager.gameMinutesPerSecond > 0 时按现实时间流逝。
+  到达 8/14 23:17 自动触发第七响。
+- 对话中触发的回溯/结局会排队，等对话结束后执行。
+- R 键测试回溯不增加潮痕。
+
+【对话 JSON 新字段】
+节点：
+  "branches": [ { "conditions": [...], "nextNode": "ID" } ]   进入节点前检查，命中则跳转
+  "effects":  [ ... ]                                          进入节点时执行
+选项：
+  "conditions": [ ... ]   全部满足才显示
+  "effects":    [ ... ]   选中后执行
+  （旧字段 trustDelta = 璃信任，tideDelta = 潮痕，仍然有效）
+
+条件 {"key":..., "op":..., "value":...}
+  op: >= <= == != > <（整数变量，省略 op = >=）
+      flag / !flag    item / !item    anchored / !anchored
+
+效果 {"op":..., "key":..., "value":..., "text":..., "persistent":true/false}
+  add / set           整数变量
+  flag / clearFlag    旗标（persistent=true 为跨周目；pastConfessed、trustRift 自动跨周目）
+  item / removeItem / anchor
+  notebook            text = 笔记内容
+  seal                key = 剧情点 id，value = 增量（默认 1；S05-01 用 2）
+  time                text = "14 09:00"（8 月 14 日 9:00）
+  advance             value = 推进分钟数
+  location            text = 地点名
+  rewind              key = Bell / Interruption / BadEnd / Debug，text = 原因
+  ending              key = 结局 id
+
+变量 key：
+  跨周目  loopIndex  sealProgress  tideMark  concealCount
+  本周目  ruriTrust  nagiTrust  renjiTrust  masagoAlert  echoRuriHostility  rescueCount
+  也可以用任意新 key（默认视为本周目变量；需要跨周目时在 StoryKeys.PersistentIntKeys 里登记）。
+
+【Demo 剧情数据】
+- 调查点与回溯不再加潮痕。
+- GET_SHELL 只是拾起贝壳，不再锚定。
+- S00_02_PHOTO_SHOP 改为 v2 台词，并设置 17:05 / 七濑照相馆。
+- 新增第 1 周目起的分支：带着未锚定的贝壳再见璃 → S01_02_DARKROOM_REVISIT
+  → 选择"如实告诉 / 隐瞒"（隐瞒计数 +1）→ S01_02_SHELL_CONFIRM 锚定裂纹贝壳。
+- 新增 BAD_END_C_ETERNAL_SUMMER、BAD_END_E_NO_ONE_BELIEVES。
+
+【测试流程】
+1. Play → 序章 → 码头拾起贝壳 → 去照相馆和璃对话（第 0 周目台词）。
+2. 按 R 回溯（进入第 1 周目）：贝壳还没锚定，所以会从背包消失，码头的贝壳调查点重新出现。
+3. 再拾起贝壳 → 找璃 → 应进入 S01_02_DARKROOM_REVISIT 分支 → 选择后贝壳锚定（HUD 锚定 1/5）。
+4. 再按 R：贝壳仍在背包里，码头的贝壳调查点不再出现。
+5. F5 存档 → 改变状态 → F9 读档，确认恢复。

@@ -25,6 +25,9 @@ namespace TideEcho
         public TextAsset itemDatabaseJson;
 
         [SerializeField] private List<string> itemIds = new List<string>();
+
+        [Tooltip("每个周目开始时自动持有的道具（例如手电筒）。锚定的锚点物会另外加入。")]
+        public List<string> loopStartItemIds = new List<string>();
         private readonly Dictionary<string, ItemDefinition> _definitions = new Dictionary<string, ItemDefinition>();
 
         public IReadOnlyList<string> ItemIds => itemIds;
@@ -106,17 +109,97 @@ namespace TideEcho
 
             if (TideEchoGame.Instance != null)
             {
-                if (id == "anchor_shell") TideEchoGame.Instance.State.hasShellAnchor = true;
-                if (id == "old_camera") TideEchoGame.Instance.State.hasOldCameraAnchor = true;
-                if (id == "lighthouse_key") TideEchoGame.Instance.State.hasLighthouseKeyAnchor = true;
                 TideEchoGame.Instance.HUD?.ShowToast("获得：" + GetDefinition(id).name);
-                TideEchoGame.Instance.HUD?.Refresh(TideEchoGame.Instance.State, this, TideEchoGame.Instance.Notebook);
+                TideEchoGame.Instance.RefreshHud();
             }
 
+            RefreshPanel();
+            return true;
+        }
+
+        public bool RemoveItem(string id)
+        {
+            if (!itemIds.Remove(id)) return false;
+            TideEchoGame.Instance?.RefreshHud();
+            RefreshPanel();
+            return true;
+        }
+
+        public bool IsAnchored(string id)
+        {
+            return TideEchoGame.Instance != null && TideEchoGame.Instance.State.IsAnchored(id);
+        }
+
+        /// <summary>
+        /// 锚定锚点物：物品的所有者亲口承认对应事实时调用（对话效果 op = "anchor"）。
+        /// 锚定后，该物品在之后每个周目开始时都会出现在澄人的行李箱里。
+        /// </summary>
+        public bool Anchor(string id)
+        {
+            var game = TideEchoGame.Instance;
+            if (game == null || string.IsNullOrEmpty(id)) return false;
+
+            if (!StoryKeys.IsAnchorItem(id))
+            {
+                Debug.LogWarning("[Tide Echo] 不是锚点物，无法锚定：" + id);
+                return false;
+            }
+
+            if (!itemIds.Contains(id)) itemIds.Add(id);
+
+            var anchored = game.State.persistent.anchoredItemIds;
+            if (anchored.Contains(id)) return false;
+            anchored.Add(id);
+
+            game.HUD?.ShowToast("锚定：" + GetDefinition(id).name + "（" + anchored.Count + "/" + StoryKeys.AnchorTotal + "）");
+            game.RefreshHud();
+            RefreshPanel();
+            return true;
+        }
+
+        /// <summary>回溯时调用：普通道具、证据、线索清空，只保留开局道具和已锚定的锚点物。</summary>
+        public void ResetForNewLoop()
+        {
+            itemIds.Clear();
+            foreach (var id in loopStartItemIds)
+            {
+                if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
+            }
+
+            var game = TideEchoGame.Instance;
+            if (game != null)
+            {
+                foreach (var id in game.State.persistent.anchoredItemIds)
+                {
+                    if (!itemIds.Contains(id)) itemIds.Add(id);
+                }
+            }
+
+            RefreshPanel();
+        }
+
+        public List<string> Snapshot()
+        {
+            return new List<string>(itemIds);
+        }
+
+        public void Restore(IEnumerable<string> saved)
+        {
+            itemIds.Clear();
+            if (saved != null)
+            {
+                foreach (var id in saved)
+                {
+                    if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
+                }
+            }
+            RefreshPanel();
+        }
+
+        private void RefreshPanel()
+        {
             var panel = FindObjectOfType<InventoryPanelController>();
             if (panel != null && InventoryPanelController.IsOpen) panel.Refresh();
-
-            return true;
         }
 
         private void EnsureFallbackDefinitions()
@@ -126,6 +209,8 @@ namespace TideEcho
             AddFallback("flashlight", "手电筒", "Tool", "Flashlight", "夜间探路与照出隐藏线索的照明道具。");
             AddFallback("crowbar", "撬棍", "Tool", "Melee", "近战挥击和破坏障碍用。");
             AddFallback("lighthouse_key", "灯塔钥匙", "Anchor", "", "祖父留下的旧钥匙。");
+            AddFallback("clinic_recorder", "诊所录音笔", "Anchor", "", "白石佐和子 1996 年工作时用的录音笔，现由凪保管。能收到 1996 年的频段。");
+            AddFallback("police_badge", "旧警徽", "Anchor", "", "莲司当年没能用上的警徽。能感应灯塔下的旧门禁。");
             AddFallback("wataru_photo", "航的照片", "Evidence", "", "璃交给澄人的照片。照片日期显示为昨天，但画面里的人是三年前失踪的七濑航。");
             AddFallback("photo_negative", "异常底片", "Evidence", "", "暗房里留下的底片。冲洗编号和照片日期对不上，像被回溯覆盖过。");
             AddFallback("darkroom_note", "暗房便条", "Evidence", "", "写着“潮钟响起前，别让相机对准海面”的便条。");

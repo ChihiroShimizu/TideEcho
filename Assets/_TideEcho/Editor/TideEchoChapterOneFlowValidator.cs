@@ -123,6 +123,15 @@ namespace TideEcho.EditorTools
 
             foreach (var node in database.nodes)
             {
+                if (node?.branches != null)
+                {
+                    foreach (var branch in node.branches)
+                    {
+                        if (branch != null && !string.IsNullOrEmpty(branch.nextNode) && branch.nextNode != "END" && !ids.Contains(branch.nextNode))
+                            errors.Add("Branch in node " + node.id + " points to missing node: " + branch.nextNode);
+                    }
+                }
+
                 if (node?.choices == null) continue;
                 foreach (var choice in node.choices)
                 {

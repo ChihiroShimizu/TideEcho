@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+
+namespace TideEcho
+{
+    /// <summary>
+    /// 剧情变量名与规则常量（对应剧本 v2「三、循环规则 FAQ」）。
+    /// 对话 JSON 的 conditions / effects 用这里的 key。
+    /// </summary>
+    public static class StoryKeys
+    {
+        // ---- 跨周目整数 ----
+        public const string LoopIndex = "loopIndex";        // 当前周目（第 0 周目 = 序章）
+        public const string SealProgress = "sealProgress";  // 封存进度 0–7
+        public const string TideMark = "tideMark";          // 潮痕值 0–10
+        public const string ConcealCount = "concealCount";  // 隐瞒计数
+
+        // ---- 本周目整数（回溯时清零）----
+        public const string RuriTrust = "ruriTrust";
+        public const string NagiTrust = "nagiTrust";
+        public const string RenjiTrust = "renjiTrust";
+        public const string MasagoAlert = "masagoAlert";
+        public const string EchoRuriHostility = "echoRuriHostility";
+        public const string RescueCount = "rescueCount";
+
+        // ---- 跨周目旗标 ----
+        public const string PastConfessed = "pastConfessed"; // 第四章已坦白前史
+        public const string TrustRift = "trustRift";         // 信任裂痕（隐瞒路线被揭穿）
+
+        public const int SealMax = 7;
+        public const int TideMax = 10;
+        public const int AnchorTotal = 5;
+
+        /// <summary>五件锚点物。锚定后随澄人跨周目。</summary>
+        public static readonly string[] AnchorItemIds =
+        {
+            "anchor_shell", "clinic_recorder", "police_badge", "lighthouse_key", "old_camera"
+        };
+
+        private static readonly HashSet<string> PersistentIntKeys = new HashSet<string>
+        {
+            LoopIndex, SealProgress, TideMark, ConcealCount
+        };
+
+        private static readonly HashSet<string> PersistentFlagKeys = new HashSet<string>
+        {
+            PastConfessed, TrustRift
+        };
+
+        public static bool IsPersistentInt(string key) => key != null && PersistentIntKeys.Contains(key);
+        public static bool IsPersistentFlag(string key) => key != null && PersistentFlagKeys.Contains(key);
+        public static bool IsAnchorItem(string id) => id != null && Array.IndexOf(AnchorItemIds, id) >= 0;
+    }
+
+    [Serializable]
+    public class IntVar
+    {
+        public string key;
+        public int value;
+    }
+
+    /// <summary>可被 JsonUtility 序列化的变量容器。</summary>
+    [Serializable]
+    public class VarBag
+    {
+        public List<IntVar> ints = new List<IntVar>();
+        public List<string> flags = new List<string>();
+
+        public int GetInt(string key)
+        {
+            foreach (var v in ints)
+                if (v != null && v.key == key) return v.value;
+            return 0;
+        }
+
+        public void SetInt(string key, int value)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            foreach (var v in ints)
+            {
+                if (v != null && v.key == key)
+                {
+                    v.value = value;
+                    return;
+                }
+            }
+            ints.Add(new IntVar { key = key, value = value });
+        }
+
+        public bool HasFlag(string flag) => !string.IsNullOrEmpty(flag) && flags.Contains(flag);
+
+        public void SetFlag(string flag, bool on)
+        {
+            if (string.IsNullOrEmpty(flag)) return;
+            if (on)
+            {
+                if (!flags.Contains(flag)) flags.Add(flag);
+            }
+            else
+            {
+                flags.Remove(flag);
+            }
+        }
+    }
+
+    /// <summary>跨周目保留：周目数、封存进度、潮痕、隐瞒计数、锚定的锚点物、全局旗标。</summary>
+    [Serializable]
+    public class PersistentState : VarBag
+    {
+        public List<string> anchoredItemIds = new List<string>();
+        public List<string> sealPointsReached = new List<string>();
+        public List<string> endingsSeen = new List<string>();
+    }
+
+    /// <summary>每个周目重置：时间、地点、信任、本周目旗标。</summary>
+    [Serializable]
+    public class LoopState : VarBag
+    {
+        public const int StartDay = 12;
+        public const int StartMinute = 16 * 60 + 20;
+
+        public int day = StartDay;
+        public int minuteOfDay = StartMinute;
+        public string locationLabel = "星见岛码头";
+    }
+
+    [Serializable]
+    public class GameState
+    {
+        public PersistentState persistent = new PersistentState();
+        public LoopState loop = new LoopState();
+
+        public int GetInt(string key)
+        {
+            return StoryKeys.IsPersistentInt(key) ? persistent.GetInt(key) : loop.GetInt(key);
+        }
+
+        public void SetInt(string key, int value)
+        {
+            if (key == StoryKeys.TideMark) value = Clamp(value, 0, StoryKeys.TideMax);
+            if (key == StoryKeys.SealProgress) value = Clamp(value, 0, StoryKeys.SealMax);
+
+            if (StoryKeys.IsPersistentInt(key)) persistent.SetInt(key, value);
+            else loop.SetInt(key, value);
+        }
+
+        public void AddInt(string key, int delta)
+        {
+            SetInt(key, GetInt(key) + delta);
+        }
+
+        public bool HasFlag(string flag)
+        {
+            return persistent.HasFlag(flag) || loop.HasFlag(flag);
+        }
+
+        /// <param name="isPersistent">true = 跨周目旗标；已登记的跨周目旗标会自动视为 true。</param>
+        public void SetFlag(string flag, bool on, bool isPersistent = false)
+        {
+            if (!on)
+            {
+                persistent.SetFlag(flag, false);
+                loop.SetFlag(flag, false);
+                return;
+            }
+
+            if (isPersistent || StoryKeys.IsPersistentFlag(flag)) persistent.SetFlag(flag, true);
+            else loop.SetFlag(flag, true);
+        }
+
+        public bool IsAnchored(string itemId) => persistent.anchoredItemIds.Contains(itemId);
+
+        public void ResetLoop()
+        {
+            loop = new LoopState();
+        }
+
+        // ---- 便捷只读属性（HUD / 旧代码用）----
+        public int loopIndex => GetInt(StoryKeys.LoopIndex);
+        public int tideMark => GetInt(StoryKeys.TideMark);
+        public int sealProgress => GetInt(StoryKeys.SealProgress);
+        public int ruriTrust => GetInt(StoryKeys.RuriTrust);
+        public int AnchorCount => persistent.anchoredItemIds.Count;
+
+        public string currentTimeLabel =>
+            "8月" + loop.day + "日 " + (loop.minuteOfDay / 60).ToString("00") + ":" + (loop.minuteOfDay % 60).ToString("00");
+
+        public string currentLocationLabel => loop.locationLabel;
+
+        private static int Clamp(int value, int min, int max)
+        {
+            return value < min ? min : (value > max ? max : value);
+        }
+    }
+}

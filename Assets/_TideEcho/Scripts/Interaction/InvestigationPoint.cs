@@ -36,6 +36,31 @@ namespace TideEcho
             }
         }
 
+        /// <summary>回溯时调用：本周目被拾取的调查点重新出现（仍持有的道具除外，例如锚定的锚点物）。</summary>
+        public static void ResetAllForNewLoop()
+        {
+            var inventory = TideEchoGame.Instance != null ? TideEchoGame.Instance.Inventory : null;
+            foreach (var point in FindObjectsOfType<InvestigationPoint>(true))
+            {
+                if (point == null) continue;
+                bool stillOwned = !string.IsNullOrEmpty(point.evidenceId) && inventory != null && inventory.HasItem(point.evidenceId);
+                if (stillOwned) point.ConsumePickupVisuals();
+                else point.RestorePickupVisuals();
+            }
+        }
+
+        private void RestorePickupVisuals()
+        {
+            _consumed = false;
+            if (visualRoot != null) visualRoot.SetActive(true);
+            if (hintVfx != null) hintVfx.SetActive(true);
+
+            foreach (var collider2d in GetComponents<Collider2D>())
+            {
+                collider2d.enabled = true;
+            }
+        }
+
         private void Awake()
         {
             EnsureVisuals();
