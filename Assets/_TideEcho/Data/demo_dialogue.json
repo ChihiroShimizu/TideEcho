@@ -1,0 +1,826 @@
+{
+  "nodes": [
+    {
+      "id": "S00_00_PROLOGUE",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "三年前，星见岛潮祭之夜，七濑航在灯塔方向失踪。搜救记录只留下“离岛未归”四个字。",
+        "海原澄人从那天起离开了岛，也把关于航、关于璃、关于潮声的记忆一并锁了起来。",
+        "昨夜，一张不该存在的照片被送到他的手机里：照片日期是昨天，画面里的人却是失踪三年的航。",
+        "发件人是七濑璃。她只写了一句话：如果你还记得那枚贝壳，就回码头。",
+        "客船靠岸，潮声压过广播。澄人再次踏上星见岛，时间停在 8 月 12 日 16:20。",
+        "脚边有一枚裂纹贝壳，像是有人提前放在这里，等他想起一切。"
+      ],
+      "cinematicBeats": [
+        {
+          "speaker": "旁白",
+          "actor": "player",
+          "cameraTarget": "player",
+          "setPosition": true,
+          "position": {
+            "x": -26.4,
+            "y": -14.4,
+            "z": 0.0
+          },
+          "face": "right",
+          "effect": "",
+          "waitSeconds": 0.35
+        },
+        {
+          "speaker": "旁白",
+          "actor": "player",
+          "cameraTarget": "player",
+          "moveToPosition": true,
+          "moveTo": {
+            "x": -25.4,
+            "y": -14.0,
+            "z": 0.0
+          },
+          "moveSeconds": 0.8,
+          "effect": "",
+          "waitSeconds": 0.45
+        },
+        {
+          "speaker": "旁白",
+          "actor": "player",
+          "cameraTarget": "player",
+          "face": "down",
+          "action": "idle",
+          "effect": "",
+          "waitSeconds": 0.25
+        },
+        {
+          "speaker": "旁白",
+          "actor": "player",
+          "cameraTarget": "player",
+          "moveToPosition": true,
+          "moveTo": {
+            "x": -24.6,
+            "y": -13.65,
+            "z": 0.0
+          },
+          "moveSeconds": 0.65,
+          "effect": "",
+          "waitSeconds": 0.35
+        },
+        {
+          "speaker": "澄人",
+          "characterId": "sumito_kaibara",
+          "emotion": "serious",
+          "actor": "player",
+          "cameraTarget": "player",
+          "moveToPosition": true,
+          "moveTo": {
+            "x": -24.0,
+            "y": -13.5,
+            "z": 0.0
+          },
+          "moveSeconds": 0.55,
+          "face": "right",
+          "effect": "",
+          "waitSeconds": 0.35
+        },
+        {
+          "speaker": "澄人",
+          "characterId": "sumito_kaibara",
+          "emotion": "surprised",
+          "actor": "player",
+          "cameraTarget": "player",
+          "face": "down",
+          "action": "idle",
+          "effect": "",
+          "waitSeconds": 0.25
+        }
+      ],
+      "useCinematic": true,
+      "choices": [
+        {
+          "text": "回到码头现在",
+          "nextNode": "S00_01_DOCK_ARRIVAL",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S00_01_DOCK_ARRIVAL",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "三年没回来，码头的味道倒是一点没变。",
+        "潮声、柴油味、晒裂的木栈桥……还有那家照相馆的招牌。",
+        "璃说她有我哥哥的线索。可航明明已经失踪三年了。",
+        "脚边这枚裂纹贝壳……她以前说过，带着它就不会被潮声骗走。"
+      ],
+      "choices": [
+        {
+          "text": "捡起裂纹贝壳",
+          "nextNode": "GET_SHELL",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "观察码头四周",
+          "nextNode": "DOCK_LOOK_AROUND",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "DOCK_LOOK_AROUND",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "lines": [
+        "客船刚离港，栈桥上却没有新的脚印。",
+        "候船亭的钟停在 16:20，秒针还在抖，像被什么东西卡住。",
+        "海面传来的铃声很轻。不是港口广播，更像从记忆里传出来的。"
+      ],
+      "choices": [
+        {
+          "text": "结束观察",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "GET_SHELL",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "grantItemId": "anchor_shell",
+      "notebookEntry": "获得锚点：裂纹贝壳。它会在回溯后保留微弱触感。",
+      "lines": [
+        "获得锚点物：裂纹贝壳。",
+        "回溯笔记记录：裂纹像一条细小的潮线。",
+        "道具界面中可以查看已获得的道具、证据和线索。"
+      ],
+      "choices": [
+        {
+          "text": "收起贝壳",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S00_02_PHOTO_SHOP",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "你终于回来了。",
+        "我知道你不想再听见我哥的名字，可这一次不一样。",
+        "这张照片是昨天拍的。照片里的人，是航。",
+        "我没有改日期，也没有找人伪造。底片还在暗房，你可以自己看。"
+      ],
+      "choices": [
+        {
+          "text": "相信她",
+          "nextNode": "RURI_TRUST_PLUS",
+          "trustDelta": 1,
+          "tideDelta": 0
+        },
+        {
+          "text": "要求先看证据",
+          "nextNode": "ASK_EVIDENCE",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "劝她报警",
+          "nextNode": "CALL_POLICE",
+          "trustDelta": -1,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "RURI_TRUST_PLUS",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "sad",
+      "lines": [
+        "谢谢你没有立刻否定我。",
+        "三年前大家都说航是自己离开的，只有我知道他最后来过这里。",
+        "暗房里有旧相机和底片。先把它们收起来，别让久我先生看到。"
+      ],
+      "choices": [
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "ASK_EVIDENCE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "可以。你先看底片。",
+        "岛上最近有很多“不可能”：退潮时出现湿脚印，空房间里有刚冲洗完的照片。",
+        "我一个人查不下去了。澄人，我需要你记住每一次异常。"
+      ],
+      "choices": [
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "ASK_KUGA",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "久我莲司现在负责岛上的治安。",
+        "他相信证据，但他更相信“不要让游客知道”。",
+        "如果他先拿到底片，这件事就会像三年前一样被压下去。"
+      ],
+      "choices": [
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "CALL_POLICE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "angry",
+      "lines": [
+        "如果报警有用，我不会等到你回来。",
+        "当年的记录只写着“离岛未归”，连最后一卷底片都不见了。",
+        "久我先生只相信证据。那我们就先把证据找出来。"
+      ],
+      "choices": [
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S00_03_WATARU_PHOTO",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "surprised",
+      "lines": [
+        "照片边缘有海雾，背景是码头尽头的旧灯柱。",
+        "航站在灯下，右手按着胸口，像在确认某个东西还在。",
+        "照片背面的日期是 8 月 11 日。昨天。",
+        "如果这是真的，三年前的失踪就不是终点。"
+      ],
+      "choices": [
+        {
+          "text": "把照片作为证据记录",
+          "nextNode": "PHOTO_RECORDED",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "PHOTO_RECORDED",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "grantItemId": "wataru_photo",
+      "notebookEntry": "证据：航的照片。日期是昨天，照片里却站着三年前失踪的人。",
+      "lines": [
+        "获得证据：航的照片。",
+        "线索已写入回溯笔记。打开道具界面可以查看证据说明。"
+      ],
+      "choices": [
+        {
+          "text": "结束调查",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S00_04_DARKROOM_NEGATIVE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "lines": [
+        "暗房里还残留着药水味。红灯下，底片夹像一排沉默的潮标。",
+        "其中一张底片的编号被刮掉了，只剩日期：8 月 12 日 16:20。",
+        "那是我刚抵达码头的时间。",
+        "底片上的海面有一道白线，像钟摆划过水面。"
+      ],
+      "choices": [
+        {
+          "text": "收起异常底片",
+          "nextNode": "NEGATIVE_RECORDED",
+          "trustDelta": 0,
+          "tideDelta": 1
+        },
+        {
+          "text": "暂时离开暗房",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "NEGATIVE_RECORDED",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "grantItemId": "photo_negative",
+      "notebookEntry": "证据：异常底片。编号、日期和照片内容互相矛盾。",
+      "lines": [
+        "获得证据：异常底片。",
+        "潮痕 +1。你感觉某段时间被重复冲洗过。"
+      ],
+      "choices": [
+        {
+          "text": "结束调查",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "S00_05_DARKROOM_NOTE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "grantItemId": "darkroom_note",
+      "notebookEntry": "便条：潮钟响起前，别让相机对准海面。",
+      "lines": [
+        "这张便条不是我写的。",
+        "“潮钟响起前，别让相机对准海面。”",
+        "潮钟是灯塔旧钟的别称。三年前航最后一次被人看见，就是去灯塔方向。",
+        "但现在去灯塔的路被封了。我们需要钥匙，或者找到久我先生的巡逻路线。"
+      ],
+      "choices": [
+        {
+          "text": "记录便条",
+          "nextNode": "CHAPTER_ONE_OBJECTIVE",
+          "trustDelta": 1,
+          "tideDelta": 0
+        },
+        {
+          "text": "先测试相机",
+          "nextNode": "CAMERA_TUTORIAL",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "CAMERA_TUTORIAL",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "grantItemId": "old_camera",
+      "notebookEntry": "获得道具：旧相机。可拍摄回声残留。",
+      "lines": [
+        "获得道具：旧相机后，可在道具界面装备，或按 3 快捷装备。",
+        "按 Q 或鼠标左键使用已装备道具。旧相机可记录回声残留。"
+      ],
+      "choices": [
+        {
+          "text": "结束教程",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "CHAPTER_ONE_OBJECTIVE",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "第一章目标更新：整理照相馆证据，寻找通往灯塔的钥匙。",
+        "当前可查看内容：裂纹贝壳、航的照片、异常底片、暗房便条、旧相机。"
+      ],
+      "choices": [
+        {
+          "text": "结束当前调查",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "HARBOR_WET_FOOTPRINTS",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：潮湿脚印。从码头通向照相馆，鞋底花纹和航旧鞋一致。",
+      "lines": [
+        "石板路是干的，只有这一串脚印像刚从海里走出来。",
+        "脚印没有回头，一直朝照相馆方向延伸。",
+        "鞋底花纹……我记得航以前有一双这样的旧帆布鞋。",
+        "如果这是回声，它不是随机出现的。它在指路。"
+      ],
+      "choices": [
+        {
+          "text": "记录脚印",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "BREAKWATER_LAMP",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：海堤旧灯柱。航的照片背景和这里一致。",
+      "lines": [
+        "旧灯柱的编号是 H-07，照片里也能看见同样的锈斑。",
+        "灯罩内侧卡着一小片蓝色胶片，边缘被海盐磨白。",
+        "相机取景框对准灯柱时，海面上短暂浮出一条白线。",
+        "这条线指向灯塔，但通往灯塔的路被封住了。"
+      ],
+      "choices": [
+        {
+          "text": "收起胶片碎片",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "CLINIC_NOTICE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：诊所记录板。三年前潮祭夜的急诊记录被涂改。",
+      "lines": [
+        "白石诊所的记录板被擦过很多次，最底下还留着浅浅的字痕。",
+        "8 月 12 日，17:10，海堤外伤，未登记姓名。",
+        "旁边写着“不要交给巡逻队”，又被人用红笔划掉。",
+        "这不像普通失踪案，更像有人刻意让记录断开。"
+      ],
+      "choices": [
+        {
+          "text": "记录涂改痕迹",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "TIDE_GAUGE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：潮位尺。读数停在满潮，但海面已经退下去。",
+      "lines": [
+        "潮位尺上还挂着湿痕，刻度停在满潮线。",
+        "可现在明明是退潮，木桩底部都露出来了。",
+        "如果时间在某些地方没有同步，码头可能比照相馆慢了几分钟。",
+        "16:20 这个时间越来越不像巧合。"
+      ],
+      "choices": [
+        {
+          "text": "记录潮位异常",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "WAREHOUSE_DOOR",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：旧仓库门缝。有未干的显影液痕迹。",
+      "lines": [
+        "旧仓库门缝里有一条暗色水痕。",
+        "不是海水，是显影液。味道和暗房里的一样。",
+        "有人把照相馆的东西带到这里，又在门外停了很久。",
+        "门锁从里面扣上了，现在打不开。"
+      ],
+      "choices": [
+        {
+          "text": "记录仓库痕迹",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "DEVELOPER_TRAY",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "线索：显影药水槽。药水表面浮着钟摆一样的白线。",
+      "lines": [
+        "显影液没有完全静止，水面上有一道白线来回摆动。",
+        "像灯塔旧钟的钟摆。",
+        "我把旧相机对准药水槽时，取景框里出现了海堤灯柱。",
+        "照相馆、海堤、灯塔之间有一条看不见的线。"
+      ],
+      "choices": [
+        {
+          "text": "记录药水槽",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "PHOTO_DRYING_RACK",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "notebookEntry": "线索：照片晾架。三张海堤照片显影顺序和拍摄时间相反。",
+      "lines": [
+        "这些照片不是我挂上去的。",
+        "第一张最晚拍，却最先显影完成。",
+        "第二张里灯柱旁边多了一个人影，第三张人影不见了，只剩脚印。",
+        "澄人，我们可能不是在找航出现的地点，而是在找他消失前的顺序。"
+      ],
+      "choices": [
+        {
+          "text": "记录照片顺序",
+          "nextNode": "END",
+          "trustDelta": 1,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "CLINIC_MEDICINE_CABINET",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "notebookEntry": "线索：药柜。少了一卷绷带，登记时间同样是 16:20。",
+      "lines": [
+        "药柜少了一卷绷带，登记时间写着 16:20。",
+        "可我记得那卷绷带是在傍晚之后才被拿走的。",
+        "如果记录没有错，那就是记忆错了。",
+        "你们最好在潮钟响前离开海边。"
+      ],
+      "choices": [
+        {
+          "text": "记录药柜",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "SHRINE_WATER_BASIN",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "notebookEntry": "线索：手水舍水盘。倒影里出现灯塔而不是天空。",
+      "lines": [
+        "不要盯着水盘太久。",
+        "水会把人想看的东西映出来，也会把人不敢看的东西留下。",
+        "你看见灯塔，说明你已经被那边的回声认出来了。",
+        "带着贝壳走，别空手去听钟。"
+      ],
+      "choices": [
+        {
+          "text": "记录水盘倒影",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "KUGA_PATROL_NOTICE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "notebookEntry": "线索：巡逻告示。灯塔封锁线在 17:00 前换岗。",
+      "lines": [
+        "巡逻告示写得很正式，像是怕人看不懂，又怕人真的看懂。",
+        "灯塔封锁线：16:30 巡查，17:00 换岗，潮钟响后禁止通行。",
+        "如果想靠近灯塔，换岗前后是唯一空隙。",
+        "但久我莲司就在附近，他一定知道更多。"
+      ],
+      "choices": [
+        {
+          "text": "记录巡逻时间",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "SHRINE_APPROACH_LOCKED",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "notebookEntry": "线索：神社参道被封，潮祭前夜的绳结挂反了。",
+      "lines": [
+        "参道今天不开放。",
+        "潮祭前夜的绳结挂反了，说明有人在昨晚之后重新布置过。",
+        "孩子，如果你听见钟声从海面传来，不要回答。",
+        "去问莲司。他手里的钥匙，未必只开灯塔的门。"
+      ],
+      "choices": [
+        {
+          "text": "追问绳结",
+          "nextNode": "MASAGO_SHRINE",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "暂时离开",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "LIGHTHOUSE_BLOCKADE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "notebookEntry": "目标：灯塔封锁线。需要钥匙或换岗时机。",
+      "lines": [
+        "封锁线后面是通往灯塔的坡道。",
+        "铁门很新，锁却是旧式的，像临时从别处拿来。",
+        "门缝里有潮水干掉后的盐痕，说明这扇门曾经被海水淹过。",
+        "现在硬闯只会惊动巡逻队。先找钥匙，或者确认换岗时间。"
+      ],
+      "choices": [
+        {
+          "text": "记录灯塔目标",
+          "nextNode": "CHAPTER_ONE_OBJECTIVE",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "RENJI_PATROL",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "serious",
+      "lines": [
+        "海原澄人。你回来得不是时候。",
+        "灯塔封锁不是给游客看的，是为了防止有人在潮钟响后还留在海边。",
+        "三年前的案子我查过。记录缺口不是没有，而是被人拿走了。",
+        "如果你真想帮璃，就把证据按顺序整理出来。别只追着回声跑。"
+      ],
+      "choices": [
+        {
+          "text": "询问钥匙",
+          "nextNode": "RENJI_KEY_WARNING",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "RENJI_KEY_WARNING",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "serious",
+      "notebookEntry": "线索：久我承认记录缺口存在，但不愿交出灯塔钥匙。",
+      "lines": [
+        "钥匙不在我身上。",
+        "就算在，我也不会现在交给你。",
+        "先证明照片、底片和脚印都指向同一个时间点。",
+        "等你能说清 16:20 到 17:00 之间发生了什么，再来找我。"
+      ],
+      "choices": [
+        {
+          "text": "记录久我的条件",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "NAGI_CLINIC",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "lines": [
+        "你看见记录板了？那不是我写的。",
+        "三年前潮祭夜，诊所确实接过一个浑身是海水的人。",
+        "可第二天记录消失了，连值班人的记忆也像被冲淡。",
+        "如果你的相机能拍到回声，就去海堤旧灯柱试试。那里残留最重。"
+      ],
+      "choices": [
+        {
+          "text": "记录凪的证词",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ]
+    },
+    {
+      "id": "MASAGO_SHRINE",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "lines": [
+        "潮祭不是纪念海，而是请海暂时离开。",
+        "潮钟响三次，迷路的人会听见最想听的声音。",
+        "航那孩子听见了什么，我不知道。",
+        "但璃一直在等一个没有回来的回答。你最好别让她再等三年。"
+      ],
+      "choices": [
+        {
+          "text": "记录真砂的话",
+          "nextNode": "END",
+          "trustDelta": 1,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "WATARU_ECHO",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "notebookEntry": "线索：航的回声重复 16:20，并指向灯塔方向。",
+      "lines": [
+        "……别让她来灯塔。",
+        "16:20 不是开始，是最后一次能改写的时间。",
+        "相机不是为了拍下我，是为了拍下站在我身后的人。",
+        "潮钟响起前，把底片带到灯下。"
+      ],
+      "choices": [
+        {
+          "text": "记录回声",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 2
+        }
+      ],
+      "useCinematic": true
+    },
+    {
+      "id": "REWIND_TEST",
+      "speaker": "系统",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "蓝光吞没会场。所有声音被海浪抹平。",
+        "你再次听见客船靠岸的汽笛。时间回到 8 月 12 日 16:20。"
+      ],
+      "choices": [
+        {
+          "text": "开始下一轮",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 1
+        }
+      ],
+      "useCinematic": true
+    }
+  ]
+}

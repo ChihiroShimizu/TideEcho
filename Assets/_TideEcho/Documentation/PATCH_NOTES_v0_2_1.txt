@@ -1,0 +1,9 @@
+Tide Echo Prototype v0.2.1 Patch Notes
+
+Dialogue UI adjustment:
+- Removed visible emotion labels from generated placeholder portraits.
+- Emotion remains an internal field in DialogueNode for portrait lookup only.
+- Visual novel style is now:
+  portrait + speaker name + dialogue body.
+- To replace placeholder portraits with final bust art, keep the same path/name:
+  Assets/_TideEcho/Resources/Portraits/{characterId}/{characterId}_portrait_{emotion}.png

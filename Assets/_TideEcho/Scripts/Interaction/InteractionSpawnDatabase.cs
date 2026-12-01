@@ -1,0 +1,26 @@
+using System;
+using UnityEngine;
+
+namespace TideEcho
+{
+    [Serializable]
+    public class InteractionSpawnDefinition
+    {
+        public string displayName = "调查点";
+        public Vector3 position;
+        public string dialogueNodeId = "S00_01_DOCK_ARRIVAL";
+        public string evidenceId = "";
+        [TextArea] public string notebookEntry;
+        public bool hideHintAfterInteract = true;
+        public bool showIcon = true;
+        public float iconScale = 0.22f;
+        public float colliderRadius = 0.6f;
+    }
+
+    [CreateAssetMenu(menuName = "Tide Echo/Interaction Spawn Database", fileName = "InteractionSpawnDatabase")]
+    public class InteractionSpawnDatabase : ScriptableObject
+    {
+        public GameObject pointPrefab;
+        public InteractionSpawnDefinition[] points;
+    }
+}

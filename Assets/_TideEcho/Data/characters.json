@@ -1,0 +1,109 @@
+{
+  "characters": [
+    {
+      "id": "sumito_kaibara",
+      "displayName": "海原澄人",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/sumito_kaibara",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/sumito_kaibara",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "ruri_nanase",
+      "displayName": "七濑璃",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/ruri_nanase",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/ruri_nanase",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "echo_ruri",
+      "displayName": "回声璃",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/echo_ruri",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/echo_ruri",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "wataru_nanase",
+      "displayName": "七濑航",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/wataru_nanase",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/wataru_nanase",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "renji_kuga",
+      "displayName": "久我莲司",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/renji_kuga",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/renji_kuga",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "nagi_shiraishi",
+      "displayName": "白石凪",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/nagi_shiraishi",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/nagi_shiraishi",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    },
+    {
+      "id": "masago_mido",
+      "displayName": "御堂真砂",
+      "animationRoot": "Assets/_TideEcho/Art/CharacterFullBody/masago_mido",
+      "portraitRoot": "Assets/_TideEcho/Art/Characters/Portraits/masago_mido",
+      "emotions": [
+        "neutral",
+        "happy",
+        "surprised",
+        "serious",
+        "sad",
+        "angry"
+      ],
+      "note": "Full-body animation frames are generated as complete character sprites from the char_express visual style; no layered placeholder compositing is required."
+    }
+  ]
+}

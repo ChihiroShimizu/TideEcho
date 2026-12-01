@@ -1,0 +1,43 @@
+Tide Echo Prototype v0.2 Patch Notes
+
+Fixes:
+1. Player stuck under/inside map:
+   - Removed full-map BoxCollider2D from generated map.
+   - Added four invisible boundary air walls around map bounds.
+   - Added harbor navigation blockers for sea, cliffs, building footprints, and dock-edge water.
+   - Added Tide Echo > 3. Refresh Harbor Walkable Colliders to update an already-open demo scene.
+   - Player Rigidbody2D now uses continuous collision detection to reduce tunneling through thin walls.
+   - Player interaction now uses OverlapCircleAll and filters IInteractable, so walls do not block investigation.
+
+2. Missing characters:
+   - Added all 7 character composite animation frame folders:
+     sumito_kaibara, ruri_nanase, echo_ruri, wataru_nanase, renji_kuga, nagi_shiraishi, masago_mido.
+   - Added development placeholder portraits with 6 emotions per character:
+     neutral, happy, surprised, serious, sad, angry.
+   - Added character manifest: Assets/_TideEcho/Data/characters.json.
+
+3. Scene setup:
+   - Added automatic editor bootstrap.
+   - When Unity opens the project and Demo_TideEcho.unity is missing, it auto-generates:
+     map, player, NPCs, interactables, UI, dialogue panel, boundary air walls.
+   - Manual rebuild is still available from Tide Echo > 2. Build Demo Scene.
+   - Added Tide Echo > 4. Refresh Scene Characters And Interactables to replace old placeholder scene markers.
+
+4. Placeholder visual cleanup:
+   - Interactable trigger points no longer render imported RPG item icons directly in the world.
+   - NPCs now use the same lower/upper composite sprite setup as the player instead of displaying only a lower-body animation frame.
+   - CompositeCharacterAnimator applies its first frame on Awake so characters do not appear blank until the first animation tick.
+
+5. Dialogue UI refresh:
+   - Rebuilt the dialogue box as separate portrait, speaker, text, continue, and choice regions.
+   - Choices now appear in their own right-side panel and no longer overlap dialogue text or portraits.
+   - Added Tide Echo > 5. Refresh Dialogue UI to replace the existing inactive DialogueRoot in an open scene.
+
+6. Demo scene story placement:
+   - Repositioned prologue interactables to match the dock arrival and photo shop beats in demo_dialogue.json.
+   - The harbor demo now spawns only 七濑璃 near the photo shop instead of scattering every main character across the map.
+   - Adjusted the right-side building blocker so the photo shop frontage remains reachable.
+
+Notes:
+- Portraits are placeholder images generated from existing character sprites. Replace them with final bust illustrations later using the same filenames.
+- This environment cannot run Unity Editor, so scene creation is performed by Editor scripts when the project opens.

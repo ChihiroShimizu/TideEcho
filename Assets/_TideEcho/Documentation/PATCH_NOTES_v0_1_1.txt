@@ -1,0 +1,9 @@
+Tide Echo Prototype v0.1.1 Patch Notes
+
+Fix:
+- Unity 2022.3 no longer accepts Resources.GetBuiltinResource<Font>("Arial.ttf").
+- Replaced it with Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") in:
+  Assets/_TideEcho/Editor/TideEchoDemoSceneBuilder.cs
+
+Error fixed:
+ArgumentException: Arial.ttf is no longer a valid built in font. Please use LegacyRuntime.ttf

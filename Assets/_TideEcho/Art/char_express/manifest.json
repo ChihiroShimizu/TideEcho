@@ -1,0 +1,46 @@
+{
+  "characters": [
+    {
+      "character_name_cn": "海原澄人",
+      "character_id": "sumito_kaibara",
+      "source_sheet_file": "sumito_kaibara_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "七濑璃",
+      "character_id": "ruri_nanase",
+      "source_sheet_file": "ruri_nanase_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "回声璃",
+      "character_id": "echo_ruri",
+      "source_sheet_file": "echo_ruri_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "七濑航",
+      "character_id": "wataru_nanase",
+      "source_sheet_file": "wataru_nanase_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "久我莲司",
+      "character_id": "renji_kuga",
+      "source_sheet_file": "renji_kuga_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "白石凪",
+      "character_id": "nagi_shiraishi",
+      "source_sheet_file": "nagi_shiraishi_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    },
+    {
+      "character_name_cn": "御堂真砂",
+      "character_id": "masago_mido",
+      "source_sheet_file": "masago_mido_expression_sheet_spaced.png",
+      "notes": "单张大表情图，六个表情已留出间距，便于后续切图。"
+    }
+  ]
+}

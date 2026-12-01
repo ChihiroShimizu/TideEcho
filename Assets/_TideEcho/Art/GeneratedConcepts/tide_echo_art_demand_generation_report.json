@@ -1,0 +1,26 @@
+{
+  "source_pdf": "Assets/_TideEcho/Art/tide_echo_art_demand.pdf",
+  "character_count": 7,
+  "layered_sprite_frames": 0,
+  "full_body_sprite_frames": 1024,
+  "page_reference_assets": 1,
+  "background_assets": 6,
+  "prop_assets": 10,
+  "vfx_assets": 10,
+  "sprite_contract": {
+    "cell_size_px": 128,
+    "pixels_per_unit": 128,
+    "frame_count_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "layers": [
+      "full"
+    ],
+    "background": "transparent",
+    "naming": "{character_id}_full_{action}_{direction}_{frame:00}.png"
+  }
+}

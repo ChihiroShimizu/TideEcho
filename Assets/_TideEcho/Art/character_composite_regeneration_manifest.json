@@ -1,0 +1,64 @@
+{
+  "sprite_contract": {
+    "cell_size_px": 128,
+    "pixels_per_unit": 128,
+    "frame_count_per_direction": 4,
+    "directions": ["down", "left", "right", "up"],
+    "layers": ["full"],
+    "background": "transparent",
+    "naming": "{character_id}_full_{action}_{direction}_{frame:00}.png"
+  },
+  "style_reference_root": "Assets/_TideEcho/Art/char_express",
+  "output_root": "Assets/_TideEcho/Art/CharacterFullBody",
+  "characters": [
+    {
+      "character_name_cn": "海原澄人",
+      "character_id": "sumito_kaibara",
+      "style_reference": "海原澄人_sumito_kaibara/sumito_kaibara_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "flashlight", "camera_aim", "camera_shot_flash", "melee_attack", "relic_cast", "hurt"]
+    },
+    {
+      "character_name_cn": "七濑璃",
+      "character_id": "ruri_nanase",
+      "style_reference": "七濑璃_ruri_nanase/ruri_nanase_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "camera_aim", "camera_shot", "camera_flash", "hurt"]
+    },
+    {
+      "character_name_cn": "回声璃",
+      "character_id": "echo_ruri",
+      "style_reference": "回声璃_echo_ruri/echo_ruri_expression_sheet_spaced.png",
+      "lower_actions": ["float_idle", "drift_move", "phase_dash"],
+      "upper_actions": ["neutral", "reach_interact", "echo_attack", "hurt_distort", "dissolve"]
+    },
+    {
+      "character_name_cn": "七濑航",
+      "character_id": "wataru_nanase",
+      "style_reference": "七濑航_wataru_nanase/wataru_nanase_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "attack", "echo_assist", "hurt"]
+    },
+    {
+      "character_name_cn": "久我莲司",
+      "character_id": "renji_kuga",
+      "style_reference": "久我莲司_renji_kuga/renji_kuga_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "attack", "guard", "signal_command"]
+    },
+    {
+      "character_name_cn": "白石凪",
+      "character_id": "nagi_shiraishi",
+      "style_reference": "白石凪_nagi_shiraishi/nagi_shiraishi_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "examine", "heal_aid", "hurt"]
+    },
+    {
+      "character_name_cn": "御堂真砂",
+      "character_id": "masago_mido",
+      "style_reference": "御堂真砂_masago_mido/masago_mido_expression_sheet_spaced.png",
+      "lower_actions": ["idle", "walk", "run"],
+      "upper_actions": ["neutral", "interact", "gesture", "ritual_bell", "hurt"]
+    }
+  ]
+}

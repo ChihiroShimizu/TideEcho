@@ -1,0 +1,23 @@
+潮汐回声 Unity Prototype v0.1 - 实现说明
+
+本工程已经包含：
+- Unity 2022.3.17f1 项目结构
+- 可编译的 C# 系统代码
+- Editor 菜单：Tide Echo > Build Demo Scene
+- 主角澄人复合动画帧的导入目录
+- 首批地图、道具、VFX、UI 素材的导入目录
+- Demo 剧情 JSON 与道具 JSON
+- 原剧情剧本与 Unity 开发文档副本
+
+当前 Demo 覆盖的剧本范围：
+- 序章码头到照相馆重逢的核心玩法链路
+- 调查裂纹贝壳
+- 通过对话选择影响璃信任
+- 手动测试回溯
+- 回溯笔记记录关键提示
+
+重要：
+- 本环境无法启动 Unity Editor，因此没有生成 Library 目录，也没有预生成 .unity 场景文件。
+- 请在 Unity 中打开项目后点击 Tide Echo > 2. Build Demo Scene 自动生成场景。
+- 自动场景生成脚本会先把导入的 PNG 设置为 Sprite。
+- AI 生成美术素材仍建议人工校对：透明背景、左右朝向、pivot、帧连贯性。

@@ -1,0 +1,448 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+namespace TideEcho.EditorTools
+{
+    using TideEcho;
+
+    public static class TideEchoChapterOneFlowValidator
+    {
+        private const string Root = "Assets/_TideEcho";
+        private const string ScenePath = Root + "/Scenes/Demo_TideEcho.unity";
+        private const string DialoguePath = Root + "/Data/demo_dialogue.json";
+        private const string InteractionSpawnDatabasePath = Root + "/Resources/Interaction/ChapterOneInteractables.asset";
+        private const string NpcSpawnDatabasePath = Root + "/Resources/NPC/ChapterOneNpcs.asset";
+        private static readonly HashSet<string> CriticalCinematicNodes = new HashSet<string>
+        {
+            "S00_00_PROLOGUE",
+            "S00_01_DOCK_ARRIVAL",
+            "S00_02_PHOTO_SHOP",
+            "S00_03_WATARU_PHOTO",
+            "S00_04_DARKROOM_NEGATIVE",
+            "S00_05_DARKROOM_NOTE",
+            "RENJI_KEY_WARNING",
+            "WATARU_ECHO",
+            "REWIND_TEST"
+        };
+
+        [MenuItem("Tide Echo/Validate Chapter One Flow")]
+        public static void ValidateChapterOneFlow()
+        {
+            int errors = RunValidation();
+            if (Application.isBatchMode)
+            {
+                EditorApplication.Exit(errors == 0 ? 0 : 1);
+            }
+        }
+
+        public static int RunValidation()
+        {
+            var errors = new List<string>();
+
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            ValidateDialogueGraph(errors);
+            ValidateSceneReferences(errors);
+            ValidateExpandedMap(errors);
+            ValidateInventoryUi(errors);
+            ValidateInventoryGridPopulation(errors);
+            ValidateCompositeCharacterOffsets(errors);
+            ValidateInteractableReachability(errors);
+
+            if (errors.Count == 0)
+            {
+                Debug.Log("[Tide Echo][FlowValidation] Chapter one flow validation passed.");
+            }
+            else
+            {
+                foreach (string error in errors) Debug.LogError("[Tide Echo][FlowValidation] " + error);
+            }
+
+            return errors.Count;
+        }
+
+        private static void ValidateDialogueGraph(List<string> errors)
+        {
+            var textAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(DialoguePath);
+            if (textAsset == null)
+            {
+                errors.Add("Missing dialogue database: " + DialoguePath);
+                return;
+            }
+
+            var database = JsonUtility.FromJson<DialogueDatabase>(textAsset.text);
+            if (database?.nodes == null || database.nodes.Length == 0)
+            {
+                errors.Add("Dialogue database has no nodes.");
+                return;
+            }
+
+            var ids = new HashSet<string>();
+            foreach (var node in database.nodes)
+            {
+                if (node == null || string.IsNullOrEmpty(node.id))
+                {
+                    errors.Add("Dialogue database contains an empty node id.");
+                    continue;
+                }
+
+                if (!ids.Add(node.id)) errors.Add("Duplicate dialogue node id: " + node.id);
+                if (node.lines == null || node.lines.Length == 0) errors.Add("Node has no lines: " + node.id);
+                if (node.useCinematic && !CriticalCinematicNodes.Contains(node.id))
+                    errors.Add("Only critical story nodes should use cinematic mode: " + node.id);
+                if (node.cinematicBeats != null && node.lines != null && node.cinematicBeats.Length > node.lines.Length)
+                    errors.Add("Node has more cinematic beats than dialogue lines: " + node.id);
+            }
+
+            foreach (string criticalNode in CriticalCinematicNodes)
+            {
+                var node = database.nodes.FirstOrDefault(n => n != null && n.id == criticalNode);
+                if (node == null)
+                {
+                    errors.Add("Missing critical cinematic dialogue node: " + criticalNode);
+                }
+                else if (!node.useCinematic)
+                {
+                    errors.Add("Critical story node must use cinematic mode: " + criticalNode);
+                }
+            }
+
+            var prologue = database.nodes.FirstOrDefault(n => n != null && n.id == "S00_00_PROLOGUE");
+            bool prologueGrantsShell = prologue?.cinematicBeats != null
+                && prologue.cinematicBeats.Any(beat => beat != null && beat.grantItemId == "anchor_shell");
+            if (prologueGrantsShell)
+                errors.Add("Opening prologue should show the shell but must not auto-grant anchor_shell.");
+
+            var shellNode = database.nodes.FirstOrDefault(n => n != null && n.id == "GET_SHELL");
+            if (shellNode == null || shellNode.grantItemId != "anchor_shell")
+                errors.Add("GET_SHELL must grant anchor_shell when the player chooses to pick it up.");
+
+            foreach (var node in database.nodes)
+            {
+                if (node?.choices == null) continue;
+                foreach (var choice in node.choices)
+                {
+                    if (choice == null) continue;
+                    if (string.IsNullOrEmpty(choice.text)) errors.Add("Empty choice text in node: " + node.id);
+                    if (!string.IsNullOrEmpty(choice.nextNode) && choice.nextNode != "END" && !ids.Contains(choice.nextNode))
+                    {
+                        errors.Add("Choice in node " + node.id + " points to missing node: " + choice.nextNode);
+                    }
+                }
+            }
+        }
+
+        private static void ValidateSceneReferences(List<string> errors)
+        {
+            var game = Object.FindObjectOfType<TideEchoGame>();
+            if (game == null) errors.Add("Missing TideEchoGame.");
+
+            var dialogue = Object.FindObjectOfType<DialogueManager>();
+            if (dialogue == null)
+            {
+                errors.Add("Missing DialogueManager.");
+            }
+            else
+            {
+                if (dialogue.dialogueJson == null) errors.Add("DialogueManager.dialogueJson is not assigned.");
+                if (dialogue.view == null) errors.Add("DialogueManager.view is not assigned.");
+                if (dialogue.cinematicDirector == null) errors.Add("DialogueManager.cinematicDirector is not assigned.");
+            }
+
+            var director = Object.FindObjectOfType<ReusableCinematicDirector>();
+            if (director == null)
+            {
+                errors.Add("Missing ReusableCinematicDirector.");
+            }
+            else
+            {
+                if (director.dialogueView == null) errors.Add("CinematicDirector.dialogueView is not assigned.");
+                if (director.topMask == null || director.bottomMask == null) errors.Add("Cinematic masks are not assigned.");
+                if (director.subtitleRoot == null) errors.Add("Cinematic subtitle fallback is not assigned.");
+            }
+
+            var player = Object.FindObjectOfType<PlayerController2D>();
+            if (player == null)
+            {
+                errors.Add("Missing PlayerController2D.");
+            }
+            else if ((player.interactableMask.value & (1 << player.gameObject.layer)) == 0)
+            {
+                errors.Add("Player interactableMask does not include the Default/player interaction layer.");
+            }
+
+            var spawnDatabase = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(InteractionSpawnDatabasePath);
+            if (spawnDatabase == null)
+            {
+                errors.Add("Missing interaction spawn database: " + InteractionSpawnDatabasePath);
+            }
+            else
+            {
+                if (spawnDatabase.pointPrefab == null) errors.Add("Interaction spawn database has no pointPrefab.");
+                if (spawnDatabase.points == null || spawnDatabase.points.Length < 12)
+                    errors.Add("Interaction spawn database should contain at least 12 points.");
+            }
+        }
+
+        private static void ValidateExpandedMap(List<string> errors)
+        {
+            var tilemaps = Object.FindObjectsOfType<Tilemap>();
+            if (!tilemaps.Any(t => t != null && t.name == "Ground"))
+                errors.Add("Missing chapter one Ground Tilemap.");
+            if (!tilemaps.Any(t => t != null && t.name == "Collision_Air_Walls"))
+                errors.Add("Missing chapter one collision Tilemap.");
+
+            var navigationBlockers = GameObject.Find("World_Navigation_Blockers");
+            if (navigationBlockers == null)
+            {
+                errors.Add("Missing World_Navigation_Blockers for sea/building no-walk zones.");
+            }
+            else
+            {
+                int blockerCount = navigationBlockers.GetComponentsInChildren<BoxCollider2D>().Length;
+                if (blockerCount < 12)
+                    errors.Add("World_Navigation_Blockers should contain at least 12 BoxCollider2D blockers, found " + blockerCount + ".");
+            }
+
+            var camera = Camera.main;
+            var follow = camera != null ? camera.GetComponent<CameraFollow2D>() : null;
+            if (follow == null)
+            {
+                errors.Add("Main Camera is missing CameraFollow2D.");
+            }
+            else
+            {
+                if (follow.target == null) errors.Add("CameraFollow2D.target is not assigned.");
+                if (follow.boundsSize.x < 40f || follow.boundsSize.y < 25f)
+                    errors.Add("CameraFollow2D bounds are too small for expanded chapter one map.");
+            }
+
+            var spawnDatabase = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(InteractionSpawnDatabasePath);
+            int configuredInteractables = spawnDatabase?.points != null ? spawnDatabase.points.Length : 0;
+            var npcSpawnDatabase = AssetDatabase.LoadAssetAtPath<NpcSpawnDatabase>(NpcSpawnDatabasePath);
+            int configuredNpcs = npcSpawnDatabase?.npcs != null ? npcSpawnDatabase.npcs.Length : 0;
+            var npcInteractables = Object.FindObjectsOfType<InvestigationPoint>()
+                .Count(p => p != null && !p.gameObject.name.StartsWith("Interactable_"));
+            if (configuredInteractables + configuredNpcs + npcInteractables < 12)
+                errors.Add("Expanded chapter one should have at least 12 configured interactable/NPC investigation points, found " + (configuredInteractables + configuredNpcs + npcInteractables) + ".");
+
+            if (npcSpawnDatabase == null)
+            {
+                errors.Add("Missing NPC spawn database: " + NpcSpawnDatabasePath);
+            }
+            else if (configuredNpcs < 5)
+            {
+                errors.Add("NPC spawn database should contain at least 5 NPCs, found " + configuredNpcs + ".");
+            }
+            else
+            {
+                foreach (var npc in npcSpawnDatabase.npcs)
+                {
+                    if (npc == null) continue;
+                    if (npc.prefab == null) errors.Add("NPC spawn definition has no prefab: " + npc.displayName);
+                    if (npc.scale == Vector3.zero) errors.Add("NPC spawn definition has zero scale: " + npc.displayName);
+                }
+            }
+        }
+
+        private static void ValidateCompositeCharacterOffsets(List<string> errors)
+        {
+            var animators = Object.FindObjectsOfType<CompositeCharacterAnimator>();
+            if (animators.Length == 0)
+            {
+                errors.Add("No CompositeCharacterAnimator instances found.");
+                return;
+            }
+
+            foreach (var animator in animators)
+            {
+                if (animator == null) continue;
+                if (animator.mainRenderer == null && animator.lowerRenderer == null)
+                    errors.Add(animator.name + " has no single-frame SpriteRenderer assigned.");
+
+                if (animator.upperRenderer != null && animator.upperRenderer.enabled)
+                    errors.Add(animator.name + " still has an enabled upperRenderer; single-frame animation should not composite upper/lower sprites.");
+            }
+        }
+
+        private static void ValidateInventoryUi(List<string> errors)
+        {
+            var controller = Object.FindObjectOfType<InventoryPanelController>();
+            if (controller == null)
+            {
+                errors.Add("Missing InventoryPanelController.");
+                return;
+            }
+
+            if (!controller.isActiveAndEnabled)
+                errors.Add("InventoryPanelController must be active so Tab/I can open inventory when it is empty.");
+            if (controller.root == null)
+                errors.Add("InventoryPanelController.root is not assigned.");
+            else if (controller.root == controller.gameObject)
+                errors.Add("InventoryPanelController should not live on the inactive inventory root panel.");
+        }
+
+        private static void ValidateInventoryGridPopulation(List<string> errors)
+        {
+            var game = Object.FindObjectOfType<TideEchoGame>();
+            var inventory = Object.FindObjectOfType<InventorySystem>();
+            var controller = Object.FindObjectOfType<InventoryPanelController>();
+            if (game == null || inventory == null || controller == null) return;
+
+            inventory.LoadDefinitions();
+            inventory.AddItem("anchor_shell");
+            inventory.AddItem("old_camera");
+            inventory.AddItem("dock_timetable");
+
+            controller.Open();
+            if (controller.listRoot == null)
+            {
+                errors.Add("InventoryPanelController.listRoot is not assigned after opening.");
+                return;
+            }
+
+            int visibleCells = controller.listRoot.Cast<Transform>()
+                .Count(child => child != null && child.gameObject.activeSelf && child.name.StartsWith("InventoryRow_"));
+            if (visibleCells <= 0)
+                errors.Add("InventoryPanelController did not populate visible inventory icon cells after collecting items.");
+
+            controller.Close();
+        }
+
+        private static void ValidateInteractableReachability(List<string> errors)
+        {
+            var textAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(DialoguePath);
+            var database = textAsset != null ? JsonUtility.FromJson<DialogueDatabase>(textAsset.text) : null;
+            var ids = new HashSet<string>((database?.nodes ?? new DialogueNode[0]).Where(n => n != null).Select(n => n.id));
+
+            var player = Object.FindObjectOfType<PlayerController2D>();
+            var spawnDatabase = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(InteractionSpawnDatabasePath);
+            var configuredInteractables = spawnDatabase?.points;
+            var npcSpawnDatabase = AssetDatabase.LoadAssetAtPath<NpcSpawnDatabase>(NpcSpawnDatabasePath);
+            var configuredNpcs = npcSpawnDatabase?.npcs;
+            var sceneInteractables = Object.FindObjectsOfType<InvestigationPoint>();
+            if (player == null) return;
+            if ((configuredInteractables == null || configuredInteractables.Length == 0) && (configuredNpcs == null || configuredNpcs.Length == 0) && sceneInteractables.Length == 0) return;
+
+            var solidColliders = Object.FindObjectsOfType<Collider2D>()
+                .Where(c => c != null && c.enabled && !c.isTrigger && c.GetComponent<PlayerController2D>() == null)
+                .ToArray();
+
+            if (configuredInteractables != null)
+            {
+                foreach (var point in configuredInteractables)
+                {
+                    if (point == null) continue;
+                    ValidateInteractablePoint(errors, ids, player.transform.position, solidColliders, point.displayName, point.dialogueNodeId, point.position);
+                }
+            }
+
+            if (configuredNpcs != null)
+            {
+                foreach (var npc in configuredNpcs)
+                {
+                    if (npc == null) continue;
+                    ValidateInteractablePoint(errors, ids, player.transform.position, solidColliders, "NPC_" + npc.displayName, npc.dialogueNodeId, npc.position);
+                }
+            }
+
+            foreach (var point in sceneInteractables)
+            {
+                if (point == null || point.gameObject.name.StartsWith("Interactable_")) continue;
+                ValidateInteractablePoint(errors, ids, player.transform.position, solidColliders, point.name, point.dialogueNodeId, point.transform.position);
+            }
+        }
+
+        private static void ValidateInteractablePoint(
+            List<string> errors,
+            HashSet<string> dialogueIds,
+            Vector2 playerPosition,
+            Collider2D[] solidColliders,
+            string pointName,
+            string dialogueNodeId,
+            Vector2 pointPosition)
+        {
+            if (!string.IsNullOrEmpty(dialogueNodeId) && !dialogueIds.Contains(dialogueNodeId))
+                errors.Add(pointName + " points to missing dialogue node: " + dialogueNodeId);
+
+            if (IsBlocked(playerPosition, solidColliders))
+                errors.Add("Player spawn is inside a solid collider.");
+
+            if (IsBlocked(pointPosition, solidColliders))
+                errors.Add(pointName + " is inside a solid collider.");
+
+            if (!HasGridPath(playerPosition, pointPosition, solidColliders))
+                errors.Add("No coarse walkable path from player spawn to " + pointName + ".");
+        }
+
+        private static bool IsBlocked(Vector2 point, Collider2D[] solidColliders)
+        {
+            return solidColliders.Any(c => c.OverlapPoint(point));
+        }
+
+        private static bool HasGridPath(Vector2 start, Vector2 goal, Collider2D[] solidColliders)
+        {
+            const float cell = 0.5f;
+            const float bodyRadius = 0.24f;
+            const int maxVisited = 120000;
+            const int maxSearchDistanceCells = 190;
+
+            Vector2Int ToCell(Vector2 p) => new Vector2Int(Mathf.RoundToInt(p.x / cell), Mathf.RoundToInt(p.y / cell));
+            Vector2 ToWorld(Vector2Int p) => new Vector2(p.x * cell, p.y * cell);
+
+            Vector2Int s = ToCell(start);
+            Vector2Int g = ToCell(goal);
+            var queue = new Queue<Vector2Int>();
+            var visited = new HashSet<Vector2Int>();
+            Vector2Int[] dirs =
+            {
+                new Vector2Int(1, 0),
+                new Vector2Int(-1, 0),
+                new Vector2Int(0, 1),
+                new Vector2Int(0, -1),
+            };
+
+            queue.Enqueue(s);
+            visited.Add(s);
+
+            while (queue.Count > 0 && visited.Count < maxVisited)
+            {
+                var current = queue.Dequeue();
+                if (Vector2Int.Distance(current, g) <= Mathf.CeilToInt(1.1f / cell)) return true;
+
+                foreach (var dir in dirs)
+                {
+                    var next = current + dir;
+                    if (visited.Contains(next)) continue;
+                    if (Vector2Int.Distance(next, s) > maxSearchDistanceCells) continue;
+                    if (IsCircleBlocked(ToWorld(next), bodyRadius, solidColliders)) continue;
+
+                    visited.Add(next);
+                    queue.Enqueue(next);
+                }
+            }
+
+            return false;
+        }
+
+        private static bool IsCircleBlocked(Vector2 center, float radius, Collider2D[] solidColliders)
+        {
+            foreach (var collider in solidColliders)
+            {
+                if (collider.OverlapPoint(center)) return true;
+
+                Vector2 closest = collider.ClosestPoint(center);
+                if (closest == center) continue;
+
+                if ((closest - center).sqrMagnitude < radius * radius) return true;
+            }
+
+            return false;
+        }
+    }
+}
+#endif
