@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 ART_ROOT = ROOT / "Assets/_TideEcho/Art"
 PDF = ART_ROOT / "tide_echo_art_demand.pdf"
 EXTRACTED = ART_ROOT / "GeneratedConcepts/tide_echo_art_demand_pages"

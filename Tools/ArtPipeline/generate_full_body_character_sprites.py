@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "Assets" / "_TideEcho"
 OUT_ROOT = ROOT / "Art" / "CharacterFullBody"
 SIZE = (96, 128)
 SCALE = 1

@@ -27,3 +27,7 @@
 *.unitypackage
 crashlytics-buildid.txt
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc

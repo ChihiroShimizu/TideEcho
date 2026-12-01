@@ -10,7 +10,7 @@ from typing import Iterable
 from PIL import Image
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "Assets" / "_TideEcho"
 SOURCE_ROOT = ROOT / "Art" / "fullbodyanim"
 OUT_ROOT = ROOT / "Art" / "CharacterFullBody"
 DIRECTIONS = ("down", "left", "right", "up")
