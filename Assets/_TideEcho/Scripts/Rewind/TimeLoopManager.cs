@@ -201,7 +201,12 @@ namespace TideEcho
             string label = string.IsNullOrEmpty(reason) ? "回溯" : reason;
             game.Notebook?.AddEntry("第 " + state.loopIndex + " 周目开始：" + label);
 
-            if (player != null) player.position = dockSpawnPosition;
+            if (player != null)
+            {
+                var guard = player.GetComponent<WalkableGuard>();
+                if (guard != null) guard.Teleport(dockSpawnPosition);
+                else player.position = dockSpawnPosition;
+            }
             game.RefreshHud();
 
             if (state.tideMark >= StoryKeys.TideMax)

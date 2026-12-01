@@ -723,7 +723,8 @@ namespace TideEcho.EditorTools
 
             _chapterOneMapBounds = new Bounds(Vector3.zero, new Vector3(width, height, 1f));
             CreateBoundaryWalls(_chapterOneMapBounds);
-            CreateHarborNavigationBlockers(_chapterOneMapBounds);
+            // M1：碰撞改为由 Tile 决定（水面层 + 障碍层，实心 Polygons）。不再生成手写坐标的 NoWalk 方块。
+            TideEchoMapCollisionTools.SplitCollisionLayers(grid.transform);
         }
 
         private sealed class ChapterOneTiles
@@ -1118,6 +1119,7 @@ namespace TideEcho.EditorTools
 
             var tool = root.AddComponent<PlayerToolController>();
             tool.equippedTool = ToolType.None;
+            root.AddComponent<WalkableGuard>().bodyCollider = col;
             var controller = root.AddComponent<PlayerController2D>();
             controller.characterAnimator = animator;
             controller.toolController = tool;
