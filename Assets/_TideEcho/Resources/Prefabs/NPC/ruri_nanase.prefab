@@ -606,7 +606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u4E03\u6FD1\u7483"
-  dialogueNodeId: S00_02_PHOTO_SHOP
+  dialogueNodeId: NPC_RURI
   evidenceId: 
   notebookEntry: "\u4E0E \u4E03\u6FD1\u7483 \u5BF9\u8BDD\u3002"
   iconSprite: {fileID: 0}

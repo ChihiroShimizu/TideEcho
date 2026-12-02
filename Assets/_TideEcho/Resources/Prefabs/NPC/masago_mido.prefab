@@ -720,7 +720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u5FA1\u5802\u771F\u7802"
-  dialogueNodeId: MASAGO_SHRINE
+  dialogueNodeId: NPC_MASAGO
   evidenceId: 
   notebookEntry: "\u4E0E \u5FA1\u5802\u771F\u7802 \u5BF9\u8BDD\u3002"
   iconSprite: {fileID: 0}

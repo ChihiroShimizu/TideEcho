@@ -204,27 +204,11 @@
         }
       ],
       "useCinematic": true,
-      "branches": [
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "anchor_shell",
-              "op": "item"
-            },
-            {
-              "key": "anchor_shell",
-              "op": "!anchored"
-            }
-          ],
-          "nextNode": "S01_02_DARKROOM_REVISIT"
-        }
-      ],
       "effects": [
+        {
+          "op": "flag",
+          "key": "seen_S00_02"
+        },
         {
           "op": "time",
           "text": "12 17:05"
@@ -248,6 +232,10 @@
         "行，你赢了。那上一次，我最后怎么样了？"
       ],
       "effects": [
+        {
+          "op": "flag",
+          "key": "seen_S01_02"
+        },
         {
           "op": "time",
           "text": "12 17:20"
@@ -358,6 +346,17 @@
           "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
+        }
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "anchor_shell",
+              "op": "!item"
+            }
+          ],
+          "nextNode": "RURI_ASK_SHELL"
         }
       ]
     },
@@ -874,6 +873,12 @@
           "trustDelta": 0,
           "tideDelta": 0
         }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_RENJI_PATROL"
+        }
       ]
     },
     {
@@ -916,6 +921,12 @@
           "trustDelta": 0,
           "tideDelta": 0
         }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_NAGI_CLINIC"
+        }
       ]
     },
     {
@@ -935,6 +946,12 @@
           "nextNode": "END",
           "trustDelta": 1,
           "tideDelta": 0
+        }
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_MASAGO_SHRINE"
         }
       ]
     },
@@ -958,7 +975,13 @@
           "tideDelta": 0
         }
       ],
-      "useCinematic": true
+      "useCinematic": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_WATARU_ECHO"
+        }
+      ]
     },
     {
       "id": "REWIND_TEST",
@@ -1038,6 +1061,489 @@
           "tideDelta": 0
         }
       ]
+    },
+    {
+      "id": "NPC_RURI",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "anchor_shell",
+              "op": "!anchored"
+            },
+            {
+              "key": "seen_S01_02",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "S01_02_DARKROOM_REVISIT"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "anchor_shell",
+              "op": "!anchored"
+            }
+          ],
+          "nextNode": "S01_02_SHELL_CONFIRM"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "trustRift",
+              "op": "flag"
+            }
+          ],
+          "nextNode": "RURI_RIFT_IDLE"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "ruriKnowsDisappearance",
+              "op": "flag"
+            }
+          ],
+          "nextNode": "RURI_TOLD_IDLE"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "key": "seen_S01_02",
+              "op": "flag"
+            },
+            {
+              "key": "ruriKnowsDisappearance",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "RURI_CONCEAL_IDLE"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "nextNode": "RURI_TRUSTED_IDLE"
+        },
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_02",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "S00_02_PHOTO_SHOP"
+        },
+        {
+          "conditions": [
+            {
+              "key": "talk_ruri",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "RURI_L0_IDLE_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "RURI_L0_IDLE_2"
+        }
+      ]
+    },
+    {
+      "id": "RURI_L0_IDLE_1",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "angry",
+      "lines": [
+        "西岸，十点半。迟到我就把你三年前的底片全冲出来。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_ruri",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "RURI_L0_IDLE_2",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "别站在光线里，我在修相机。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "RURI_TOLD_IDLE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "盯紧我，这是命令。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "RURI_CONCEAL_IDLE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "你的表情像在藏东西……先不问。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "RURI_RIFT_IDLE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "sad",
+      "lines": [
+        "我在等你自己开口。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "RURI_TRUSTED_IDLE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "底片我再排一遍，你去问凪医生。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "RURI_ASK_SHELL",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "……你说我送过你一枚贝壳？",
+        "码头那枚裂纹贝壳——去拿来给我看看。要是真的是那枚，我就再信你一点。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "璃想看那枚裂纹贝壳。它应该还在码头。"
+        }
+      ]
+    },
+    {
+      "id": "NPC_RENJI",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_RENJI_PATROL",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "RENJI_PATROL"
+        },
+        {
+          "conditions": [
+            {
+              "key": "talk_renji",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "RENJI_IDLE_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "RENJI_IDLE_2"
+        }
+      ]
+    },
+    {
+      "id": "RENJI_IDLE_1",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "serious",
+      "lines": [
+        "封锁线不是装饰品。所以呢？"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "再问钥匙的事",
+          "nextNode": "RENJI_KEY_WARNING",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_renji",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "RENJI_IDLE_2",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "neutral",
+      "lines": [
+        "小鬼，回民宿去。"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "再问钥匙的事",
+          "nextNode": "RENJI_KEY_WARNING",
+          "trustDelta": 0,
+          "tideDelta": 0
+        },
+        {
+          "text": "结束对话",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "NPC_NAGI",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_NAGI_CLINIC",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "NAGI_CLINIC"
+        },
+        {
+          "conditions": [
+            {
+              "key": "talk_nagi",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "NAGI_IDLE_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "NAGI_IDLE_2"
+        }
+      ]
+    },
+    {
+      "id": "NAGI_IDLE_1",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "lines": [
+        "从临床角度，你该去睡觉。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_nagi",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "NAGI_IDLE_2",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "lines": [
+        "那位渔民的脉搏 19:12 会乱一次，我在记。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "NPC_MASAGO",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_MASAGO_SHRINE",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "MASAGO_SHRINE"
+        },
+        {
+          "conditions": [
+            {
+              "key": "talk_masago",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "MASAGO_IDLE_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "MASAGO_IDLE_2"
+        }
+      ]
+    },
+    {
+      "id": "MASAGO_IDLE_1",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "lines": [
+        "潮来不问人。先把行李放下吧。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_masago",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "MASAGO_IDLE_2",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "lines": [
+        "祭典三天，别往西岸跑。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "NPC_WATARU",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_WATARU_ECHO",
+              "op": "!flag"
+            }
+          ],
+          "nextNode": "WATARU_ECHO"
+        },
+        {
+          "conditions": [
+            {
+              "key": "talk_wataru",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "WATARU_IDLE_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "WATARU_IDLE_2"
+        }
+      ]
+    },
+    {
+      "id": "WATARU_IDLE_1",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "……璃，没事的。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_wataru",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "WATARU_IDLE_2",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "……璃……没事的……"
+      ],
+      "useCinematic": false
     }
   ]
 }

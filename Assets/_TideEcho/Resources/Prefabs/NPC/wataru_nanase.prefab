@@ -572,7 +572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u4E03\u6FD1\u822A\u7684\u56DE\u58F0"
-  dialogueNodeId: WATARU_ECHO
+  dialogueNodeId: NPC_WATARU
   evidenceId: 
   notebookEntry: "\u4E0E \u4E03\u6FD1\u822A\u7684\u56DE\u58F0 \u5BF9\u8BDD\u3002"
   iconSprite: {fileID: 0}

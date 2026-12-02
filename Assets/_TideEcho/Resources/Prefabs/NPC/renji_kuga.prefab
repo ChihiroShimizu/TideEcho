@@ -1216,7 +1216,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u4E45\u6211\u83B2\u53F8"
-  dialogueNodeId: RENJI_PATROL
+  dialogueNodeId: NPC_RENJI
   evidenceId: 
   notebookEntry: "\u4E0E \u4E45\u6211\u83B2\u53F8 \u5BF9\u8BDD\u3002"
   iconSprite: {fileID: 0}

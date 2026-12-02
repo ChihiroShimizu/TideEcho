@@ -128,7 +128,7 @@ namespace TideEcho
                 Def("海堤旧灯柱", -22f, -2.5f, "BREAKWATER_LAMP", "breakwater_lamp", "线索：航的照片背景里出现过这盏旧灯。"),
                 Def("潮位尺", -12f, -12.2f, "TIDE_GAUGE", "tide_gauge", "线索：潮位尺读数停在满潮线。"),
                 Def("旧仓库门缝", -20f, 3.0f, "WAREHOUSE_DOOR", "warehouse_mark", "线索：旧仓库门缝里有未干的显影液痕迹。"),
-                Def("照相馆门口", 7f, 2.2f, "S00_02_PHOTO_SHOP", "", "地点：七濑家的旧照相馆。"),
+                Def("照相馆门口", 7f, 2.2f, "NPC_RURI", "", "地点：七濑家的旧照相馆。"),
                 Def("航的照片", 5.4f, 0.8f, "S00_03_WATARU_PHOTO", "wataru_photo", "证据：航的照片。日期是昨天，照片里却站着三年前失踪的人。"),
                 Def("旧相机", 8.9f, 0.8f, "CAMERA_TUTORIAL", "old_camera", "获得道具：旧相机。可拍摄回声残留。"),
                 Def("暗房底片", 10.7f, 0.2f, "S00_04_DARKROOM_NEGATIVE", "photo_negative", "证据：异常底片。编号、日期和照片内容互相矛盾。"),

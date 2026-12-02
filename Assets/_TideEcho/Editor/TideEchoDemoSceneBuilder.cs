@@ -1218,7 +1218,7 @@ namespace TideEcho.EditorTools
             CreatePoint("旧仓库门缝", new Vector3(-20f, 3.0f, 0), "WAREHOUSE_DOOR", "warehouse_mark",
                 "线索：旧仓库门缝里有未干的显影液痕迹。");
 
-            CreatePoint("照相馆门口", new Vector3(7f, 2.2f, 0), "S00_02_PHOTO_SHOP", "",
+            CreatePoint("照相馆门口", new Vector3(7f, 2.2f, 0), "NPC_RURI", "",
                 "关键句：下一次，先去照相馆暗房。");
 
             CreatePoint("航的照片", new Vector3(5.4f, 0.8f, 0), "S00_03_WATARU_PHOTO", "wataru_photo",
@@ -1338,11 +1338,11 @@ namespace TideEcho.EditorTools
 
         private static void CreateAllCharacterNpcs()
         {
-            CreateNpc("七濑璃", "ruri_nanase", new Vector3(6.6f, 2.8f, 0), "S00_02_PHOTO_SHOP");
-            CreateNpc("久我莲司", "renji_kuga", new Vector3(18.4f, 13.3f, 0), "RENJI_PATROL");
-            CreateNpc("白石凪", "nagi_shiraishi", new Vector3(-15.2f, 2.0f, 0), "NAGI_CLINIC");
-            CreateNpc("御堂真砂", "masago_mido", new Vector3(10.7f, 11.2f, 0), "MASAGO_SHRINE");
-            CreateNpc("七濑航的回声", "wataru_nanase", new Vector3(-22.4f, -1.2f, 0), "WATARU_ECHO");
+            CreateNpc("七濑璃", "ruri_nanase", new Vector3(6.6f, 2.8f, 0), "NPC_RURI");
+            CreateNpc("久我莲司", "renji_kuga", new Vector3(18.4f, 13.3f, 0), "NPC_RENJI");
+            CreateNpc("白石凪", "nagi_shiraishi", new Vector3(-15.2f, 2.0f, 0), "NPC_NAGI");
+            CreateNpc("御堂真砂", "masago_mido", new Vector3(10.7f, 11.2f, 0), "NPC_MASAGO");
+            CreateNpc("七濑航的回声", "wataru_nanase", new Vector3(-22.4f, -1.2f, 0), "NPC_WATARU");
         }
 
         private static void CreateNpcSpawnManager()

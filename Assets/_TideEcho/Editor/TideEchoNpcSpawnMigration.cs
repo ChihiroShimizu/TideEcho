@@ -60,11 +60,11 @@ namespace TideEcho.EditorTools
         {
             return new[]
             {
-                Def("七濑璃", "ruri_nanase", 6.6f, 2.8f, "S00_02_PHOTO_SHOP"),
-                Def("久我莲司", "renji_kuga", 18.4f, 13.3f, "RENJI_PATROL"),
-                Def("白石凪", "nagi_shiraishi", -15.2f, 2.0f, "NAGI_CLINIC"),
-                Def("御堂真砂", "masago_mido", 10.7f, 11.2f, "MASAGO_SHRINE"),
-                Def("七濑航的回声", "wataru_nanase", -22.4f, -1.2f, "WATARU_ECHO")
+                Def("七濑璃", "ruri_nanase", 6.6f, 2.8f, "NPC_RURI"),
+                Def("久我莲司", "renji_kuga", 18.4f, 13.3f, "NPC_RENJI"),
+                Def("白石凪", "nagi_shiraishi", -15.2f, 2.0f, "NPC_NAGI"),
+                Def("御堂真砂", "masago_mido", 10.7f, 11.2f, "NPC_MASAGO"),
+                Def("七濑航的回声", "wataru_nanase", -22.4f, -1.2f, "NPC_WATARU")
             };
         }
 

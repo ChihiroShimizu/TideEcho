@@ -71,7 +71,7 @@ MonoBehaviour:
     colliderRadius: 0.6
   - displayName: "\u7167\u76F8\u9986\u95E8\u53E3"
     position: {x: 101.293335, y: 2.9866667, z: 0}
-    dialogueNodeId: S00_02_PHOTO_SHOP
+    dialogueNodeId: NPC_RURI
     evidenceId: 
     notebookEntry: "\u5730\u70B9\uFF1A\u4E03\u6FD1\u5BB6\u7684\u65E7\u7167\u76F8\u9986\u3002"
     hideHintAfterInteract: 1

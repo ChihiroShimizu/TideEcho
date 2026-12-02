@@ -924,7 +924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   displayName: "\u767D\u77F3\u51EA"
-  dialogueNodeId: NAGI_CLINIC
+  dialogueNodeId: NPC_NAGI
   evidenceId: 
   notebookEntry: "\u4E0E \u767D\u77F3\u51EA \u5BF9\u8BDD\u3002"
   iconSprite: {fileID: 0}

@@ -98,3 +98,21 @@ flowchart LR
 - `talk_ruri` 是本周目变量，回溯自动清零；换时段时用效果 `{"op":"set","key":"talk_ruri","value":0}` 清零。
 - `S00_02_PHOTO_SHOP` 的 effects 里加 `{"op":"flag","key":"seen_S00_02"}`。
 - NPC 的 dialogueNodeId 统一指向 `NPC_<名字>` 入口节点，剧情节点不再直接挂在 NPC 上。
+
+## 4. 对话审查记录（2026-12-02）
+
+已实现 §3.4 的入口节点方案：NPC 的 `dialogueNodeId` 统一指向 `NPC_RURI / NPC_RENJI / NPC_NAGI / NPC_MASAGO / NPC_WATARU`，由 branches 决定播放剧情还是重复闲聊。
+
+| # | 问题 | 后果 | 处理 |
+|---|---|---|---|
+| 1 | NPC 直接挂剧情节点，每次对话都重播整段剧情 | 璃的重逢戏、航的回声演出无限重播 | 入口节点 + `seen_<节点>` 本周目旗标 + `talk_<npc>` 计数轮换闲聊 |
+| 2 | 带 trustDelta 的选项可重复触发（相信她 / 记录真砂的话） | 璃信任度可刷 | 剧情只播一次，闲聊节点无数值效果 |
+| 3 | `S00_02` 的 time 效果每次对话都把时间拨回 17:05 | 时间倒流、可跳过潮钟 | 同上，只在首次播放时生效 |
+| 4 | 第 1 周目起没带贝壳时跳过暗房重逢分支，璃说第 0 周目台词 | 剧情矛盾 | 第 1 周目起无论是否带贝壳都进入 S01-02；没带贝壳时 `S01_02_SHELL_CONFIRM` 转到 `RURI_ASK_SHELL`，拿到贝壳再来才锚定 |
+| 5 | `S01_02_DARKROOM_REVISIT` 可重复进入 | concealCount（跨周目）和信任度可刷 | `seen_S01_02` 旗标，本周目只进一次 |
+| 6 | 照相馆门口调查点也挂着 S00_02 | 不和璃说话也能触发她的剧情 | 改指向 `NPC_RURI` |
+| 7 | 演出节拍（移动/等待）播放中按空格会翻页 | 跳过台词、角色停在半路 | `_beatPlaying` 期间忽略 Continue |
+| 8 | 鼠标点过按钮后按空格/回车，按钮 Submit 和键盘同时翻页 | 一次按键翻两页 | 对话期间清除 EventSystem 选中；同一帧只翻一页；Choose 仅在等待选项时生效 |
+| 9 | FlowValidator 仍按旧单张地图检查（Ground/World_Navigation_Blockers/全局寻路） | 大量误报，真正的问题被淹没 | 改为按 MapArea 检查碰撞与出生点，跨区域的点从该区域入口寻路，网格 0.25 |
+
+已知未处理：`ASK_KUGA` 没有入口（孤立节点，保留待 S00 选项接入）；NPC 仍全天在场，需要日程系统（见 DEV_PLAN M1.5）。

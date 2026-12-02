@@ -199,22 +199,20 @@ namespace TideEcho.EditorTools
 
         private static void ValidateExpandedMap(List<string> errors)
         {
-            var tilemaps = Object.FindObjectsOfType<Tilemap>();
-            if (!tilemaps.Any(t => t != null && t.name == "Ground"))
-                errors.Add("Missing chapter one Ground Tilemap.");
-            if (!tilemaps.Any(t => t != null && t.name == "Collision_Air_Walls"))
-                errors.Add("Missing chapter one collision Tilemap.");
-
-            var navigationBlockers = GameObject.Find("World_Navigation_Blockers");
-            if (navigationBlockers == null)
+            // 手绘地图区域结构：每个 MapArea 都要有由行走遮罩生成的 Collision_Blocked 碰撞 Tilemap 和至少一个出生点。
+            var areas = Object.FindObjectsOfType<MapArea>();
+            if (areas.Length == 0)
+                errors.Add("No MapArea found. Run Tide Echo/Map/Build Areas From Painted Maps.");
+            foreach (var area in areas)
             {
-                errors.Add("Missing World_Navigation_Blockers for sea/building no-walk zones.");
-            }
-            else
-            {
-                int blockerCount = navigationBlockers.GetComponentsInChildren<BoxCollider2D>().Length;
-                if (blockerCount < 12)
-                    errors.Add("World_Navigation_Blockers should contain at least 12 BoxCollider2D blockers, found " + blockerCount + ".");
+                if (area == null) continue;
+                var blocked = area.GetComponentsInChildren<Tilemap>(true).FirstOrDefault(t => t.name == "Collision_Blocked");
+                if (blocked == null || blocked.GetComponent<TilemapCollider2D>() == null)
+                    errors.Add("MapArea " + area.areaId + " has no Collision_Blocked tilemap collider.");
+                else if (blocked.GetComponent<WorldBlocker>() == null)
+                    errors.Add("MapArea " + area.areaId + " collision is missing WorldBlocker.");
+                if (area.GetComponentsInChildren<AreaSpawnPoint>(true).Length == 0)
+                    errors.Add("MapArea " + area.areaId + " has no AreaSpawnPoint.");
             }
 
             var camera = Camera.main;
@@ -226,8 +224,7 @@ namespace TideEcho.EditorTools
             else
             {
                 if (follow.target == null) errors.Add("CameraFollow2D.target is not assigned.");
-                if (follow.boundsSize.x < 40f || follow.boundsSize.y < 25f)
-                    errors.Add("CameraFollow2D bounds are too small for expanded chapter one map.");
+                // 相机边界由 AreaManager 按当前区域设置，这里不再检查固定大小。
             }
 
             var spawnDatabase = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(InteractionSpawnDatabasePath);
@@ -384,8 +381,30 @@ namespace TideEcho.EditorTools
             if (IsBlocked(pointPosition, solidColliders))
                 errors.Add(pointName + " is inside a solid collider.");
 
-            if (!HasGridPath(playerPosition, pointPosition, solidColliders))
-                errors.Add("No coarse walkable path from player spawn to " + pointName + ".");
+            // 地图按区域（MapArea）拆分，区域之间靠 AreaExit 传送。
+            // 和玩家不在同一区域的点，从它所在区域的出生点（各入口）出发检查可达性。
+            var starts = new List<Vector2>();
+            var areas = Object.FindObjectsOfType<MapArea>();
+            var pointArea = areas.FirstOrDefault(a => a != null && a.Contains(pointPosition));
+            var playerArea = areas.FirstOrDefault(a => a != null && a.Contains(playerPosition));
+            if (areas.Length > 0 && pointArea == null)
+            {
+                errors.Add(pointName + " is outside every MapArea.");
+                return;
+            }
+            if (pointArea != null && pointArea != playerArea)
+            {
+                foreach (var spawn in pointArea.GetComponentsInChildren<AreaSpawnPoint>(true))
+                    if (spawn != null) starts.Add(spawn.transform.position);
+                if (starts.Count == 0) errors.Add("MapArea " + pointArea.areaId + " has no AreaSpawnPoint.");
+            }
+            else
+            {
+                starts.Add(playerPosition);
+            }
+
+            if (starts.Count > 0 && !starts.Any(start => HasGridPath(start, pointPosition, solidColliders)))
+                errors.Add("No coarse walkable path to " + pointName + (pointArea != null ? " (area " + pointArea.areaId + ")" : "") + ".");
         }
 
         private static bool IsBlocked(Vector2 point, Collider2D[] solidColliders)
@@ -395,10 +414,10 @@ namespace TideEcho.EditorTools
 
         private static bool HasGridPath(Vector2 start, Vector2 goal, Collider2D[] solidColliders)
         {
-            const float cell = 0.5f;
+            const float cell = 0.25f;
             const float bodyRadius = 0.24f;
-            const int maxVisited = 120000;
-            const int maxSearchDistanceCells = 190;
+            const int maxVisited = 400000;
+            const int maxSearchDistanceCells = 400;
 
             Vector2Int ToCell(Vector2 p) => new Vector2Int(Mathf.RoundToInt(p.x / cell), Mathf.RoundToInt(p.y / cell));
             Vector2 ToWorld(Vector2Int p) => new Vector2(p.x * cell, p.y * cell);

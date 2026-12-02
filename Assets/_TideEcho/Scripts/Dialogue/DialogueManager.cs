@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace TideEcho
 {
@@ -24,6 +25,8 @@ namespace TideEcho
         private const int MaxBranchDepth = 16;
         private bool _awaitingChoice;
         private int _inputBlockedFrame = -1;
+        private int _lastAdvanceFrame = -1;
+        private bool _beatPlaying;
 
         [Header("键盘操作")]
         [Tooltip("翻页：空格 / 回车 / E。选项：数字键 1–9。")]
@@ -32,6 +35,11 @@ namespace TideEcho
         private void Update()
         {
             if (!enableKeyboardInput || !IsDialogueActive || _currentNode == null) return;
+
+            // 鼠标点过的按钮会被 EventSystem 选中，之后按空格/回车会同时触发按钮 Submit 和这里的 Continue，
+            // 造成一次按键翻两页。对话期间不保留 UI 选中状态。
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+                EventSystem.current.SetSelectedGameObject(null);
             // 打开对话的那一帧（例如按 E 调查）不处理输入，避免直接跳过第一句。
             if (Time.frameCount <= _inputBlockedFrame) return;
 
@@ -140,7 +148,12 @@ namespace TideEcho
 
         public void Continue()
         {
-            if (_currentNode == null) return;
+            if (_currentNode == null || _awaitingChoice) return;
+            // 演出节拍（移动、特效、等待）还在播时不允许翻页，否则会跳过台词，角色停在半路。
+            if (_beatPlaying) return;
+            // 同一帧内只翻一页（键盘 + 按钮回调同时到达时）。
+            if (Time.frameCount == _lastAdvanceFrame) return;
+            _lastAdvanceFrame = Time.frameCount;
             _lineIndex++;
             if (_currentNode.lines != null && _lineIndex < _currentNode.lines.Length)
             {
@@ -154,8 +167,11 @@ namespace TideEcho
 
         public void Choose(int index)
         {
-            if (_currentNode == null || index < 0 || index >= _visibleChoices.Count)
+            if (_currentNode == null || !_awaitingChoice || index < 0 || index >= _visibleChoices.Count)
                 return;
+            if (Time.frameCount == _lastAdvanceFrame) return;
+            _lastAdvanceFrame = Time.frameCount;
+            _awaitingChoice = false;
 
             var choice = _visibleChoices[index];
             if (choice.trustDelta != 0 || choice.tideDelta != 0)
@@ -188,7 +204,9 @@ namespace TideEcho
                 string portraitCharacter = string.IsNullOrEmpty(beat?.characterId) ? _currentNode.characterId : beat.characterId;
                 string portraitEmotion = string.IsNullOrEmpty(beat?.emotion) ? _currentNode.emotion : beat.emotion;
                 portrait = LoadPortrait(portraitCharacter, portraitEmotion);
+                _beatPlaying = true;
                 _lineRoutine = StartCoroutine(ShowCinematicLineAfterBeat(speaker, line, portrait, beat));
+                if (!_beatPlaying) _lineRoutine = null; // 无等待的节拍会同步执行完
             }
             else
             {
@@ -206,8 +224,9 @@ namespace TideEcho
                     yield return new WaitForSeconds(beat.waitSeconds);
             }
 
-            cinematicDirector.ShowLine(speaker, line, portrait, Continue);
+            _beatPlaying = false;
             _lineRoutine = null;
+            cinematicDirector.ShowLine(speaker, line, portrait, Continue);
         }
 
         private static CinematicBeat GetCinematicBeat(DialogueNode node, int lineIndex)
@@ -310,6 +329,7 @@ namespace TideEcho
                 _lineRoutine = null;
             }
 
+            _beatPlaying = false;
             _currentNode = null;
             _visibleChoices.Clear();
             _awaitingChoice = false;
