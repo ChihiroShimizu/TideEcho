@@ -3,6 +3,10 @@
 可视化版本：Whiteboard「潮汐回声 剧情流程与对话规则」https://claude.ai/artifact/CPEQGNuShNQxqY3rxPQ5m3
 剧本：`Docs/Story/tide_echo_full_story_script_v2.pdf`
 
+![剧情流程总览](story_flow_board.png)
+
+> 离线版流程图：`Docs/Design/story_flow_board.png`（由 Whiteboard 导出，剧情变动时同步更新）。
+
 ## 1. 周目流程
 
 ```mermaid
