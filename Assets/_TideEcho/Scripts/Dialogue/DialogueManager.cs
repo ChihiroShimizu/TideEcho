@@ -8,6 +8,9 @@ namespace TideEcho
     {
         public static bool IsDialogueActive { get; private set; }
 
+        /// <summary>最近一次对话结束的帧。同一帧里玩家的按键（E、数字键、鼠标）不应再触发调查或道具。</summary>
+        public static int LastClosedFrame { get; private set; } = -1;
+
         public TextAsset dialogueJson;
         public ReusableDialogueView view;
         public ReusableCinematicDirector cinematicDirector;
@@ -19,6 +22,38 @@ namespace TideEcho
         private Coroutine _lineRoutine;
         private readonly List<DialogueChoice> _visibleChoices = new List<DialogueChoice>();
         private const int MaxBranchDepth = 16;
+        private bool _awaitingChoice;
+        private int _inputBlockedFrame = -1;
+
+        [Header("键盘操作")]
+        [Tooltip("翻页：空格 / 回车 / E。选项：数字键 1–9。")]
+        public bool enableKeyboardInput = true;
+
+        private void Update()
+        {
+            if (!enableKeyboardInput || !IsDialogueActive || _currentNode == null) return;
+            // 打开对话的那一帧（例如按 E 调查）不处理输入，避免直接跳过第一句。
+            if (Time.frameCount <= _inputBlockedFrame) return;
+
+            if (_awaitingChoice)
+            {
+                for (int i = 0; i < _visibleChoices.Count && i < 9; i++)
+                {
+                    if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
+                    {
+                        Choose(i);
+                        return;
+                    }
+                }
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) ||
+                Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.E))
+            {
+                Continue();
+            }
+        }
 
         private void Start()
         {
@@ -68,6 +103,8 @@ namespace TideEcho
             }
 
             _lineIndex = 0;
+            _awaitingChoice = false;
+            _inputBlockedFrame = Time.frameCount;
             IsDialogueActive = true;
             _currentUsesCinematic = nextUsesCinematic;
             ApplyNodeRewards(_currentNode);
@@ -211,6 +248,7 @@ namespace TideEcho
 
             if (_visibleChoices.Count > 0)
             {
+                _awaitingChoice = true;
                 var choices = new string[_visibleChoices.Count];
                 for (int i = 0; i < _visibleChoices.Count; i++)
                 {
@@ -274,6 +312,9 @@ namespace TideEcho
 
             _currentNode = null;
             _visibleChoices.Clear();
+            _awaitingChoice = false;
+            _inputBlockedFrame = Time.frameCount;
+            LastClosedFrame = Time.frameCount;
             IsDialogueActive = false;
 
             if (_currentUsesCinematic && cinematicDirector != null)

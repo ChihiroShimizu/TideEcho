@@ -20,7 +20,7 @@ AREAS = [
       interactions={
         "S00_02_PHOTO_SHOP":(640,500), "S00_03_WATARU_PHOTO":(500,515), "CAMERA_TUTORIAL":(770,525),
         "S00_04_DARKROOM_NEGATIVE":(450,570), "S00_05_DARKROOM_NOTE":(820,580), "DEVELOPER_TRAY":(360,560),
-        "PHOTO_DRYING_RACK":(890,420), "CLINIC_NOTICE":(230,200), "CLINIC_MEDICINE_CABINET":(230,460),
+        "PHOTO_DRYING_RACK":(860,590), "CLINIC_NOTICE":(230,200), "CLINIC_MEDICINE_CABINET":(230,460),
         "SHRINE_APPROACH_LOCKED":(1000,690), "SHRINE_WATER_BASIN":(900,760)}),
 ]
 out = {"note": "像素坐标以地图左上角为原点。由 Tools/MapAuthoring 生成，可直接手改后重新运行 Tide Echo/Map/Build Areas From Painted Maps。", "areas": []}

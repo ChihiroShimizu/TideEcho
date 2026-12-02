@@ -155,6 +155,7 @@ namespace TideEcho
         private bool IsInputLocked()
         {
             if (Time.time < _inputLockedUntil) return true;
+            if (Time.frameCount <= DialogueManager.LastClosedFrame) return true;
             if (AreaManager.IsTransitioning) return true;
             if (InventoryPanelController.IsOpen) return true;
             if (DialogueManager.IsDialogueActive) return true;

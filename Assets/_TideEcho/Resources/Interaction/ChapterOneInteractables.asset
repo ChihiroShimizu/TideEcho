@@ -124,7 +124,7 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
   - displayName: "\u7167\u7247\u667E\u67B6"
-    position: {x: 104.62666, y: 4.0533333, z: 0}
+    position: {x: 104.22667, y: 1.7866666, z: 0}
     dialogueNodeId: PHOTO_DRYING_RACK
     evidenceId: drying_photos
     notebookEntry: "\u7EBF\u7D22\uFF1A\u4E09\u5F20\u6D77\u5824\u7167\u7247\u663E\u5F71\u987A\u5E8F\u548C\u62CD\u6444\u65F6\u95F4\u76F8\u53CD\u3002"
