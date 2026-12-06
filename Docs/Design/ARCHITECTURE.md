@@ -73,24 +73,26 @@
   `UI/ScreenFlash`、`World/NightLighting`（夜色遮罩，Visible Outside Mask）、玩家子物体 `FlashlightCone`（SpriteRenderer + SpriteMask）。
 - 特效贴图在 `Art/VFX/Processed/`：由原始 VFX 图离线处理（亮度转透明、裁掉拼图边缘），光锥和白图也是离线烘焙的，运行时不生成贴图。
 
-## 存档点、回溯断点与回溯演出
+## 回溯点、潮位与回溯演出
 
-- **存档点**（`Resources/Story/checkpoints.json`，顺序 = 剧情时间顺序 = 序号）：
-  `dock_arrival`（码头·抵岛，周目起点，无需快照）→ `photo_shop`（照相馆 S00_02 / S01_02）→ `darkroom`（暗房 S00_05 / S01_02 的选择）→ `night_deck`（与璃约定后到旧甲板）。
-  对话效果 `{"op":"checkpoint","key":"photo_shop"}` 标记到达；**快照在对话结束、传送完成后的下一帧才拍**，所以同一节点里的 time / travel / item 都会包含在内。
-- **快照**（`CheckpointSnapshot`）：本周目状态副本、背包、区域与坐标，存在 `PersistentState.checkpoints`（跨周目、随存档写盘）；同一存档点再次到达会覆盖。
-  “本周目到达过哪些存档点”是本周目旗标 `cp:<id>`，回到早先的存档点后自然只剩当时已到达的那些。
-- **回溯断点** = 存档点序号（持久变量 `breakpoint`）。回溯永远不早于断点。
-- **可调规则**：`IRewindRule.Plan(RewindContext) → RewindPlan`。默认实现 `RewindSettings`（`Resources/Story/RewindSettings.asset`）：
-  - `stepsBack`：每次退回几个存档点（从本周目最后到达的算起，最少到断点）；0 = 直接退到断点。
-  - `breakpointAdvance`：每次回溯后断点后移几个存档点；0 = 断点不动。
-  - `failWhenCaught`：关掉后被追上时改为回到最后到达的存档点（简单模式 / 调试）。
+- **回溯点**（`Resources/Story/checkpoints.json`，顺序 = 剧情时间顺序）= 每次危机前的关键决策节点：
+  `dock_arrival`（码头·汽笛，起点）→ `darkroom_choice`（S01_02 暗房·抉择）→ `night_plan`（NIGHT_PLAN 入夜·约定）→ `cave_gate`（CAVE_GATE_PLAN 礁洞·潮位门前）。
+  决策节点的 effects 里写 `{"op":"checkpoint","key":"night_plan"}`（放在 time / location 之后、选项之前），**当场**拍快照；同节点排队的 travel 会按目的地记录位置。
+  回到这个回溯点后重新打开 `rewindNodeId`（通常就是决策节点本身），玩家可以重新选择。
+- **关键线索**：每个回溯点有 `clues`（`conditions` 全满足 + `anyOf` 任一满足 = 拿到），拿到 `need` 条算这一段做完。
+- **快照**（`CheckpointSnapshot`）：本周目状态副本、背包、区域与坐标，存在 `PersistentState.checkpoints`（跨周目、随存档写盘）。
+  “本周目到达过”是本周目旗标 `cp:<id>`，回到更早的回溯点后自然只剩当时已到达的那些。
+- **回到哪里**：危机失败（`rewind` 效果，BadEnd / Interruption）或潮钟时，在本周目到达过的回溯点里找第一个“关键线索没拿到”的；都拿到了就回到最近的一个。
+- **潮位**：潮痕 `tideMark` = 回溯海岸上的潮位。每次回溯 + `rewindCost`；剧情也能加（让同伴涉险等）。回溯后潮位到 `tideMax` = 浸透 → `BAD_END_E`（潮水浸透）→ 重新开始新游戏。
+  剧情里把潮位加满不会立刻结束，只是下一次回溯必然浸透。
+- **可调规则**：`IRewindRule.Plan(RewindContext) → RewindPlan{targetIndex, tideCost}`。默认实现 `RewindSettings`（`Resources/Story/RewindSettings.asset`）：
+  `tideMax`（浸透线，默认 10）、`rewindCost`（每次回溯涨多少，默认 2）、`extraCostPerStepBack`（每多退一个回溯点额外涨多少，默认 0）、
+  `prologueBellFree` / `storyRewindFree`（序章潮钟、剧情回溯 `rewind:Story` 不涨潮）、`rewindToFirstIncomplete`（关掉 = 总是回到最近的回溯点）。
   需要完全不同的规则时实现 `IRewindRule` 赋给 `TimeLoopManager.Rule`，回溯流程不用改。
-- **失败**：断点 > 本周目最后到达的存档点（断点追上了现在）→ 红色演出 + `BAD_END_BREAKPOINT` → 重新开始新游戏。
-- 回到起点播放 `S01_00_LOOP_START`；回到其他存档点播放该存档点的 `rewindNodeId`，默认 `REWIND_TO_CHECKPOINT`。
-  台词 token：`{time}`、`{checkpoint}`（本周目最后到达的存档点）、`{breakpoint}`、`{loop}`。
-- 回溯演出（`RewindTransitionView`，独立 Canvas）：潮流裂隙 + 白闪 → 倒带时钟脉动、时间从“现在”滚回存档点时间、标题“第 N 周目 · 回到 <存档点>” → 淡出。演出期间锁定输入、背包与存档。
+- **演出**：`RewindTransitionView`（潮流裂隙 + 白闪）→ 白光退去露出 `TideShoreView`（夜里的海岸，澄人背对镜头，潮线从上一次的潮位涨到新潮位，字幕“回到「回溯点」/ 还缺：…”）
+  → 白光盖住、恢复快照 → 倒带时钟、时间滚回回溯点 → 淡出。浸透时潮线越过脚面、画面变暗。两个视图都是 `Tide Echo/Setup/Setup Screen Effects UI` 生成的场景 UI，海岸贴图在 `Art/UI/rewind_shore/`。
+- 台词 token：`{time}`、`{checkpoint}`（本周目最后到达的回溯点）、`{tide}`（潮位）、`{loop}`。
 
 ## 调试菜单（Play 模式）
 
-`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、让断点追上、跳到约定夜晚、强制关闭对话、到达下一个存档点、调 stepsBack / breakpointAdvance（直接改 RewindSettings 资源）、打印存档点与快照、打印状态（含工具目标点的位置 / 照亮状态）。
+`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、模拟危机失败、潮位设到浸透前一格 / 清零、调回溯代价与浸透线（直接改 RewindSettings 资源）、跳到约定夜晚、强制关闭对话、到达下一个回溯点、打印回溯点 / 线索 / 快照与“失败会回到哪”、打印状态（含工具目标点的位置 / 照亮状态）。

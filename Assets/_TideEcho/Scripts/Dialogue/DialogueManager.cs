@@ -341,15 +341,15 @@ namespace TideEcho
             }
         }
 
-/// <summary>台词里的 {time}（当前时间）、{breakpoint}（回溯断点）、{checkpoint}（本周目最后到达的存档点）、{loop}（周目）替换成实际值。</summary>
+/// <summary>台词里的 {time}（当前时间）、{tide}（潮位）、{checkpoint}（本周目最后到达的回溯点）、{loop}（周目）替换成实际值。</summary>
         private static string ExpandTokens(string line)
         {
             if (string.IsNullOrEmpty(line) || line.IndexOf('{') < 0) return line;
             var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
             if (state == null) return line;
             return line.Replace("{time}", state.currentTimeLabel)
-                       .Replace("{breakpoint}", state.BreakpointLabel)
-                       .Replace("{checkpoint}", CheckpointCatalog.Get(state.LatestReachedCheckpointIndex)?.label ?? "")
+                       .Replace("{tide}", state.tideMark + "/" + StoryKeys.TideMax)
+                       .Replace("{checkpoint}", CheckpointCatalog.Get(CheckpointCatalog.LatestReached(state))?.label ?? "")
                        .Replace("{loop}", state.loopIndex.ToString());
         }
 

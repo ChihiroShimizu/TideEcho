@@ -48,37 +48,45 @@ namespace TideEcho.EditorTools
             TideEchoGame.Instance?.TimeLoop?.TriggerRewind("调试：潮钟", RewindCause.Bell);
         }
 
-        [MenuItem(Menu + "Rewind: Breakpoint Catches Up")]
-        private static void Caught()
+        [MenuItem(Menu + "Tide: Set To Max - 1")]
+        private static void TideNearMax()
         {
             var game = TideEchoGame.Instance;
             if (game == null) return;
-            // 把断点推到本周目最后到达的存档点之后，下一次回溯必然被追上。
-            game.State.SetInt(StoryKeys.Breakpoint, game.State.LatestReachedCheckpointIndex + 1);
-            game.TimeLoop?.TriggerRewind("调试：断点追上", RewindCause.Bell);
+            // 下一次（非免费）回溯必然浸透。
+            game.State.SetInt(StoryKeys.TideMark, StoryKeys.TideMax - 1);
         }
 
-        [MenuItem(Menu + "Rewind: Steps Back +1")]
-        private static void StepsUp() => TuneRule(1, 0);
+        [MenuItem(Menu + "Tide: Reset To 0")]
+        private static void TideReset() => TideEchoGame.Instance?.State.SetInt(StoryKeys.TideMark, 0);
 
-        [MenuItem(Menu + "Rewind: Steps Back -1")]
-        private static void StepsDown() => TuneRule(-1, 0);
+        [MenuItem(Menu + "Rewind: Crisis Failed (BadEnd)")]
+        private static void CrisisFailed() => TideEchoGame.Instance?.TimeLoop?.TriggerRewind("调试：危机失败", RewindCause.BadEnd);
 
-        [MenuItem(Menu + "Rewind: Breakpoint Advance +1")]
-        private static void AdvanceUp() => TuneRule(0, 1);
+        [MenuItem(Menu + "Rewind: Cost +1")]
+        private static void CostUp() => TuneRule(1, 0);
 
-        [MenuItem(Menu + "Rewind: Breakpoint Advance -1")]
-        private static void AdvanceDown() => TuneRule(0, -1);
+        [MenuItem(Menu + "Rewind: Cost -1")]
+        private static void CostDown() => TuneRule(-1, 0);
+
+        [MenuItem(Menu + "Rewind: Tide Max +2")]
+        private static void MaxUp() => TuneRule(0, 2);
+
+        [MenuItem(Menu + "Rewind: Tide Max -2")]
+        private static void MaxDown() => TuneRule(0, -2);
 
         // 直接改 RewindSettings 资源（Play 结束后保留），方便边玩边调。
-        private static void TuneRule(int steps, int advance)
+        private static void TuneRule(int cost, int max)
         {
-            var settings = TideEchoGame.Instance?.TimeLoop?.Settings;
+            var loop = TideEchoGame.Instance?.TimeLoop;
+            var settings = loop?.Settings;
             if (settings == null) return;
-            settings.stepsBack = Mathf.Max(0, settings.stepsBack + steps);
-            settings.breakpointAdvance = Mathf.Max(0, settings.breakpointAdvance + advance);
+            settings.rewindCost = Mathf.Max(0, settings.rewindCost + cost);
+            settings.tideMax = Mathf.Max(1, settings.tideMax + max);
+            loop.Rule = settings; // 同步潮位上限
             EditorUtility.SetDirty(settings);
-            Debug.Log("[Tide Echo][Debug] RewindSettings：stepsBack=" + settings.stepsBack + " breakpointAdvance=" + settings.breakpointAdvance);
+            GameEvents.RaiseStateChanged();
+            Debug.Log("[Tide Echo][Debug] RewindSettings：rewindCost=" + settings.rewindCost + " tideMax=" + settings.tideMax);
         }
 
         [MenuItem(Menu + "Dialogue: Force End")]
@@ -89,26 +97,27 @@ namespace TideEcho.EditorTools
         {
             var game = TideEchoGame.Instance;
             if (game == null) return;
-            var next = CheckpointCatalog.Get(game.State.LatestReachedCheckpointIndex + 1);
-            if (next == null) { Debug.Log("[Tide Echo][Debug] 已到达最后一个存档点。"); return; }
-            game.TimeLoop?.MarkCheckpoint(next.id); // 对话结束后的下一帧拍快照
+            var next = CheckpointCatalog.Get(CheckpointCatalog.LatestReached(game.State) + 1);
+            if (next == null) { Debug.Log("[Tide Echo][Debug] 已到达最后一个回溯点。"); return; }
+            game.TimeLoop?.MarkCheckpoint(next.id);
         }
 
         [MenuItem(Menu + "Log: Checkpoints")]
         private static void LogCheckpoints()
         {
             var game = TideEchoGame.Instance;
-            if (game == null) return;
+            if (game == null || game.TimeLoop == null) return;
             var s = game.State;
-            var sb = new System.Text.StringBuilder("[Tide Echo][Debug] 断点=" + s.BreakpointLabel
-                + " 本周目最后存档点=" + CheckpointCatalog.Describe(s.LatestReachedCheckpointIndex));
+            var plan = game.TimeLoop.PreviewPlan(RewindCause.BadEnd);
+            var sb = new System.Text.StringBuilder("[Tide Echo][Debug] 潮位 " + s.tideMark + "/" + StoryKeys.TideMax
+                + "  危机失败将回到：" + CheckpointCatalog.Get(plan.targetIndex)?.label + "（潮位 +" + plan.tideCost + "）");
             for (int i = 0; i < CheckpointCatalog.Count; i++)
             {
                 var def = CheckpointCatalog.Get(i);
                 var snap = s.persistent.FindCheckpoint(def.id);
-                sb.Append("\n  " + i + " " + def.id + " reached=" + (i == 0 || s.HasReachedCheckpoint(def.id))
-                    + (snap != null ? " snapshot=" + GameState.FormatAbsolute(snap.AbsoluteTime) + " @" + snap.areaId
-                        + " (" + snap.x.ToString("0.0") + "," + snap.y.ToString("0.0") + ") loop" + snap.capturedInLoop : " snapshot=无"));
+                sb.Append("\n  " + i + " " + def.id + " reachedThisLoop=" + CheckpointCatalog.IsReachedThisLoop(s, i)
+                    + " segmentDone=" + def.IsSegmentComplete() + (def.IsSegmentComplete() ? "" : " 缺：" + def.MissingClueText())
+                    + (snap != null ? " snapshot=" + GameState.FormatAbsolute(snap.AbsoluteTime) + " @" + snap.areaId + " loop" + snap.capturedInLoop : ""));
             }
             Debug.Log(sb.ToString());
         }
@@ -122,7 +131,7 @@ namespace TideEcho.EditorTools
             Debug.Log("[Tide Echo][Debug] loop=" + s.loopIndex + " time=" + s.currentTimeLabel + " loc=" + s.currentLocationLabel
                 + " objective=" + (game.Objectives != null ? game.Objectives.CurrentId : "")
                 + " flags=[" + string.Join(",", s.loop.flags) + "] items=[" + string.Join(",", game.Inventory.ItemIds) + "]"
-                + " sprites=" + ProceduralSprites.Count + " breakpoint=" + s.BreakpointLabel);
+                + " sprites=" + ProceduralSprites.Count + " tide=" + s.tideMark + "/" + StoryKeys.TideMax);
 
             int total = 0, active = 0, withIcon = 0, iconShown = 0;
             foreach (var p in Object.FindObjectsOfType<InvestigationPoint>(true))
@@ -152,18 +161,20 @@ namespace TideEcho.EditorTools
 
         [MenuItem(Menu + "Jump: Darkroom Done (note found)", true)]
         [MenuItem(Menu + "Start: Ruri Ready For Night", true)]
-        [MenuItem(Menu + "Log: State", true)]
-        [MenuItem(Menu + "Log: Checkpoints", true)]
-        [MenuItem(Menu + "Checkpoint: Reach Next", true)]
-        [MenuItem(Menu + "Dialogue: Force End", true)]
-        [MenuItem(Menu + "Rewind: Steps Back +1", true)]
-        [MenuItem(Menu + "Rewind: Steps Back -1", true)]
-        [MenuItem(Menu + "Rewind: Breakpoint Advance +1", true)]
-        [MenuItem(Menu + "Rewind: Breakpoint Advance -1", true)]
         [MenuItem(Menu + "Give: All Tools", true)]
         [MenuItem(Menu + "Time: Night (22:30)", true)]
         [MenuItem(Menu + "Rewind: Bell Now", true)]
-        [MenuItem(Menu + "Rewind: Breakpoint Catches Up", true)]
+        [MenuItem(Menu + "Tide: Set To Max - 1", true)]
+        [MenuItem(Menu + "Tide: Reset To 0", true)]
+        [MenuItem(Menu + "Rewind: Crisis Failed (BadEnd)", true)]
+        [MenuItem(Menu + "Rewind: Cost +1", true)]
+        [MenuItem(Menu + "Rewind: Cost -1", true)]
+        [MenuItem(Menu + "Rewind: Tide Max +2", true)]
+        [MenuItem(Menu + "Rewind: Tide Max -2", true)]
+        [MenuItem(Menu + "Dialogue: Force End", true)]
+        [MenuItem(Menu + "Checkpoint: Reach Next", true)]
+        [MenuItem(Menu + "Log: Checkpoints", true)]
+        [MenuItem(Menu + "Log: State", true)]
         private static bool PlayModeOnly() => Application.isPlaying && TideEchoGame.Instance != null;
     }
 }

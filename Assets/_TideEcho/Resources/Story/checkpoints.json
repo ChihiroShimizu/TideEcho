@@ -1,8 +1,96 @@
 {
   "checkpoints": [
-    { "id": "dock_arrival", "label": "码头·抵岛", "rewindNodeId": "S01_00_LOOP_START" },
-    { "id": "photo_shop",   "label": "七濑照相馆", "rewindNodeId": "" },
-    { "id": "darkroom",     "label": "照相馆暗房", "rewindNodeId": "" },
-    { "id": "night_deck",   "label": "西侧旧甲板·夜", "rewindNodeId": "" }
+    {
+      "id": "dock_arrival",
+      "label": "码头·汽笛",
+      "decision": "先搜码头，还是直奔照相馆？",
+      "crisis": "礁洞·潮位门",
+      "rewindNodeId": "S01_00_LOOP_START",
+      "need": 1,
+      "clues": [
+        {
+          "label": "照明（手电筒 / 旧相机）",
+          "conditions": [],
+          "anyOf": [
+            {
+              "key": "flashlight",
+              "op": "item",
+              "value": 0
+            },
+            {
+              "key": "old_camera",
+              "op": "item",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darkroom_choice",
+      "label": "暗房·抉择",
+      "decision": "要不要告诉璃：她会在送潮夜失踪？",
+      "crisis": "西岸封锁",
+      "rewindNodeId": "S01_02_DARKROOM_REVISIT",
+      "need": 1,
+      "clues": [
+        {
+          "label": "说服莲司的证据（照片晾架的连拍 / 1996 年的胶卷）或巡逻告示",
+          "conditions": [],
+          "anyOf": [
+            {
+              "key": "drying_photos",
+              "op": "item",
+              "value": 0
+            },
+            {
+              "key": "film_1996",
+              "op": "item",
+              "value": 0
+            },
+            {
+              "key": "patrol_notice",
+              "op": "item",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night_plan",
+      "label": "入夜·约定",
+      "decision": "怎么去西岸：正面找莲司、穿旧仓库，还是等换班？",
+      "crisis": "西岸封锁",
+      "rewindNodeId": "NIGHT_PLAN",
+      "need": 1,
+      "clues": [
+        {
+          "label": "按时赶到礁洞，或者带着撬棍",
+          "conditions": [],
+          "anyOf": [
+            {
+              "key": "late_to_cave",
+              "op": "!flag",
+              "value": 0
+            },
+            {
+              "key": "crowbar",
+              "op": "item",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cave_gate",
+      "label": "礁洞·潮位门前",
+      "decision": "让璃一起进礁洞，还是留在外面望风？",
+      "crisis": "礁洞·潮位门",
+      "rewindNodeId": "CAVE_GATE_PLAN",
+      "need": 1,
+      "clues": []
+    }
   ]
 }

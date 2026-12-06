@@ -13,7 +13,9 @@ namespace TideEcho
     ///          "notebook"（text=笔记内容） "seal"（key=剧情点 id，value=增量，默认 1）
     ///          "time"（text="12 17:05"，即 8 月 12 日 17:05；"today 22:30" = 今天或下一天的 22:30） "advance"（value=推进分钟）
     ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
-    ///          "ending"（key=结局 id，记录已见结局）
+///          "ending"（key=结局 id，记录已见结局）
+    ///          "checkpoint"（key=回溯点 id：到达危机前的决策节点，当场拍快照；写在决策之前）
+    ///          "rewind" 的 key 还可以是 Story（剧情强制回溯，默认不涨潮）
     ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
     ///
     /// 只读变量：day（日期）、minute（当天分钟数，22:00 = 1320），可用于条件。
@@ -173,6 +175,7 @@ namespace TideEcho
                 case "Bell": return RewindCause.Bell;
                 case "Interruption": return RewindCause.Interruption;
                 case "BadEnd": return RewindCause.BadEnd;
+                case "Story": return RewindCause.Story;
                 default: return RewindCause.Debug;
             }
         }

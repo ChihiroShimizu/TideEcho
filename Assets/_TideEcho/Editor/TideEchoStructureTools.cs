@@ -153,6 +153,50 @@ namespace TideEcho.EditorTools
 
         private static Sprite LoadVfx(string file) => AssetDatabase.LoadAssetAtPath<Sprite>(ProcessedVfx + file);
 
+        private const string ShoreArt = Root + "/Art/UI/rewind_shore/";
+        private const string SumitoIdleUp = Root + "/Art/CharacterFullBody/sumito_kaibara/idle/up";
+
+        private static Sprite LoadShore(string file) => AssetDatabase.LoadAssetAtPath<Sprite>(ShoreArt + file);
+
+        private static Sprite[] LoadIdleUpFrames()
+        {
+            var list = new System.Collections.Generic.List<Sprite>();
+            if (!Directory.Exists(SumitoIdleUp)) return list.ToArray();
+            var files = Directory.GetFiles(SumitoIdleUp, "*.png");
+            System.Array.Sort(files);
+            foreach (var f in files)
+            {
+                var s = AssetDatabase.LoadAssetAtPath<Sprite>(f.Replace('\\', '/'));
+                if (s != null) list.Add(s);
+            }
+            return list.ToArray();
+        }
+
+        private static void AnchorBottomStrip(RectTransform rect, float height, float pivotY)
+        {
+            rect.anchorMin = new Vector2(0f, 0f);
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(0.5f, pivotY);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(0f, height);
+        }
+
+        private static bool ConfigureSpriteAt(string path, float ppu)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) return false;
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = ppu;
+            importer.alphaIsTransparency = true;
+            importer.mipmapEnabled = false;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+            return true;
+        }
+
         // ------------------------------------------------------------------
         // 玩家：脚底碰撞 + 装备使用 + 手电光锥
         // ------------------------------------------------------------------
@@ -310,8 +354,81 @@ namespace TideEcho.EditorTools
                 host.SetAsLastSibling();
             }
 
+            // 回溯海岸（在回溯演出下面一层：白光退去后露出来）
+            if (Object.FindObjectOfType<TideShoreView>(true) == null)
+            {
+                foreach (var file in new[] { "shore_sand.png", "shore_sea.png", "shore_foam.png", "shore_wet.png" })
+                    ConfigureSpriteAt(ShoreArt + file, 100f);
+
+                var host = CreateUi("TideShore", canvas.transform);
+                Stretch(host);
+                var sub = host.gameObject.AddComponent<Canvas>();
+                sub.overrideSorting = true;
+                sub.sortingOrder = 190;
+                var shore = host.gameObject.AddComponent<TideShoreView>();
+
+                var content = CreateUi("Content", host);
+                Stretch(content);
+                shore.root = content.gameObject;
+                shore.group = content.gameObject.AddComponent<CanvasGroup>();
+                shore.group.blocksRaycasts = true;
+
+                var sand = AddImage("Sand", content, LoadShore("shore_sand.png"), Vector2.zero, true);
+                sand.preserveAspect = false;
+                sand.color = Color.white;
+
+                var sea = AddImage("Sea", content, LoadShore("shore_sea.png"), Vector2.zero, false);
+                sea.preserveAspect = false;
+                sea.color = Color.white;
+                var seaRect = sea.rectTransform;
+                seaRect.anchorMin = new Vector2(0f, 1f);
+                seaRect.anchorMax = new Vector2(1f, 1f);
+                seaRect.pivot = new Vector2(0.5f, 1f);
+                seaRect.anchoredPosition = Vector2.zero;
+                seaRect.sizeDelta = new Vector2(0f, 260f);
+                shore.sea = seaRect;
+
+                var wet = AddImage("WetSand", seaRect, LoadShore("shore_wet.png"), Vector2.zero, false);
+                wet.preserveAspect = false;
+                wet.color = new Color(1f, 1f, 1f, 0.8f);
+                AnchorBottomStrip(wet.rectTransform, 170f, 1f);
+
+                var foam = AddImage("Foam", seaRect, LoadShore("shore_foam.png"), Vector2.zero, false);
+                foam.preserveAspect = false;
+                foam.color = Color.white;
+                AnchorBottomStrip(foam.rectTransform, 110f, 0.38f); // 泡沫图里海线在离底部 38% 处
+                shore.foam = foam;
+
+                var idle = LoadIdleUpFrames();
+                var sumito = AddImage("Sumito", content, idle.Length > 0 ? idle[0] : null, new Vector2(300f, 300f), false);
+                sumito.color = Color.white;
+                var sr = sumito.rectTransform;
+                sr.anchorMin = sr.anchorMax = new Vector2(0.5f, 0f);
+                sr.pivot = new Vector2(0.5f, 0.03f);
+                sr.anchoredPosition = new Vector2(0f, shore.feetY);
+                shore.sumito = sumito;
+                shore.idleFrames = idle;
+
+                shore.darken = AddImage("Darken", content, null, Vector2.zero, true);
+                shore.darken.color = new Color(0.01f, 0.03f, 0.08f, 0f);
+
+                shore.tideText = AddText("TideText", content, font, 30, Vector2.zero, new Vector2(420f, 60f));
+                var tr = shore.tideText.rectTransform;
+                tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(0f, 1f);
+                tr.anchoredPosition = new Vector2(48f, -40f);
+                shore.tideText.alignment = TextAnchor.MiddleLeft;
+
+                shore.captionText = AddText("Caption", content, font, 36, new Vector2(0f, 40f), new Vector2(1500f, 160f));
+                var shadow = shore.captionText.gameObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
+                shadow.effectDistance = new Vector2(2f, -2f);
+
+                content.gameObject.SetActive(false);
+                host.SetSiblingIndex(view != null ? view.transform.GetSiblingIndex() : host.GetSiblingIndex());
+            }
+
             EditorUtility.SetDirty(canvas.gameObject);
-            return "屏幕特效：全屏闪光、回溯演出";
+            return "屏幕特效：全屏闪光、回溯演出、回溯海岸";
         }
 
         private static RectTransform CreateUi(string name, Transform parent)

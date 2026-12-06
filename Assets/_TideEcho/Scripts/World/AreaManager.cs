@@ -87,6 +87,25 @@ namespace TideEcho
             _pendingSpawnId = spawnId;
         }
 
+        /// <summary>回溯时丢弃剧情排队的移动（回溯自己会放置玩家）。</summary>
+        public void CancelPendingTravel()
+        {
+            _pendingAreaId = null;
+            _pendingSpawnId = null;
+        }
+
+        /// <summary>排队中的剧情移动的目的地（回溯点拍快照时用，记录“将要到达”的位置）。</summary>
+        public bool TryGetPendingDestination(out string areaId, out Vector2 position)
+        {
+            areaId = _pendingAreaId;
+            position = Vector2.zero;
+            var area = string.IsNullOrEmpty(_pendingAreaId) ? null : GetArea(_pendingAreaId);
+            if (area == null) return false;
+            var spawn = area.FindSpawn(_pendingSpawnId);
+            position = spawn != null ? (Vector2)spawn.transform.position : (Vector2)area.GetCameraBounds().center;
+            return true;
+        }
+
         private void Update()
         {
             if (string.IsNullOrEmpty(_pendingAreaId)) return;

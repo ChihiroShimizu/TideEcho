@@ -12,9 +12,8 @@ namespace TideEcho
         // ---- 跨周目整数 ----
         public const string LoopIndex = "loopIndex";        // 当前周目（第 0 周目 = 序章）
         public const string SealProgress = "sealProgress";  // 封存进度 0–7
-        public const string TideMark = "tideMark";          // 潮痕值 0–10
+        public const string TideMark = "tideMark";          // 潮痕 = 回溯海岸上的潮位，0–TideMax；满了 = 浸透，无法再回溯
         public const string ConcealCount = "concealCount";  // 隐瞒计数
-public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点序号（checkpoints.json 里的顺序），每次回溯按 RewindSettings 后移
 
         // ---- 本周目整数（回溯时清零）----
         public const string RuriTrust = "ruriTrust";
@@ -29,7 +28,8 @@ public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点�
         public const string TrustRift = "trustRift";         // 信任裂痕（隐瞒路线被揭穿）
 
         public const int SealMax = 7;
-        public const int TideMax = 10;
+        /// <summary>潮位上限（浸透线）。默认 10，运行时由 RewindSettings.tideMax 覆盖。</summary>
+        public static int TideMax = 10;
         public const int AnchorTotal = 5;
 
         // 只读的“虚拟变量”，条件里可以直接用：{"key":"minute","op":">=","value":1320} = 22:00 以后。
@@ -45,7 +45,7 @@ public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点�
 
         private static readonly HashSet<string> PersistentIntKeys = new HashSet<string>
         {
-            LoopIndex, SealProgress, TideMark, ConcealCount, Breakpoint
+            LoopIndex, SealProgress, TideMark, ConcealCount
         };
 
         private static readonly HashSet<string> PersistentFlagKeys = new HashSet<string>
@@ -116,7 +116,7 @@ public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点�
         public List<string> anchoredItemIds = new List<string>();
         public List<string> sealPointsReached = new List<string>();
         public List<string> endingsSeen = new List<string>();
-        /// <summary>每个存档点最近一次到达时的快照（跨周目保留，存档一起写入）。</summary>
+        /// <summary>每个回溯点最近一次到达时的快照（跨周目保留，存档一起写入）。</summary>
         public List<CheckpointSnapshot> checkpoints = new List<CheckpointSnapshot>();
 
         public CheckpointSnapshot FindCheckpoint(string id)
@@ -229,37 +229,22 @@ public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点�
         /// <summary>当前游戏时间（绝对分钟）。</summary>
         public int NowAbsolute => ToAbsolute(loop.day, loop.minuteOfDay);
 
-        // ---------------- 存档点 / 回溯断点 ----------------
-        public const string CheckpointFlagPrefix = "cp:";
-
-        /// <summary>回溯断点：存档点序号。回溯不会早于它；它超过本周目到达的最后一个存档点时 = 追上了现在。</summary>
-        public int BreakpointIndex => Math.Max(0, persistent.GetInt(StoryKeys.Breakpoint));
-
-        public string BreakpointLabel => CheckpointCatalog.Describe(BreakpointIndex);
-
-        /// <summary>本周目是否到达过某个存档点（本周目旗标，回溯到更早的存档点后自然失效）。</summary>
-        public bool HasReachedCheckpoint(string id) => loop.HasFlag(CheckpointFlagPrefix + id);
-
-        /// <summary>本周目到达的最后一个存档点序号。起点（序号 0）永远算已到达。</summary>
-        public int LatestReachedCheckpointIndex
+        /// <summary>回溯点是否已解锁（起点永远解锁；其余要到达过、留下了快照）。</summary>
+        public bool IsCheckpointUnlocked(int index)
         {
-            get
-            {
-                var list = CheckpointCatalog.All;
-                for (int i = list.Count - 1; i > 0; i--)
-                    if (HasReachedCheckpoint(list[i].id)) return i;
-                return 0;
-            }
+            if (index == 0) return true;
+            var def = CheckpointCatalog.Get(index);
+            return def != null && persistent.FindCheckpoint(def.id) != null;
         }
 
-        /// <summary>新周目：清空本周目状态，回到 8/12 16:20（起点存档点）。</summary>
+        /// <summary>新周目：清空本周目状态，回到 8/12 16:20（起点回溯点）。</summary>
         public void ResetLoop()
         {
             loop = new LoopState();
             GameEvents.RaiseStateChanged();
         }
 
-        /// <summary>回到某个存档点：本周目状态换成快照里的副本（快照本身不被修改）。</summary>
+        /// <summary>回到某个回溯点：本周目状态换成快照里的副本（快照本身不被修改）。</summary>
         public void RestoreLoop(LoopState snapshot)
         {
             loop = snapshot != null ? UnityEngine.JsonUtility.FromJson<LoopState>(UnityEngine.JsonUtility.ToJson(snapshot)) : new LoopState();

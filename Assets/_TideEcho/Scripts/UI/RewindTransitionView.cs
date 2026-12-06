@@ -108,6 +108,40 @@ namespace TideEcho
             yield return FadeOut();
         }
 
+        /// <summary>白光退去，露出下面的画面（回溯海岸），本视图随后隐藏。</summary>
+        public IEnumerator RevealUnderlay(float seconds = 0.45f)
+        {
+            SetAlpha(tint, DeepBlue, 0f);
+            SetAlpha(rift, Color.white, 0f);
+            SetAlpha(clock, Color.white, 0f);
+            SetText(timeText, "", 0f);
+            SetText(captionText, "", 0f);
+            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                SetAlpha(flash, Color.white, 1f - t / seconds);
+                yield return null;
+            }
+            SetAlpha(flash, Color.white, 0f);
+            Hide();
+        }
+
+        /// <summary>白光盖住画面（之后接 PlayIn）。</summary>
+        public IEnumerator CoverWithFlash(float seconds = 0.35f)
+        {
+            Show();
+            SetAlpha(tint, DeepBlue, 0f);
+            SetAlpha(rift, Color.white, 0f);
+            SetAlpha(clock, Color.white, 0f);
+            SetText(timeText, "", 0f);
+            SetText(captionText, "", 0f);
+            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                SetAlpha(flash, Color.white, t / seconds);
+                yield return null;
+            }
+            SetAlpha(flash, Color.white, 1f);
+        }
+
         public IEnumerator PlayCaught(string detail)
         {
             yield return Reveal(CaughtRed, 0.92f);

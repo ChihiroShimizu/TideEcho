@@ -63,8 +63,8 @@ namespace TideEcho
         {
             if (state == null) return;
             SetText(loopText, "第 " + state.loopIndex + " 周目 | 封存 " + state.sealProgress + "/" + StoryKeys.SealMax
-                + " | 断点 " + state.BreakpointLabel);
-            SetText(tideText, "潮痕: " + state.tideMark + "/" + StoryKeys.TideMax);
+                + " | 回溯点 " + (CheckpointCatalog.Get(CheckpointCatalog.LatestReached(state))?.label ?? ""));
+            SetText(tideText, "潮位: " + state.tideMark + "/" + StoryKeys.TideMax);
             SetText(trustText, "璃信任: " + state.ruriTrust);
             SetText(anchorText, "锚定: " + state.AnchorCount + "/" + StoryKeys.AnchorTotal);
             SetText(locationText, state.currentTimeLabel + " | " + state.currentLocationLabel);

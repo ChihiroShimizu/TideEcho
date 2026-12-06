@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b36b12e0a2744692aa11a9d3e5645c49, type: 3}
   m_Name: RewindSettings
   m_EditorClassIdentifier: 
-  stepsBack: 0
-  breakpointAdvance: 1
-  failWhenCaught: 1
+  tideMax: 10
+  rewindCost: 2
+  extraCostPerStepBack: 0
+  prologueBellFree: 1
+  storyRewindFree: 1
+  rewindToFirstIncomplete: 1
