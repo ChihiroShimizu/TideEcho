@@ -143,6 +143,41 @@
             460,
             230
           ]
+        },
+        {
+          "dialogueNodeId": "GET_FLASHLIGHT",
+          "px": [
+            585,
+            1180
+          ]
+        },
+        {
+          "dialogueNodeId": "GET_CROWBAR",
+          "px": [
+            700,
+            455
+          ]
+        },
+        {
+          "dialogueNodeId": "CROWBAR_CRATE",
+          "px": [
+            628,
+            1082
+          ]
+        },
+        {
+          "dialogueNodeId": "CAMERA_ECHO_TRACE",
+          "px": [
+            365,
+            675
+          ]
+        },
+        {
+          "dialogueNodeId": "FLASH_BLUE_FILM",
+          "px": [
+            560,
+            930
+          ]
         }
       ]
     },

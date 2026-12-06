@@ -112,6 +112,8 @@ namespace TideEcho
             point.hideHintAfterInteract = definition.hideHintAfterInteract;
             point.showIcon = definition.showIcon;
             point.iconScale = definition.iconScale;
+            point.requiredTool = definition.requiredTool;
+            point.hiddenUntilLit = definition.hiddenUntilLit;
             // 视觉层沿用 prefab 里的 InteractionVisual，不再清空后由脚本重建。
         }
 

@@ -358,6 +358,17 @@ namespace TideEcho.EditorTools
             else if (objectiveDb.objectives[objectiveDb.objectives.Length - 1].conditions?.Length > 0)
                 errors.Add("Last objective should have no conditions (fallback objective).");
 
+            var player = Object.FindObjectOfType<PlayerController2D>(true);
+            var toolUse = player != null ? player.GetComponent<ToolUseSystem>() : null;
+            if (toolUse == null || toolUse.flashlightCone == null || toolUse.flashlightCone.GetComponent<SpriteMask>() == null)
+                errors.Add("Player is missing ToolUseSystem / FlashlightCone(SpriteMask). Run Tide Echo/Setup/Apply Structure Upgrade.");
+            if (Object.FindObjectOfType<NightLighting>(true) == null) errors.Add("Missing NightLighting overlay under Main Camera.");
+            var vfx = Object.FindObjectOfType<VfxPool>(true);
+            if (vfx == null || vfx.template == null || vfx.flashBurst == null) errors.Add("Missing VfxPool or its template / sprites.");
+            var rewind = Object.FindObjectOfType<RewindTransitionView>(true);
+            if (rewind == null || rewind.root == null || rewind.clock == null || rewind.timeText == null) errors.Add("Missing RewindTransitionView UI.");
+            if (Object.FindObjectOfType<ScreenFlash>(true) == null) errors.Add("Missing ScreenFlash UI.");
+
             var hud = Object.FindObjectOfType<HUDController>(true);
             if (hud != null && hud.objectiveText == null)
                 errors.Add("HUDController.objectiveText is not assigned. Run Tide Echo/Setup/Apply Structure Upgrade.");
@@ -447,7 +458,7 @@ namespace TideEcho.EditorTools
                 starts.Add(playerPosition);
             }
 
-            if (starts.Count > 0 && !starts.Any(start => HasGridPath(start, pointPosition, solidColliders)))
+            if (starts.Count > 0 && !starts.Any(start => HasGridPath(start + new Vector2(0f, -0.34f), pointPosition, solidColliders)))
                 errors.Add("No coarse walkable path to " + pointName + (pointArea != null ? " (area " + pointArea.areaId + ")" : "") + ".");
         }
 
@@ -459,7 +470,8 @@ namespace TideEcho.EditorTools
         private static bool HasGridPath(Vector2 start, Vector2 goal, Collider2D[] solidColliders)
         {
             const float cell = 0.25f;
-            const float bodyRadius = 0.24f;
+            // 与玩家脚底碰撞一致：0.5 × 0.26 的盒子，BFS 的格子中心就是脚底中心。
+            var feetHalf = new Vector2(0.25f, 0.13f);
             const int maxVisited = 400000;
             const int maxSearchDistanceCells = 400;
 
@@ -491,13 +503,30 @@ namespace TideEcho.EditorTools
                     var next = current + dir;
                     if (visited.Contains(next)) continue;
                     if (Vector2Int.Distance(next, s) > maxSearchDistanceCells) continue;
-                    if (IsCircleBlocked(ToWorld(next), bodyRadius, solidColliders)) continue;
+                    if (IsBoxBlocked(ToWorld(next), feetHalf, solidColliders)) continue;
 
                     visited.Add(next);
                     queue.Enqueue(next);
                 }
             }
 
+            return false;
+        }
+
+        private static readonly Vector2[] BoxSamples =
+        {
+            new Vector2(0, 0), new Vector2(-1, -1), new Vector2(1, -1), new Vector2(-1, 1), new Vector2(1, 1),
+            new Vector2(0, -1), new Vector2(0, 1), new Vector2(-1, 0), new Vector2(1, 0)
+        };
+
+        private static bool IsBoxBlocked(Vector2 center, Vector2 half, Collider2D[] solidColliders)
+        {
+            foreach (var s in BoxSamples)
+            {
+                var p = center + new Vector2(s.x * half.x, s.y * half.y);
+                foreach (var collider in solidColliders)
+                    if (collider.OverlapPoint(p)) return true;
+            }
             return false;
         }
 

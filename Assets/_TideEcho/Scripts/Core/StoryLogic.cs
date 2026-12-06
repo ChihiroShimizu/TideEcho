@@ -11,7 +11,7 @@ namespace TideEcho
     /// 效果 op："add" "set"（整数变量） "flag" "clearFlag"（旗标，persistent=true 为跨周目）
     ///          "item" "removeItem" "anchor"（锚定锚点物，key=道具 id）
     ///          "notebook"（text=笔记内容） "seal"（key=剧情点 id，value=增量，默认 1）
-    ///          "time"（text="12 17:05"，即 8 月 12 日 17:05） "advance"（value=推进分钟）
+    ///          "time"（text="12 17:05"，即 8 月 12 日 17:05；"today 22:30" = 今天或下一天的 22:30） "advance"（value=推进分钟）
     ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
     ///          "ending"（key=结局 id，记录已见结局）
     ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
@@ -145,13 +145,22 @@ namespace TideEcho
             if (string.IsNullOrEmpty(text)) return false;
 
             var parts = text.Trim().Split(' ');
-            if (parts.Length != 2 || !int.TryParse(parts[0], out day)) return false;
+            if (parts.Length != 2) return false;
 
             var hm = parts[1].Split(':');
             if (hm.Length != 2 || !int.TryParse(hm[0], out int h) || !int.TryParse(hm[1], out int m)) return false;
-
             minuteOfDay = h * 60 + m;
-            return true;
+
+            // "today 22:30"：今天的这个时刻；如果已经过了（断点后移导致），就是下一天的这个时刻。
+            if (parts[0] == "today")
+            {
+                var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
+                day = state != null ? state.loop.day : LoopState.StartDay;
+                if (state != null && GameState.ToAbsolute(day, minuteOfDay) < state.NowAbsolute) day++;
+                return true;
+            }
+
+            return int.TryParse(parts[0], out day);
         }
 
         private static RewindCause ParseCause(string key)

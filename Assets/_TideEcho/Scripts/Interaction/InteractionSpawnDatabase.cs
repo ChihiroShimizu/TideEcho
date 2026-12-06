@@ -17,6 +17,10 @@ namespace TideEcho
         public float colliderRadius = 0.6f;
         [Tooltip("全部满足时出现；留空 = 一直在。")]
         public DialogueCondition[] showWhen;
+        [Tooltip("需要用这件装备才能调查。")]
+        public ToolType requiredTool = ToolType.None;
+        [Tooltip("只有被手电筒照到时才显形。")]
+        public bool hiddenUntilLit;
     }
 
     [CreateAssetMenu(menuName = "Tide Echo/Interaction Spawn Database", fileName = "InteractionSpawnDatabase")]

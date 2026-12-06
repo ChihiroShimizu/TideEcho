@@ -1,145 +1,163 @@
 {
-  "items": [
-    {
-      "id": "anchor_shell",
-      "name": "裂纹贝壳",
-      "type": "Anchor",
-      "description": "小时候璃送给澄人的护身符。三年前的某天裂开了，澄人不记得是怎么裂的。"
-    },
-    {
-      "id": "old_camera",
-      "name": "旧相机",
-      "type": "Tool",
-      "toolType": "Camera",
-      "description": "能够拍下回声残留的老式胶片相机。"
-    },
-    {
-      "id": "flashlight",
-      "name": "手电筒",
-      "type": "Tool",
-      "toolType": "Flashlight",
-      "description": "夜间探路与照出隐藏线索的照明道具。"
-    },
-    {
-      "id": "crowbar",
-      "name": "撬棍",
-      "type": "Tool",
-      "toolType": "Melee",
-      "description": "近战挥击和破坏障碍用。"
-    },
-    {
-      "id": "lighthouse_key",
-      "name": "灯塔钥匙",
-      "type": "Anchor",
-      "description": "祖父留下的旧钥匙。"
-    },
-    {
-      "id": "wataru_photo",
-      "name": "航的照片",
-      "type": "Evidence",
-      "description": "璃交给澄人的照片。照片日期显示为昨天，但画面里的人是三年前失踪的七濑航。"
-    },
-    {
-      "id": "photo_negative",
-      "name": "异常底片",
-      "type": "Evidence",
-      "description": "暗房里留下的底片。冲洗编号和照片日期对不上，像被回溯覆盖过。"
-    },
-    {
-      "id": "darkroom_note",
-      "name": "暗房便条",
-      "type": "Evidence",
-      "description": "写着“潮钟响起前，别让相机对准海面”的便条。"
-    },
-    {
-      "id": "dock_timetable",
-      "name": "候船亭时刻表",
-      "type": "Clue",
-      "description": "停在 16:20 的候船亭时刻表，秒针还在微微抖动。"
-    },
-    {
-      "id": "wet_footprints",
-      "name": "潮湿脚印",
-      "type": "Clue",
-      "description": "从码头通往照相馆的湿脚印，鞋底花纹像航的旧帆布鞋。"
-    },
-    {
-      "id": "breakwater_lamp",
-      "name": "海堤旧灯柱",
-      "type": "Clue",
-      "description": "航的照片背景中出现过的旧灯柱，灯罩里夹着蓝色胶片碎片。"
-    },
-    {
-      "id": "clinic_notice",
-      "name": "诊所记录板",
-      "type": "Clue",
-      "description": "三年前潮祭夜的急诊记录被涂改，时间指向 17:10。"
-    },
-    {
-      "id": "patrol_notice",
-      "name": "巡逻告示",
-      "type": "Clue",
-      "description": "灯塔封锁线换岗时间写着 17:00，潮钟响后禁止通行。"
-    },
-    {
-      "id": "shrine_gate",
-      "name": "神社参道封锁",
-      "type": "Clue",
-      "description": "参道被封，潮祭前夜的绳结挂反了。"
-    },
-    {
-      "id": "lighthouse_blockade",
-      "name": "灯塔封锁线",
-      "type": "Clue",
-      "description": "通往灯塔的铁门被临时封锁，需要钥匙或换岗时机。"
-    },
-    {
-      "id": "tide_gauge",
-      "name": "潮位尺",
-      "type": "Clue",
-      "description": "潮位尺读数停在满潮线，但码头实际已经退潮。"
-    },
-    {
-      "id": "warehouse_mark",
-      "name": "旧仓库门缝",
-      "type": "Clue",
-      "description": "旧仓库门缝里有未干的显影液痕迹。"
-    },
-    {
-      "id": "developer_tray",
-      "name": "显影药水槽",
-      "type": "Clue",
-      "description": "显影液表面浮着像钟摆一样的白线。"
-    },
-    {
-      "id": "drying_photos",
-      "name": "照片晾架",
-      "type": "Clue",
-      "description": "三张海堤照片显影顺序和拍摄时间相反。"
-    },
-    {
-      "id": "medicine_cabinet",
-      "name": "诊所药柜",
-      "type": "Clue",
-      "description": "药柜少了一卷绷带，登记时间也是 16:20。"
-    },
-    {
-      "id": "water_basin",
-      "name": "手水舍水盘",
-      "type": "Clue",
-      "description": "水盘倒映出灯塔，而不是现在的天空。"
-    },
-    {
-      "id": "clinic_recorder",
-      "name": "诊所录音笔",
-      "type": "Anchor",
-      "description": "白石佐和子 1996 年工作时用的录音笔，现由凪保管。能收到 1996 年的频段。"
-    },
-    {
-      "id": "police_badge",
-      "name": "旧警徽",
-      "type": "Anchor",
-      "description": "莲司当年没能用上的警徽。能感应灯塔下的旧门禁。"
-    }
-  ]
+ "items": [
+  {
+   "id": "anchor_shell",
+   "name": "裂纹贝壳",
+   "type": "Anchor",
+   "description": "小时候璃送给澄人的护身符。三年前的某天裂开了，澄人不记得是怎么裂的。"
+  },
+  {
+   "id": "old_camera",
+   "name": "旧相机",
+   "type": "Tool",
+   "toolType": "Camera",
+   "description": "能够拍下回声残留的老式胶片相机。"
+  },
+  {
+   "id": "flashlight",
+   "name": "手电筒",
+   "type": "Tool",
+   "toolType": "Flashlight",
+   "description": "夜间探路与照出隐藏线索的照明道具。"
+  },
+  {
+   "id": "crowbar",
+   "name": "撬棍",
+   "type": "Tool",
+   "toolType": "Melee",
+   "description": "近战挥击和破坏障碍用。"
+  },
+  {
+   "id": "lighthouse_key",
+   "name": "灯塔钥匙",
+   "type": "Anchor",
+   "description": "祖父留下的旧钥匙。"
+  },
+  {
+   "id": "wataru_photo",
+   "name": "航的照片",
+   "type": "Evidence",
+   "description": "璃交给澄人的照片。照片日期显示为昨天，但画面里的人是三年前失踪的七濑航。"
+  },
+  {
+   "id": "photo_negative",
+   "name": "异常底片",
+   "type": "Evidence",
+   "description": "暗房里留下的底片。冲洗编号和照片日期对不上，像被回溯覆盖过。"
+  },
+  {
+   "id": "darkroom_note",
+   "name": "暗房便条",
+   "type": "Evidence",
+   "description": "写着“潮钟响起前，别让相机对准海面”的便条。"
+  },
+  {
+   "id": "dock_timetable",
+   "name": "候船亭时刻表",
+   "type": "Clue",
+   "description": "停在 16:20 的候船亭时刻表，秒针还在微微抖动。"
+  },
+  {
+   "id": "wet_footprints",
+   "name": "潮湿脚印",
+   "type": "Clue",
+   "description": "从码头通往照相馆的湿脚印，鞋底花纹像航的旧帆布鞋。"
+  },
+  {
+   "id": "breakwater_lamp",
+   "name": "海堤旧灯柱",
+   "type": "Clue",
+   "description": "航的照片背景中出现过的旧灯柱，灯罩里夹着蓝色胶片碎片。"
+  },
+  {
+   "id": "clinic_notice",
+   "name": "诊所记录板",
+   "type": "Clue",
+   "description": "三年前潮祭夜的急诊记录被涂改，时间指向 17:10。"
+  },
+  {
+   "id": "patrol_notice",
+   "name": "巡逻告示",
+   "type": "Clue",
+   "description": "灯塔封锁线换岗时间写着 17:00，潮钟响后禁止通行。"
+  },
+  {
+   "id": "shrine_gate",
+   "name": "神社参道封锁",
+   "type": "Clue",
+   "description": "参道被封，潮祭前夜的绳结挂反了。"
+  },
+  {
+   "id": "lighthouse_blockade",
+   "name": "灯塔封锁线",
+   "type": "Clue",
+   "description": "通往灯塔的铁门被临时封锁，需要钥匙或换岗时机。"
+  },
+  {
+   "id": "tide_gauge",
+   "name": "潮位尺",
+   "type": "Clue",
+   "description": "潮位尺读数停在满潮线，但码头实际已经退潮。"
+  },
+  {
+   "id": "warehouse_mark",
+   "name": "旧仓库门缝",
+   "type": "Clue",
+   "description": "旧仓库门缝里有未干的显影液痕迹。"
+  },
+  {
+   "id": "developer_tray",
+   "name": "显影药水槽",
+   "type": "Clue",
+   "description": "显影液表面浮着像钟摆一样的白线。"
+  },
+  {
+   "id": "drying_photos",
+   "name": "照片晾架",
+   "type": "Clue",
+   "description": "三张海堤照片显影顺序和拍摄时间相反。"
+  },
+  {
+   "id": "medicine_cabinet",
+   "name": "诊所药柜",
+   "type": "Clue",
+   "description": "药柜少了一卷绷带，登记时间也是 16:20。"
+  },
+  {
+   "id": "water_basin",
+   "name": "手水舍水盘",
+   "type": "Clue",
+   "description": "水盘倒映出灯塔，而不是现在的天空。"
+  },
+  {
+   "id": "clinic_recorder",
+   "name": "诊所录音笔",
+   "type": "Anchor",
+   "description": "白石佐和子 1996 年工作时用的录音笔，现由凪保管。能收到 1996 年的频段。"
+  },
+  {
+   "id": "police_badge",
+   "name": "旧警徽",
+   "type": "Anchor",
+   "description": "莲司当年没能用上的警徽。能感应灯塔下的旧门禁。"
+  },
+  {
+   "id": "echo_photo",
+   "name": "回声残影照片",
+   "type": "Evidence",
+   "description": "用旧相机在海堤灯柱下拍到的照片。人影只在底片上存在，穿着航的旧帆布鞋。"
+  },
+  {
+   "id": "blue_film",
+   "name": "蓝色胶片碎片",
+   "type": "Clue",
+   "description": "夜里用手电照见的木板缝里的蓝色胶片，和海堤旧灯柱里夹着的那片一模一样。"
+  },
+  {
+   "id": "film_1996",
+   "name": "1996 年的胶卷",
+   "type": "Evidence",
+   "description": "从钉死的木箱里撬出来的胶卷，标签写着 1996.8.14——三十年前的送潮夜。"
+  }
+ ]
 }

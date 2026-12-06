@@ -1599,7 +1599,7 @@
           "effects": [
             {
               "op": "time",
-              "text": "12 22:30"
+              "text": "today 22:30"
             },
             {
               "op": "travel",
@@ -1712,11 +1712,141 @@
       "emotion": "neutral",
       "lines": [
         "——客船的汽笛。",
-        "8 月 12 日 16:20，星见岛码头。",
+        "{time}，星见岛码头。比上一次晚了一点。",
         "掌心里还残留着潮水的冰冷。刚才的一切，不是梦。",
         "去照相馆。确认璃还在不在。"
       ],
       "useCinematic": true
+    },
+    {
+      "id": "GET_FLASHLIGHT",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "候船亭的长椅下压着一支旧手电筒，电池居然还有电。",
+        "（装备后按 Q 开关手电。夜里，光照到的地方才看得清。）"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "收起手电筒",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "grantItemId": "flashlight"
+    },
+    {
+      "id": "GET_CROWBAR",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "木桶旁斜靠着一根生锈的撬棍。",
+        "（装备后按 Q 挥击，可以撬开钉死的木箱。）"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "带上撬棍",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "grantItemId": "crowbar"
+    },
+    {
+      "id": "CROWBAR_CRATE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "木板“咔”地一声裂开。",
+        "箱子里塞着一卷没冲洗的胶卷，标签上写着：1996.8.14。",
+        "……三十年前的送潮夜。"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "收起胶卷",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "grantItemId": "film_1996"
+    },
+    {
+      "id": "CAMERA_ECHO_TRACE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "取景框里，灯柱旁多了一个模糊的人影。",
+        "快门落下的瞬间，那个人朝镜头看了一眼。",
+        "照片上的人影穿着航的旧帆布鞋。"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "收起照片",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "grantItemId": "echo_photo"
+    },
+    {
+      "id": "FLASH_BLUE_FILM",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "lines": [
+        "手电的光扫过木板缝，有什么东西反出一道蓝光。",
+        "是一片蓝色胶片碎片，和海堤旧灯柱里夹着的那片一模一样。"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "收起胶片",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "grantItemId": "blue_film"
+    },
+    {
+      "id": "BAD_END_BREAKPOINT",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "潮钟响了。可这一次，没有白光。",
+        "回溯断点停在 {breakpoint}——它已经追上了现在。",
+        "时间不再倒流。送潮夜照常过去，璃没有回来。",
+        "【BAD END · 断点】",
+        "（游戏将从头开始。）"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "重新开始",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ],
+      "effects": [
+        {
+          "op": "ending",
+          "key": "BAD_END_BREAKPOINT"
+        }
+      ]
     }
   ]
 }

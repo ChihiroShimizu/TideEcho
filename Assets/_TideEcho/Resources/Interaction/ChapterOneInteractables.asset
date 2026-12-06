@@ -24,6 +24,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u5019\u8239\u4EAD\u65F6\u523B\u8868"
     position: {x: 4.8, y: -7.65, z: 0}
     dialogueNodeId: DOCK_LOOK_AROUND
@@ -35,6 +37,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u6F6E\u6E7F\u811A\u5370"
     position: {x: 0.85, y: -2.4, z: 0}
     dialogueNodeId: HARBOR_WET_FOOTPRINTS
@@ -45,6 +49,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u6D77\u5824\u65E7\u706F\u67F1"
     position: {x: -6.325, y: 0.475, z: 0}
     dialogueNodeId: BREAKWATER_LAMP
@@ -55,6 +61,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u6F6E\u4F4D\u5C3A"
     position: {x: 3.675, y: -2.025, z: 0}
     dialogueNodeId: TIDE_GAUGE
@@ -65,6 +73,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u65E7\u4ED3\u5E93\u95E8\u7F1D"
     position: {x: 2.425, y: 10.6, z: 0}
     dialogueNodeId: WAREHOUSE_DOOR
@@ -75,6 +85,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u7167\u76F8\u9986\u95E8\u53E3"
     position: {x: 101.293335, y: 2.9866667, z: 0}
     dialogueNodeId: NPC_RURI
@@ -85,6 +97,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u822A\u7684\u7167\u7247"
     position: {x: 99.42667, y: 2.7866666, z: 0}
     dialogueNodeId: S00_03_WATARU_PHOTO
@@ -95,6 +109,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u65E7\u76F8\u673A"
     position: {x: 103.026665, y: 2.6533334, z: 0}
     dialogueNodeId: CAMERA_TUTORIAL
@@ -105,6 +121,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u6697\u623F\u5E95\u7247"
     position: {x: 98.76, y: 2.0533333, z: 0}
     dialogueNodeId: S00_04_DARKROOM_NEGATIVE
@@ -115,6 +133,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u6697\u623F\u4FBF\u6761"
     position: {x: 103.69334, y: 1.92, z: 0}
     dialogueNodeId: S00_05_DARKROOM_NOTE
@@ -125,6 +145,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u663E\u5F71\u836F\u6C34\u69FD"
     position: {x: 97.56, y: 2.1866667, z: 0}
     dialogueNodeId: DEVELOPER_TRAY
@@ -135,6 +157,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u7167\u7247\u667E\u67B6"
     position: {x: 104.22667, y: 1.7866666, z: 0}
     dialogueNodeId: PHOTO_DRYING_RACK
@@ -145,6 +169,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u8BCA\u6240\u95E8\u524D\u8BB0\u5F55\u677F"
     position: {x: 95.82667, y: 6.9866667, z: 0}
     dialogueNodeId: CLINIC_NOTICE
@@ -155,6 +181,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u8BCA\u6240\u836F\u67DC"
     position: {x: 95.82667, y: 3.52, z: 0}
     dialogueNodeId: CLINIC_MEDICINE_CABINET
@@ -166,6 +194,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u5DE1\u903B\u544A\u793A"
     position: {x: 1.05, y: 15.35, z: 0}
     dialogueNodeId: KUGA_PATROL_NOTICE
@@ -177,6 +207,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u795E\u793E\u53C2\u9053\u5165\u53E3"
     position: {x: 106.09333, y: 0.45333335, z: 0}
     dialogueNodeId: SHRINE_APPROACH_LOCKED
@@ -187,6 +219,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u624B\u6C34\u820D\u6C34\u76D8"
     position: {x: 104.76, y: -0.48, z: 0}
     dialogueNodeId: SHRINE_WATER_BASIN
@@ -197,6 +231,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u706F\u5854\u5C01\u9501\u7EBF"
     position: {x: -3.575, y: 10.1, z: 0}
     dialogueNodeId: LIGHTHOUSE_BLOCKADE
@@ -207,6 +243,8 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
   - displayName: "\u624B\u52A8\u56DE\u6EAF\u6D4B\u8BD5\u70B9"
     position: {x: -2.075, y: 12.35, z: 0}
     dialogueNodeId: REWIND_TEST
@@ -217,3 +255,68 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
+  - displayName: "\u624B\u7535\u7B52"
+    position: {x: 1.05, y: -11.4, z: 0}
+    dialogueNodeId: GET_FLASHLIGHT
+    evidenceId: flashlight
+    notebookEntry: 
+    hideHintAfterInteract: 1
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
+  - displayName: "\u64AC\u68CD"
+    position: {x: 3.925, y: 6.725, z: 0}
+    dialogueNodeId: GET_CROWBAR
+    evidenceId: crowbar
+    notebookEntry: 
+    hideHintAfterInteract: 1
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen: []
+    requiredTool: 0
+    hiddenUntilLit: 0
+  - displayName: "\u9489\u6B7B\u7684\u6728\u7BB1"
+    position: {x: 2.125, y: -8.95, z: 0}
+    dialogueNodeId: CROWBAR_CRATE
+    evidenceId: film_1996
+    notebookEntry: 
+    hideHintAfterInteract: 1
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen: []
+    requiredTool: 1
+    hiddenUntilLit: 0
+  - displayName: "\u706F\u67F1\u4E0B\u7684\u6B8B\u5F71"
+    position: {x: -4.45, y: 1.225, z: 0}
+    dialogueNodeId: CAMERA_ECHO_TRACE
+    evidenceId: echo_photo
+    notebookEntry: 
+    hideHintAfterInteract: 1
+    showIcon: 0
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen: []
+    requiredTool: 3
+    hiddenUntilLit: 0
+  - displayName: "\u6728\u677F\u7F1D\u91CC\u7684\u84DD\u5149"
+    position: {x: 0.425, y: -5.15, z: 0}
+    dialogueNodeId: FLASH_BLUE_FILM
+    evidenceId: blue_film
+    notebookEntry: 
+    hideHintAfterInteract: 1
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: minute
+      op: '>='
+      value: 1320
+    requiredTool: 2
+    hiddenUntilLit: 1

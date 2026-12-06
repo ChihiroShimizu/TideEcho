@@ -173,7 +173,7 @@ namespace TideEcho
 
         public static bool CanOpenNow()
         {
-            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning) return false;
+            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning || TimeLoopManager.IsRewinding) return false;
             if (Time.frameCount <= DialogueManager.LastClosedFrame) return false;
             var director = ReusableCinematicDirector.Instance;
             return director == null || !director.IsActive;

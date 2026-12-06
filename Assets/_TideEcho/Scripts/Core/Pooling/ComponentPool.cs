@@ -52,6 +52,18 @@ namespace TideEcho
             _active.Clear();
         }
 
+        /// <summary>单独归还若干实例（例如各自播放结束的特效）。</summary>
+        public void Release(IReadOnlyList<T> items)
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                var item = items[i];
+                if (item == null || !_active.Remove(item)) continue;
+                item.gameObject.SetActive(false);
+                _free.Push(item);
+            }
+        }
+
         /// <summary>销毁池里所有实例（场景切换、编辑器清理时用）。</summary>
         public void DestroyAll()
         {

@@ -65,7 +65,7 @@ namespace TideEcho
 
         private void Update()
         {
-            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning) return;
+            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning || TimeLoopManager.IsRewinding) return;
             var director = ReusableCinematicDirector.Instance;
             if (director != null && director.IsActive) return;
             if (Input.GetKeyDown(quickSaveKey)) SaveGame();
@@ -95,6 +95,21 @@ namespace TideEcho
         public void RefreshHud()
         {
             GameEvents.RaiseAll();
+        }
+
+        /// <summary>重新开始（最终失败后）：清空跨周目状态、道具和笔记，回到码头播放开场。</summary>
+        public void StartNewGame()
+        {
+            if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
+            State = new GameState();
+            Inventory?.ResetForNewLoop();
+            Notebook?.Restore(null);
+            InvestigationPoint.ResetAllForNewLoop();
+            TimeLoop?.OnStateLoaded();
+            if (AreaManager.Instance != null && TimeLoop != null)
+                AreaManager.Instance.PlaceAt(TimeLoop.rewindAreaId, TimeLoop.rewindSpawnId);
+            RefreshHud();
+            if (!string.IsNullOrEmpty(openingDialogueNodeId)) Dialogue?.StartNode(openingDialogueNodeId);
         }
 
         public void SaveGame()

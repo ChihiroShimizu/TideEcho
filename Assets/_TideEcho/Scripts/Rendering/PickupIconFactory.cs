@@ -51,7 +51,8 @@ namespace TideEcho
             }
 
             texture.Apply(false, true); // 上传后丢弃 CPU 副本，省内存
-            return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.45f), 96f);
+            // PPU 22：48px ≈ 2.2 单位，乘以调查点默认 iconScale 0.22 ≈ 0.48 单位（约半个角色高）。
+            return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.45f), 22f);
         }
 
         private static void Clear(Texture2D texture, int size)

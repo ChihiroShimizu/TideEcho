@@ -245,7 +245,7 @@ namespace TideEcho
             if (view == null && cinematicDirector == null) return;
             string line = "";
             if (_currentNode.lines != null && _lineIndex >= 0 && _lineIndex < _currentNode.lines.Length)
-                line = _currentNode.lines[_lineIndex];
+                line = ExpandTokens(_currentNode.lines[_lineIndex]);
 
             Sprite portrait = LoadPortrait(_currentNode.characterId, _currentNode.emotion);
             if (_currentUsesCinematic && cinematicDirector != null)
@@ -339,6 +339,17 @@ namespace TideEcho
             {
                 EndDialogue();
             }
+        }
+
+        /// <summary>台词里的 {time}（当前时间）、{breakpoint}（回溯断点）、{loop}（周目）替换成实际值。</summary>
+        private static string ExpandTokens(string line)
+        {
+            if (string.IsNullOrEmpty(line) || line.IndexOf('{') < 0) return line;
+            var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
+            if (state == null) return line;
+            return line.Replace("{time}", state.currentTimeLabel)
+                       .Replace("{breakpoint}", state.BreakpointLabel)
+                       .Replace("{loop}", state.loopIndex.ToString());
         }
 
         // 立绘缓存：每句台词都会取立绘，避免重复拼路径和 Resources.Load。

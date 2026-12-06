@@ -11,8 +11,21 @@ namespace TideEcho
         public float followSharpness = 12f;
 
         private Camera _camera;
+        // 跟随位置与震屏偏移分开存，震屏不会影响跟随的平滑。
+        private Vector3 _followPosition;
+        private bool _hasFollowPosition;
+        private float _shakeUntil;
+        private float _shakeDuration;
+        private float _shakeMagnitude;
 
-        private void Awake()
+        /// <summary>震屏（不受 timeScale 影响）。多次调用取更强、更久的一次。</summary>
+        public void Shake(float duration, float magnitude)
+        {
+            float until = Time.unscaledTime + duration;
+            if (until > _shakeUntil) { _shakeUntil = until; _shakeDuration = Mathf.Max(0.01f, duration); }
+            _shakeMagnitude = Mathf.Max(_shakeMagnitude * (Time.unscaledTime < _shakeUntil ? 1f : 0f), magnitude);
+        }
+private void Awake()
         {
             _camera = GetComponent<Camera>();
         }
@@ -27,8 +40,22 @@ namespace TideEcho
             desired.x = ClampX(desired.x);
             desired.y = ClampY(desired.y);
 
+            if (!_hasFollowPosition) { _followPosition = transform.position; _hasFollowPosition = true; }
             float t = 1f - Mathf.Exp(-followSharpness * Time.deltaTime);
-            transform.position = Vector3.Lerp(transform.position, desired, t);
+            _followPosition = Vector3.Lerp(_followPosition, desired, t);
+
+            Vector3 offset = Vector3.zero;
+            float remaining = _shakeUntil - Time.unscaledTime;
+            if (remaining > 0f)
+            {
+                float k = remaining / _shakeDuration; // 逐渐减弱
+                offset = (Vector3)(Random.insideUnitCircle * _shakeMagnitude * k);
+            }
+            else
+            {
+                _shakeMagnitude = 0f;
+            }
+            transform.position = _followPosition + offset;
         }
 
         private float ClampX(float x)
@@ -55,6 +82,8 @@ namespace TideEcho
             if (_camera == null) _camera = GetComponent<Camera>();
             Vector3 p = target.position;
             transform.position = new Vector3(ClampX(p.x), ClampY(p.y), transform.position.z);
+            _followPosition = transform.position;
+            _hasFollowPosition = true;
         }
 
         public void SetBounds(Bounds bounds)

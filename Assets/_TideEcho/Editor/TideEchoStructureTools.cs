@@ -20,6 +20,7 @@ namespace TideEcho.EditorTools
         private const string PointPrefabPath = Root + "/Resources/Prefabs/Interaction/InvestigationPoint.prefab";
         private const string NpcPrefabFolder = Root + "/Resources/Prefabs/NPC";
         private const string InventoryPrefabPath = Root + "/Prefabs/UI/InventoryPanelController.prefab";
+        private const string ProcessedVfx = Root + "/Art/VFX/Processed/";
 
         [MenuItem("Tide Echo/Setup/Apply Structure Upgrade (Prefabs + HUD)")]
         public static void ApplyAll()
@@ -28,6 +29,11 @@ namespace TideEcho.EditorTools
             log.AppendLine(BuildInteractionVisuals());
             log.AppendLine(UpgradeInventoryCellTemplate());
             log.AppendLine(AddHudObjectiveText());
+            log.AppendLine(ConfigureProcessedVfxImport());
+            log.AppendLine(SetupPlayerTools());
+            log.AppendLine(SetupWorldEffects());
+            log.AppendLine(SetupScreenEffectsUi());
+            SaveOpenScene();
             AssetDatabase.SaveAssets();
             Debug.Log(log.ToString());
         }
@@ -106,6 +112,262 @@ namespace TideEcho.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(contents);
             }
+        }
+
+        // ------------------------------------------------------------------
+        // 特效贴图导入设置（Processed 目录：离线处理过、带透明通道的特效图）
+        // ------------------------------------------------------------------
+        [MenuItem("Tide Echo/Setup/Configure Processed VFX Import")]
+        public static string ConfigureProcessedVfxImport()
+        {
+            int n = 0;
+            n += ConfigureSprite("light_cone.png", 100f) ? 1 : 0;
+            n += ConfigureSprite("white_4.png", 4f) ? 1 : 0;
+            n += ConfigureSprite("vfx_flash_burst_alpha.png", 128f) ? 1 : 0;
+            n += ConfigureSprite("vfx_time_rift_alpha.png", 128f) ? 1 : 0;
+            n += ConfigureSprite("vfx_rewind_clock_alpha.png", 128f) ? 1 : 0;
+            return "特效贴图导入：更新 " + n + " 张";
+        }
+
+        private static bool ConfigureSprite(string file, float ppu)
+        {
+            string path = ProcessedVfx + file;
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) return false;
+            bool changed = importer.textureType != TextureImporterType.Sprite
+                || importer.spriteImportMode != SpriteImportMode.Single
+                || !Mathf.Approximately(importer.spritePixelsPerUnit, ppu)
+                || !importer.alphaIsTransparency || importer.mipmapEnabled
+                || importer.textureCompression != TextureImporterCompression.Uncompressed;
+            if (!changed) return false;
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = ppu;
+            importer.alphaIsTransparency = true;
+            importer.mipmapEnabled = false;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+            return true;
+        }
+
+        private static Sprite LoadVfx(string file) => AssetDatabase.LoadAssetAtPath<Sprite>(ProcessedVfx + file);
+
+        // ------------------------------------------------------------------
+        // 玩家：脚底碰撞 + 装备使用 + 手电光锥
+        // ------------------------------------------------------------------
+        [MenuItem("Tide Echo/Setup/Setup Player Tools")]
+        public static string SetupPlayerTools()
+        {
+            var player = Object.FindObjectOfType<PlayerController2D>(true);
+            if (player == null) return "玩家：场景里没有 PlayerController2D";
+
+            // 俯视角只在脚下碰撞：头和身体可以和箱子、墙在画面上重叠，脚不能踩进去。
+            var capsule = player.GetComponent<CapsuleCollider2D>();
+            if (capsule != null)
+            {
+                Undo.RecordObject(capsule, "Feet collider");
+                capsule.direction = CapsuleDirection2D.Horizontal;
+                capsule.size = new Vector2(0.5f, 0.26f);
+                capsule.offset = new Vector2(0f, -0.34f);
+            }
+
+            var toolUse = player.GetComponent<ToolUseSystem>();
+            if (toolUse == null) toolUse = Undo.AddComponent<ToolUseSystem>(player.gameObject);
+
+            var cone = player.transform.Find("FlashlightCone");
+            if (cone == null)
+            {
+                var go = new GameObject("FlashlightCone");
+                Undo.RegisterCreatedObjectUndo(go, "Flashlight cone");
+                go.transform.SetParent(player.transform, false);
+                cone = go.transform;
+            }
+            cone.localPosition = new Vector3(0f, -0.15f, 0f);
+            var sprite = LoadVfx("light_cone.png");
+
+            var glow = cone.GetComponent<SpriteRenderer>();
+            if (glow == null) glow = cone.gameObject.AddComponent<SpriteRenderer>();
+            glow.sprite = sprite;
+            glow.color = new Color(1f, 0.95f, 0.8f, 0.16f);
+            glow.sortingOrder = 55;
+
+            var mask = cone.GetComponent<SpriteMask>();
+            if (mask == null) mask = cone.gameObject.AddComponent<SpriteMask>();
+            mask.sprite = sprite;
+            mask.alphaCutoff = 0.08f;
+            cone.gameObject.SetActive(false);
+
+            toolUse.flashlightCone = cone;
+            EditorUtility.SetDirty(player.gameObject);
+            return "玩家：脚底碰撞 0.5×0.26、ToolUseSystem、手电光锥";
+        }
+
+        // ------------------------------------------------------------------
+        // 世界特效：夜色遮罩（主相机子物体） + 一次性特效对象池
+        // ------------------------------------------------------------------
+        [MenuItem("Tide Echo/Setup/Setup World Effects")]
+        public static string SetupWorldEffects()
+        {
+            var cam = Camera.main;
+            if (cam == null) return "世界特效：没有主相机";
+
+            var night = cam.transform.Find("NightOverlay");
+            if (night == null)
+            {
+                var go = new GameObject("NightOverlay");
+                Undo.RegisterCreatedObjectUndo(go, "Night overlay");
+                go.transform.SetParent(cam.transform, false);
+                night = go.transform;
+            }
+            night.localPosition = new Vector3(0f, 0f, 1f);
+            var nightRenderer = night.GetComponent<SpriteRenderer>();
+            if (nightRenderer == null) nightRenderer = night.gameObject.AddComponent<SpriteRenderer>();
+            nightRenderer.sprite = LoadVfx("white_4.png");
+            nightRenderer.sortingOrder = 500;
+            nightRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+            nightRenderer.color = new Color(0f, 0f, 0f, 0f);
+            if (night.GetComponent<NightLighting>() == null) night.gameObject.AddComponent<NightLighting>();
+
+            var pool = Object.FindObjectOfType<VfxPool>(true);
+            if (pool == null)
+            {
+                var go = new GameObject("VfxPool");
+                Undo.RegisterCreatedObjectUndo(go, "Vfx pool");
+                pool = go.AddComponent<VfxPool>();
+            }
+            var template = pool.transform.Find("OneShotSprite");
+            if (template == null)
+            {
+                var go = new GameObject("OneShotSprite");
+                go.transform.SetParent(pool.transform, false);
+                template = go.transform;
+            }
+            var templateRenderer = template.GetComponent<SpriteRenderer>();
+            if (templateRenderer == null) templateRenderer = template.gameObject.AddComponent<SpriteRenderer>();
+            var oneShot = template.GetComponent<OneShotSprite>();
+            if (oneShot == null) oneShot = template.gameObject.AddComponent<OneShotSprite>();
+            oneShot.spriteRenderer = templateRenderer;
+            template.gameObject.SetActive(false);
+
+            pool.template = oneShot;
+            pool.flashBurst = LoadVfx("vfx_flash_burst_alpha.png");
+            pool.timeRift = LoadVfx("vfx_time_rift_alpha.png");
+            pool.rewindClock = LoadVfx("vfx_rewind_clock_alpha.png");
+            EditorUtility.SetDirty(pool);
+            return "世界特效：夜色遮罩、特效对象池";
+        }
+
+        // ------------------------------------------------------------------
+        // 屏幕特效 UI：全屏闪光 + 回溯演出（独立 Canvas，平时隐藏）
+        // ------------------------------------------------------------------
+        [MenuItem("Tide Echo/Setup/Setup Screen Effects UI")]
+        public static string SetupScreenEffectsUi()
+        {
+            var hud = Object.FindObjectOfType<HUDController>(true);
+            var canvas = hud != null && hud.loopText != null ? hud.loopText.canvas.rootCanvas : Object.FindObjectOfType<Canvas>();
+            if (canvas == null) return "屏幕特效：没有 Canvas";
+            Font font = hud != null && hud.loopText != null ? hud.loopText.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            // 全屏闪光
+            if (Object.FindObjectOfType<ScreenFlash>(true) == null)
+            {
+                var flash = CreateUi("ScreenFlash", canvas.transform);
+                Stretch(flash);
+                var img = flash.gameObject.AddComponent<Image>();
+                img.color = new Color(1f, 1f, 1f, 0f);
+                img.raycastTarget = false;
+                flash.gameObject.AddComponent<ScreenFlash>();
+                flash.SetAsLastSibling();
+            }
+
+            // 回溯演出
+            var view = Object.FindObjectOfType<RewindTransitionView>(true);
+            if (view == null)
+            {
+                var host = CreateUi("RewindTransition", canvas.transform);
+                Stretch(host);
+                var sub = host.gameObject.AddComponent<Canvas>();
+                sub.overrideSorting = true;
+                sub.sortingOrder = 200;
+                host.gameObject.AddComponent<GraphicRaycaster>();
+                view = host.gameObject.AddComponent<RewindTransitionView>();
+
+                var content = CreateUi("Content", host);
+                Stretch(content);
+                view.root = content.gameObject;
+                view.group = content.gameObject.AddComponent<CanvasGroup>();
+                view.group.blocksRaycasts = true;
+
+                view.tint = AddImage("Tint", content, null, Vector2.zero, true);
+                view.rift = AddImage("Rift", content, LoadVfx("vfx_time_rift_alpha.png"), new Vector2(1500, 860), false);
+                view.clock = AddImage("Clock", content, LoadVfx("vfx_rewind_clock_alpha.png"), new Vector2(380, 380), false);
+                view.clock.rectTransform.anchoredPosition = new Vector2(0, 70);
+                view.timeText = AddText("TimeText", content, font, 64, new Vector2(0, -180), new Vector2(1400, 90));
+                view.captionText = AddText("Caption", content, font, 30, new Vector2(0, -260), new Vector2(1400, 60));
+                view.flash = AddImage("Flash", content, null, Vector2.zero, true);
+                content.gameObject.SetActive(false);
+                host.SetAsLastSibling();
+            }
+
+            EditorUtility.SetDirty(canvas.gameObject);
+            return "屏幕特效：全屏闪光、回溯演出";
+        }
+
+        private static RectTransform CreateUi(string name, Transform parent)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            Undo.RegisterCreatedObjectUndo(go, "Create " + name);
+            go.transform.SetParent(parent, false);
+            return (RectTransform)go.transform;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private static Image AddImage(string name, Transform parent, Sprite sprite, Vector2 size, bool stretch)
+        {
+            var rect = CreateUi(name, parent);
+            if (stretch) Stretch(rect);
+            else
+            {
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = size;
+            }
+            var img = rect.gameObject.AddComponent<Image>();
+            img.sprite = sprite;
+            img.preserveAspect = sprite != null;
+            img.raycastTarget = false;
+            img.color = new Color(1f, 1f, 1f, 0f);
+            return img;
+        }
+
+        private static Text AddText(string name, Transform parent, Font font, int size, Vector2 pos, Vector2 box)
+        {
+            var rect = CreateUi(name, parent);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = pos;
+            rect.sizeDelta = box;
+            var text = rect.gameObject.AddComponent<Text>();
+            text.font = font;
+            text.fontSize = size;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = new Color(0.85f, 0.95f, 1f, 0f);
+            text.raycastTarget = false;
+            return text;
+        }
+
+        private static void SaveOpenScene()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (!scene.IsValid()) return;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
 
         [MenuItem("Tide Echo/Setup/Add HUD Objective Text")]

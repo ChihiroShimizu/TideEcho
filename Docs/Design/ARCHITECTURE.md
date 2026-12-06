@@ -52,3 +52,35 @@
 4. 第 1 周目开场 `S01_00_LOOP_START` → 去照相馆抢先说出璃的台词（`S01_02`）→ 带贝壳锚定 → 同样在夜里旧甲板结束本轮。
 
 之后补地图（潮灯屋、西岸夜）时，只需要改对话数据、`areas.json` 和 NPC 日程，不需要改代码。
+
+## 碰撞（俯视角）
+
+- 玩家只在**脚底**碰撞：`CapsuleCollider2D` 水平 0.5×0.26，偏移 (0, -0.34)。头和身体可以和箱子、墙在画面上重叠，脚不能踩进去。
+- 障碍物在行走遮罩里按**整个物体**挖掉（不再只挡下半截）。来源：`Tools/MapAuthoring/<area>_walk.py` 的 `BLOCK`；
+  `render.py` 生成遮罩，`reach.py`（已按脚底碰撞建模）检查所有点可达。FlowValidator 的寻路也用同样的脚底盒子。
+
+## 装备
+
+| 装备 | 获取 | 使用（Q / 左键） | 作用对象 |
+|---|---|---|---|
+| 旧相机 | 照相馆 `CAMERA_TUTORIAL` | 快门动画 → 全屏白闪 + 闪光特效 | `requiredTool = Camera` 的点（灯柱下的残影） |
+| 撬棍 | 码头右侧平台 `GET_CROWBAR` | 挥击动画 → 火花 + 震屏 | `requiredTool = Melee` 的点（钉死的木箱） |
+| 手电筒 | 码头候船亭 `GET_FLASHLIGHT` | 开 / 关；光锥在夜色里挖出亮区 | `hiddenUntilLit` 的点只有被照到才显形、可调查（木板缝里的蓝光） |
+| 裂纹贝壳 | 码头 | 共鸣光环 | 记录异常 |
+
+- 调查点数据新增 `requiredTool`、`hiddenUntilLit`；对着需要工具的点按 E 会提示“需要「X」/ 装备后按 Q”。
+- 实现：`Player/ToolUseSystem`（动作 + 判定）、`Rendering/VfxPool` + `OneShotSprite`（一次性特效对象池）、
+  `UI/ScreenFlash`、`World/NightLighting`（夜色遮罩，Visible Outside Mask）、玩家子物体 `FlashlightCone`（SpriteRenderer + SpriteMask）。
+- 特效贴图在 `Art/VFX/Processed/`：由原始 VFX 图离线处理（亮度转透明、裁掉拼图边缘），光锥和白图也是离线烘焙的，运行时不生成贴图。
+
+## 回溯断点与回溯演出
+
+- **断点**：回溯回到的时间点，初始 8/12 16:20，每次回溯后移 `TimeLoopManager.breakpointStepMinutes`（默认 60 分钟），跨周目保存。
+- **失败**：回溯发生时，若后移后的断点 ≥ 当前时间（断点追上了现在），无法回溯 → 红色演出 + `BAD_END_BREAKPOINT` → 重新开始新游戏。
+- HUD 第一行显示断点；台词可用 `{time}`、`{breakpoint}`、`{loop}`；时间效果 `"today 22:30"` 表示“今天（若已过则明天）的 22:30”，断点后移后不会让时间倒流。
+- **演出**（`UI/RewindTransitionView`，独立 Canvas，平时隐藏）：震屏 + 深蓝侵入 + 时间裂隙放大 → 白闪（此时重置世界）→
+  倒带符号脉动、潮流逆旋、时间从“现在”滚回断点 → 淡出进入新周目。演出期间锁定输入、背包与存档。
+
+## 调试菜单（Play 模式）
+
+`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、让断点追上、跳到约定夜晚、打印状态（含工具目标点的位置 / 照亮状态）。

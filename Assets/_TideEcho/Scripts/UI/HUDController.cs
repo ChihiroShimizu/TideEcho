@@ -62,7 +62,8 @@ namespace TideEcho
         public void Refresh(GameState state, InventorySystem inventory, RewindNotebook notebook)
         {
             if (state == null) return;
-            SetText(loopText, "第 " + state.loopIndex + " 周目 | 封存 " + state.sealProgress + "/" + StoryKeys.SealMax);
+            SetText(loopText, "第 " + state.loopIndex + " 周目 | 封存 " + state.sealProgress + "/" + StoryKeys.SealMax
+                + " | 断点 " + state.BreakpointLabel);
             SetText(tideText, "潮痕: " + state.tideMark + "/" + StoryKeys.TideMax);
             SetText(trustText, "璃信任: " + state.ruriTrust);
             SetText(anchorText, "锚定: " + state.AnchorCount + "/" + StoryKeys.AnchorTotal);

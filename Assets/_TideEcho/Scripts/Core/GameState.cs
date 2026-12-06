@@ -14,6 +14,7 @@ namespace TideEcho
         public const string SealProgress = "sealProgress";  // 封存进度 0–7
         public const string TideMark = "tideMark";          // 潮痕值 0–10
         public const string ConcealCount = "concealCount";  // 隐瞒计数
+        public const string Breakpoint = "breakpoint";      // 回溯断点（绝对分钟 = 日×1440 + 当天分钟），每次回溯后移
 
         // ---- 本周目整数（回溯时清零）----
         public const string RuriTrust = "ruriTrust";
@@ -44,7 +45,7 @@ namespace TideEcho
 
         private static readonly HashSet<string> PersistentIntKeys = new HashSet<string>
         {
-            LoopIndex, SealProgress, TideMark, ConcealCount
+            LoopIndex, SealProgress, TideMark, ConcealCount, Breakpoint
         };
 
         private static readonly HashSet<string> PersistentFlagKeys = new HashSet<string>
@@ -197,9 +198,33 @@ namespace TideEcho
 
         public bool IsAnchored(string itemId) => persistent.anchoredItemIds.Contains(itemId);
 
+        // ---------------- 时间换算 ----------------
+        public static int ToAbsolute(int day, int minuteOfDay) => day * 1440 + minuteOfDay;
+        public static string FormatAbsolute(int absolute) =>
+            "8月" + (absolute / 1440) + "日 " + (absolute % 1440 / 60).ToString("00") + ":" + (absolute % 60).ToString("00");
+
+        /// <summary>当前游戏时间（绝对分钟）。</summary>
+        public int NowAbsolute => ToAbsolute(loop.day, loop.minuteOfDay);
+
+        /// <summary>回溯断点：回溯后回到的时间点。未设置时为 8/12 16:20。</summary>
+        public int BreakpointAbsolute
+        {
+            get
+            {
+                int v = persistent.GetInt(StoryKeys.Breakpoint);
+                return v > 0 ? v : ToAbsolute(LoopState.StartDay, LoopState.StartMinute);
+            }
+        }
+
+        public string BreakpointLabel => FormatAbsolute(BreakpointAbsolute);
+
+        /// <summary>新周目：清空本周目状态，时间回到当前回溯断点。</summary>
         public void ResetLoop()
         {
             loop = new LoopState();
+            int bp = BreakpointAbsolute;
+            loop.day = bp / 1440;
+            loop.minuteOfDay = bp % 1440;
             GameEvents.RaiseStateChanged();
         }
 

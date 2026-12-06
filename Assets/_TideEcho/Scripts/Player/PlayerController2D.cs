@@ -18,6 +18,9 @@ namespace TideEcho
         private Rigidbody2D _rb;
         private Vector2 _moveInput;
         private Direction4 _facing = Direction4.Down;
+        private ToolUseSystem _toolUse;
+
+        public Direction4 Facing => _facing;
         private float _actionUntil;
         private float _inputLockedUntil;
 
@@ -27,6 +30,8 @@ namespace TideEcho
             if (characterAnimator == null) characterAnimator = GetComponent<CompositeCharacterAnimator>();
             if (toolController == null) toolController = GetComponent<PlayerToolController>();
             if (toolController == null) toolController = gameObject.AddComponent<PlayerToolController>();
+            _toolUse = GetComponent<ToolUseSystem>();
+            if (_toolUse == null) _toolUse = gameObject.AddComponent<ToolUseSystem>();
         }
 
         private void Update()
@@ -125,41 +130,18 @@ namespace TideEcho
 
         private void UseEquippedTool()
         {
-            if (toolController == null) return;
-            if (!toolController.HasEquippedTool())
-            {
-                GameEvents.Toast("未装备可使用道具");
-                return;
-            }
-
-            string action = toolController.GetUseActionName();
-            characterAnimator?.PlayActionOnce(action, _facing, 0.45f);
-            _actionUntil = Time.time + 0.45f;
-            _inputLockedUntil = Time.time + 0.45f;
-
-            switch (toolController.equippedTool)
-            {
-                case ToolType.Melee:
-                    GameEvents.Toast("挥击：可破坏障碍 / 击退回声体");
-                    break;
-                case ToolType.Flashlight:
-                    GameEvents.Toast("照明：照出隐藏线索");
-                    break;
-                case ToolType.Camera:
-                    GameEvents.Toast("拍摄：记录证据 / 干扰回声");
-                    break;
-                case ToolType.Relic:
-                    TideEchoGame.Instance?.Notebook?.AddEntry("裂纹贝壳微微发光，潮声像从背后传来。");
-                    GameEvents.Toast("回溯道具：记录异常");
-                    break;
-            }
+            if (_toolUse == null) return;
+            float lockSeconds = _toolUse.Use(_facing);
+            if (lockSeconds <= 0f) return;
+            _actionUntil = Time.time + lockSeconds;
+            _inputLockedUntil = Time.time + lockSeconds;
         }
 
         private bool IsInputLocked()
         {
             if (Time.time < _inputLockedUntil) return true;
             if (Time.frameCount <= DialogueManager.LastClosedFrame) return true;
-            if (AreaManager.IsTransitioning) return true;
+            if (AreaManager.IsTransitioning || TimeLoopManager.IsRewinding) return true;
             if (InventoryPanelController.IsOpen) return true;
             if (DialogueManager.IsDialogueActive) return true;
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace TideEcho
@@ -12,7 +13,9 @@ namespace TideEcho
 
     /// <summary>
     /// 循环规则（剧本 v2）：
-    /// - 回溯回到 8 月 12 日 16:20 码头；周目数 +1；本周目变量重置。
+    /// - 回溯回到“回溯断点”（初始 8 月 12 日 16:20）的码头；周目数 +1；本周目变量重置。
+    /// - 每次回溯断点后移 breakpointStepMinutes；如果后移后的断点追上了回溯发生时的时间，
+    ///   就无法再回溯：判定最终失败（BAD_END_BREAKPOINT），之后重新开始新游戏。
     /// - 只有锚定过的锚点物跨周目保留；回溯笔记保留。
     /// - 潮痕不再每次回溯 +1，只在坏结局回溯时 +1；满 10 进入 BAD END E。
     /// - 封存进度只由剧情点（seal 效果）推进，最多 6/7；6/7 后的第七响 = 7/7 永久封存（BAD END C）。
@@ -49,6 +52,20 @@ namespace TideEcho
         private bool _permanentlySealed;
         private bool _tideOverflowTriggered;
 
+        [Header("回溯断点")]
+        [Tooltip("每次回溯后，断点往后推移的分钟数。")]
+        [Min(0)] public int breakpointStepMinutes = 60;
+        [Tooltip("断点追上现在时播放的结局节点。")]
+        public string breakpointCaughtNodeId = "BAD_END_BREAKPOINT";
+
+        /// <summary>回溯演出进行中（锁定玩家输入、背包、存档）。</summary>
+        public static bool IsRewinding { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => IsRewinding = false;
+
+        private bool _gameOver;
+
         public bool IsPermanentlySealed => _permanentlySealed;
 
         /// <summary>读档后按存档里的状态重建内部标记，并丢弃读档前排队的回溯/剧情。</summary>
@@ -60,6 +77,7 @@ namespace TideEcho
             _rewindPending = false;
             _pendingNodeId = null;
             _minuteAccumulator = 0f;
+            _gameOver = false;
         }
 
         private void Update()
@@ -77,7 +95,15 @@ namespace TideEcho
                 }
             }
 
-            if (dialogueActive) return;
+            if (dialogueActive || IsRewinding) return;
+
+            if (_gameOver)
+            {
+                // 最终失败的结局对话结束后，从头开始新游戏。
+                _gameOver = false;
+                Game?.StartNewGame();
+                return;
+            }
 
             if (!string.IsNullOrEmpty(_pendingNodeId))
             {
@@ -182,8 +208,7 @@ namespace TideEcho
 
         public void TriggerRewind(string reason, RewindCause cause)
         {
-            if (_permanentlySealed || Game == null) return;
-
+            if (_permanentlySealed || Game == null || IsRewinding || _gameOver) return;
             if (DialogueManager.IsDialogueActive)
             {
                 // 对话中触发（例如选项效果）时，等对话结束再执行，避免打断当前节点。
@@ -198,8 +223,56 @@ namespace TideEcho
 
         private void ExecuteRewind(string reason, RewindCause cause)
         {
+            if (IsRewinding || Game == null) return;
+            StartCoroutine(RewindRoutine(reason, cause));
+        }
+
+        private IEnumerator RewindRoutine(string reason, RewindCause cause)
+        {
+            IsRewinding = true;
             var game = Game;
-            if (game == null) return;
+            var state = game.State;
+            var view = RewindTransitionView.Instance;
+
+            int now = state.NowAbsolute;
+            int nextBreakpoint = state.BreakpointAbsolute + breakpointStepMinutes;
+            bool caught = nextBreakpoint >= now;
+
+            if (view != null) yield return view.PlayOut(now);
+
+            if (caught)
+            {
+                game.Notebook?.AddEntry("回溯断点（" + GameState.FormatAbsolute(nextBreakpoint) + "）追上了现在（"
+                    + GameState.FormatAbsolute(now) + "）。没有下一次了。");
+                if (view != null) yield return view.PlayCaught(now, nextBreakpoint);
+                state.SetInt(StoryKeys.Breakpoint, nextBreakpoint); // 结局台词里的 {breakpoint} 显示追上的那个断点
+                IsRewinding = false;
+                _gameOver = true;
+                game.Dialogue?.StartNode(breakpointCaughtNodeId);
+                yield break;
+            }
+
+            state.SetInt(StoryKeys.Breakpoint, nextBreakpoint);
+            ApplyRewindToWorld(reason, cause);
+
+            if (view != null) yield return view.PlayIn(now, nextBreakpoint, state.loopIndex);
+            IsRewinding = false;
+
+            if (state.tideMark >= StoryKeys.TideMax)
+            {
+                CheckTideOverflow();
+                yield break;
+            }
+
+            GameEvents.RaiseLoopStarted(state.loopIndex);
+            string node = cause == RewindCause.Bell && !string.IsNullOrEmpty(bellRewindNodeId) ? bellRewindNodeId : rewindNodeId;
+            game.Dialogue?.StartNode(node);
+        }
+
+        /// <summary>在白光遮住画面时执行：重置周目、道具、调查点，把玩家放回码头。</summary>
+        private void ApplyRewindToWorld(string reason, RewindCause cause)
+        {
+            var game = Game;
             var state = game.State;
 
             state.AddInt(StoryKeys.LoopIndex, 1);
@@ -224,16 +297,6 @@ namespace TideEcho
                 else player.position = dockSpawnPosition;
             }
             GameEvents.RaiseAll();
-
-            if (state.tideMark >= StoryKeys.TideMax)
-            {
-                CheckTideOverflow();
-                return;
-            }
-
-            GameEvents.RaiseLoopStarted(state.loopIndex);
-            string node = cause == RewindCause.Bell && !string.IsNullOrEmpty(bellRewindNodeId) ? bellRewindNodeId : rewindNodeId;
-            game.Dialogue?.StartNode(node);
         }
 
         private void QueueNode(string nodeId)

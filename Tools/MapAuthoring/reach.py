@@ -1,4 +1,4 @@
-"""按 Unity 的实际碰撞（8px 格子、格子中心采样 + 外圈）和玩家碰撞体（0.55×0.85 单位，偏移 -0.1）做可达性检测。"""
+"""按 Unity 的实际碰撞（8px 格子、格子中心采样 + 外圈）和玩家碰撞体（脚底碰撞 0.50×0.26 单位，偏移 -0.36）做可达性检测。"""
 import json, sys
 from collections import deque
 from PIL import Image, ImageDraw
@@ -6,7 +6,7 @@ import numpy as np
 cfg = json.load(open('areas.json'))
 masks = {"harbor": "h_ov_mask.png", "shop": "s_ov_mask.png"}
 bases = {"harbor": "harbor.jpg", "shop": "shop.png"}
-CAP_W, CAP_H, CAP_OFF = 0.55, 0.85, -0.10   # 单位
+CAP_W, CAP_H, CAP_OFF = 0.50, 0.26, -0.36   # 单位：脚底碰撞（俯视角只在脚下碰撞）
 INTERACT_R = 1.1
 report = {}
 for a in cfg['areas']:
@@ -29,7 +29,7 @@ for a in cfg['areas']:
     ii = np.cumsum(np.cumsum(blk.astype(np.int32), 0), 1)
     def rect_blocked(x0, y0, x1, y1):
         x0, y0, x1, y1 = int(x0)+cp, int(y0)+cp, int(x1)+cp, int(y1)+cp
-        x0=max(x0,0); y0=max(y0,0); x1=min(x1, blk.shape[1]-1); y1=min(y1, blk.shape[0]-1)
+        x0=min(max(x0,0),blk.shape[1]-1); y0=min(max(y0,0),blk.shape[0]-1); x1=min(x1, blk.shape[1]-1); y1=min(y1, blk.shape[0]-1)
         s = ii[y1,x1] - (ii[y0-1,x1] if y0>0 else 0) - (ii[y1,x0-1] if x0>0 else 0) + (ii[y0-1,x0-1] if x0>0 and y0>0 else 0)
         return s > 0
     free = np.zeros((gh, gw), bool)
@@ -37,10 +37,9 @@ for a in cfg['areas']:
         for gx in range(gw):
             x, y = gx*step, gy*step
             cy = y + off
-            # 胶囊近似：中间矩形 + 去掉四角（用两个矩形近似）
-            r = hw
-            a1 = rect_blocked(x-hw, cy-hh+r, x+hw, cy+hh-r)
-            a2 = rect_blocked(x-hw*0.7, cy-hh, x+hw*0.7, cy+hh)
+            # 脚底碰撞盒（水平胶囊近似为矩形，四角略收）
+            a1 = rect_blocked(x-hw, cy-hh*0.6, x+hw, cy+hh*0.6)
+            a2 = rect_blocked(x-hw+hh*0.4, cy-hh, x+hw-hh*0.4, cy+hh)
             free[gy, gx] = not (a1 or a2)
     spawn = a['spawns'][0]['px']
     sx, sy = int(spawn[0]//step), int(spawn[1]//step)
@@ -73,7 +72,7 @@ for a in cfg['areas']:
                 if 0<=x<gw and 0<=y<gh and seen[y,x]: ok=True
         res['exits'][e['id']] = ok
     for n in a['npcs']:
-        d = reach_near(*n['px'], INTERACT_R*ppu); res['npcs'][n['characterId']] = None if d is None else round(d/ppu,2)
+        d = reach_near(*n['px'], INTERACT_R*ppu); res['npcs'][n.get('spawnId') or n['characterId']] = None if d is None else round(d/ppu,2)
     for n in a['interactions']:
         d = reach_near(*n['px'], INTERACT_R*ppu); res['interactions'][n['dialogueNodeId']] = None if d is None else round(d/ppu,2)
     # 孤立区域：遮罩可走但玩家到不了
@@ -91,6 +90,7 @@ for a in cfg['areas']:
     img = Image.fromarray(ov.astype('uint8')); d = ImageDraw.Draw(img)
     for n in a['npcs']+a['interactions']:
         x,y=n['px']; key=n.get('characterId') or n.get('dialogueNodeId')
+        key = n.get('spawnId') or key
         ok = (res['npcs'].get(key) if 'characterId' in n else res['interactions'].get(key)) is not None
         d.ellipse((x-7,y-7,x+7,y+7), fill=(0,200,255) if ok else (255,0,255))
     img.save(f"reach_{a['id']}.jpg", quality=85)

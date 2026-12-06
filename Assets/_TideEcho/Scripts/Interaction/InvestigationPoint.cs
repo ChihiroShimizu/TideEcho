@@ -27,6 +27,12 @@ namespace TideEcho
         public float iconScale = 0.22f;
         public Vector3 hintLocalOffset = new Vector3(0f, 0.42f, 0f);
 
+        [Header("工具目标")]
+        [Tooltip("需要用这件装备才能调查（相机拍、撬棍撬、手电照）。None = 普通调查。")]
+        public ToolType requiredTool = ToolType.None;
+        [Tooltip("只有被手电筒照到时才显形、才能调查。")]
+        public bool hiddenUntilLit;
+
         public string DisplayName => displayName;
         public bool HasEvidence => !string.IsNullOrEmpty(evidenceId);
 
@@ -36,6 +42,11 @@ namespace TideEcho
 
         private Collider2D[] _colliders;
         private bool _consumed;
+        private bool _lit;
+
+        public static IReadOnlyList<InvestigationPoint> All => Registry;
+        public bool IsLit => _lit;
+        public bool IsConsumed => _consumed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -66,8 +77,63 @@ namespace TideEcho
 
         public void Interact(PlayerController2D player)
         {
-            if (_consumed) return;
+            if (_consumed || (hiddenUntilLit && !_lit)) return;
 
+            // 工具目标：手上拿着对应装备时按 E 也能用（手电要开着），否则提示需要什么。
+            if (requiredTool != ToolType.None)
+            {
+                var tools = PlayerToolController.Instance;
+                bool ready = tools != null && tools.equippedTool == requiredTool && tools.HasEquippedTool();
+                if (requiredTool == ToolType.Flashlight)
+                {
+                    var use = player != null ? player.GetComponent<ToolUseSystem>() : null;
+                    ready = ready && use != null && use.FlashlightOn;
+                }
+                if (!ready)
+                {
+                    string toolName = PlayerToolController.GetToolDisplayName(requiredTool);
+                    bool owns = tools != null && tools.HasTool(requiredTool);
+                    GameEvents.Toast(owns ? "装备「" + toolName + "」后按 Q 使用" : "这里好像需要「" + toolName + "」");
+                    return;
+                }
+            }
+
+            RunInteraction();
+        }
+
+        /// <summary>用装备作用在这个点上（ToolUseSystem 调用）。</summary>
+        public bool TryUseTool(ToolType tool)
+        {
+            if (!CanBeUsedWith(tool)) return false;
+            RunInteraction();
+            return true;
+        }
+
+        public bool CanBeUsedWith(ToolType tool)
+        {
+            return requiredTool == tool && !_consumed && isActiveAndEnabled && (!hiddenUntilLit || _lit);
+        }
+
+        /// <summary>手电照到 / 移开时调用。只影响需要照亮才显形的点。</summary>
+        public void SetLit(bool lit)
+        {
+            if (!hiddenUntilLit || _lit == lit) return;
+            _lit = lit;
+            RefreshVisibility();
+        }
+
+        /// <summary>显示与可交互状态只由“是否已拾取”和“是否被照亮”决定。</summary>
+        private void RefreshVisibility()
+        {
+            bool available = !_consumed && (!hiddenUntilLit || _lit);
+            SetVisualVisible(available);
+            if (_colliders == null) _colliders = GetComponents<Collider2D>();
+            foreach (var c in _colliders)
+                if (c != null) c.enabled = available;
+        }
+
+        private void RunInteraction()
+        {
             var game = TideEchoGame.Instance;
             bool hasDialogue = !string.IsNullOrEmpty(dialogueNodeId);
 
@@ -129,10 +195,7 @@ namespace TideEcho
         private void SetConsumed(bool consumed)
         {
             _consumed = consumed;
-            SetVisualVisible(!consumed);
-            if (_colliders == null) _colliders = GetComponents<Collider2D>();
-            foreach (var c in _colliders)
-                if (c != null) c.enabled = !consumed;
+            RefreshVisibility();
         }
 
         private void SetVisualVisible(bool visible)
@@ -167,7 +230,8 @@ namespace TideEcho
                 if (aura != null) hintVfx = aura.gameObject;
             }
 
-            var icon = visualRoot.transform.Find(IconName);
+            if (hiddenUntilLit) RefreshVisibility();
+var icon = visualRoot.transform.Find(IconName);
             if (icon != null)
             {
                 icon.gameObject.SetActive(showIcon);
