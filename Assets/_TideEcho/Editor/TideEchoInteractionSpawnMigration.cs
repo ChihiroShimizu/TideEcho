@@ -70,7 +70,7 @@ namespace TideEcho.EditorTools
             }
 
             database.pointPrefab = prefab;
-            database.points = InteractionSpawnManager.CreateFallbackDefinitions();
+            if (database.points == null) database.points = new InteractionSpawnDefinition[0];
             EditorUtility.SetDirty(database);
             return database;
         }

@@ -15,6 +15,7 @@ namespace TideEcho
         public DialogueManager Dialogue { get; private set; }
         public HUDController HUD { get; private set; }
         public SaveSystem Save { get; private set; }
+        public ObjectiveSystem Objectives { get; private set; }
         public bool playOpeningDialogueOnStart = true;
         public string openingDialogueNodeId = "S00_00_PROLOGUE";
 
@@ -39,6 +40,7 @@ namespace TideEcho
             Dialogue = GetComponent<DialogueManager>();
             HUD = GetComponent<HUDController>();
             Save = GetComponent<SaveSystem>();
+            Objectives = GetComponent<ObjectiveSystem>();
 
             if (Inventory == null) Inventory = gameObject.AddComponent<InventorySystem>();
             if (Notebook == null) Notebook = gameObject.AddComponent<RewindNotebook>();
@@ -46,6 +48,7 @@ namespace TideEcho
             if (Dialogue == null) Dialogue = gameObject.AddComponent<DialogueManager>();
             if (HUD == null) HUD = gameObject.AddComponent<HUDController>();
             if (Save == null) Save = gameObject.AddComponent<SaveSystem>();
+            if (Objectives == null) Objectives = gameObject.AddComponent<ObjectiveSystem>();
         }
 
         private void Start()
@@ -88,9 +91,10 @@ namespace TideEcho
             RefreshHud();
         }
 
+        /// <summary>通知所有表现层整体刷新（HUD 等订阅 GameEvents，自己决定何时重绘）。</summary>
         public void RefreshHud()
         {
-            HUD?.Refresh(State, Inventory, Notebook);
+            GameEvents.RaiseAll();
         }
 
         public void SaveGame()
@@ -105,7 +109,7 @@ namespace TideEcho
             var data = Save.Load();
             if (data == null)
             {
-                HUD?.ShowToast("没有存档");
+                GameEvents.Toast("没有存档");
                 return;
             }
 
@@ -118,7 +122,7 @@ namespace TideEcho
             if (data.hasPlayerPosition && AreaManager.Instance != null)
                 AreaManager.Instance.PlaceAtPosition(data.areaId, new Vector2(data.playerX, data.playerY));
             RefreshHud();
-            HUD?.ShowToast("已读取存档");
+            GameEvents.Toast("已读取存档");
         }
     }
 }

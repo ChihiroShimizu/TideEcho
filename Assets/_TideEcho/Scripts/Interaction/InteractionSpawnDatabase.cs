@@ -15,6 +15,8 @@ namespace TideEcho
         public bool showIcon = true;
         public float iconScale = 0.22f;
         public float colliderRadius = 0.6f;
+        [Tooltip("全部满足时出现；留空 = 一直在。")]
+        public DialogueCondition[] showWhen;
     }
 
     [CreateAssetMenu(menuName = "Tide Echo/Interaction Spawn Database", fileName = "InteractionSpawnDatabase")]

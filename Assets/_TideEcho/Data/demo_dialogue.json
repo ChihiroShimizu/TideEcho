@@ -551,7 +551,13 @@
           "tideDelta": 0
         }
       ],
-      "useCinematic": true
+      "useCinematic": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "note_found"
+        }
+      ]
     },
     {
       "id": "CAMERA_TUTORIAL",
@@ -575,16 +581,17 @@
     },
     {
       "id": "CHAPTER_ONE_OBJECTIVE",
-      "speaker": "系统",
-      "characterId": "",
-      "emotion": "neutral",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
       "lines": [
-        "第一章目标更新：整理照相馆证据，寻找通往灯塔的钥匙。",
-        "当前可查看内容：裂纹贝壳、航的照片、异常底片、暗房便条、旧相机。"
+        "这张便条……和照片说的是同一个时间：潮钟响起之前。",
+        "今晚十点半，码头西侧的旧甲板。航以前总在那里等末班船。",
+        "你先把店里能找的都找一遍。准备好了就告诉我。"
       ],
       "choices": [
         {
-          "text": "结束当前调查",
+          "text": "好",
           "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
@@ -843,7 +850,7 @@
       "choices": [
         {
           "text": "记录灯塔目标",
-          "nextNode": "CHAPTER_ONE_OBJECTIVE",
+          "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
         }
@@ -970,7 +977,7 @@
       "choices": [
         {
           "text": "记录回声",
-          "nextNode": "END",
+          "nextNode": "S00_BELL",
           "trustDelta": 0,
           "tideDelta": 0
         }
@@ -1112,6 +1119,21 @@
               "value": 1
             },
             {
+              "key": "minute",
+              "op": "<",
+              "value": 1320
+            }
+          ],
+          "nextNode": "RURI_READY_FOR_NIGHT"
+        },
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            },
+            {
               "key": "trustRift",
               "op": "flag"
             }
@@ -1168,6 +1190,20 @@
             }
           ],
           "nextNode": "S00_02_PHOTO_SHOP"
+        },
+        {
+          "conditions": [
+            {
+              "key": "note_found",
+              "op": "flag"
+            },
+            {
+              "key": "minute",
+              "op": "<",
+              "value": 1320
+            }
+          ],
+          "nextNode": "RURI_READY_FOR_NIGHT"
         },
         {
           "conditions": [
@@ -1544,6 +1580,143 @@
         "……璃……没事的……"
       ],
       "useCinematic": false
+    },
+    {
+      "id": "RURI_READY_FOR_NIGHT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "lines": [
+        "都看完了？今晚十点半，旧甲板。"
+      ],
+      "useCinematic": false,
+      "choices": [
+        {
+          "text": "嗯，晚上旧甲板见。",
+          "nextNode": "NIGHT_FALLS",
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "time",
+              "text": "12 22:30"
+            },
+            {
+              "op": "travel",
+              "key": "harbor",
+              "text": "west_deck"
+            }
+          ]
+        },
+        {
+          "text": "我再看看。",
+          "nextNode": "END",
+          "trustDelta": 0,
+          "tideDelta": 0
+        }
+      ]
+    },
+    {
+      "id": "NIGHT_FALLS",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "傍晚的潮声一点一点涨上来。",
+        "22:30，码头西侧的旧甲板。风里有显影液的味道。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "NPC_RURI_NIGHT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "lines": [
+        "……"
+      ],
+      "useCinematic": false,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "talk_ruri_night",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "nextNode": "RURI_NIGHT_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "RURI_NIGHT_2"
+        }
+      ]
+    },
+    {
+      "id": "RURI_NIGHT_1",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "sad",
+      "lines": [
+        "……你也看到了吗？甲板那头，有个人影。",
+        "我不敢过去。你……替我去看看。"
+      ],
+      "useCinematic": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "talk_ruri_night",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "RURI_NIGHT_2",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "sad",
+      "lines": [
+        "我在这里等你。"
+      ],
+      "useCinematic": false
+    },
+    {
+      "id": "S00_BELL",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "——当。",
+        "潮钟响了。可灯塔那口旧钟，三年前就已经不会响了。",
+        "“澄人？……澄人，海在往后退！”",
+        "潮水退得一干二净，又在一瞬间扑了回来。",
+        "眼前一白。"
+      ],
+      "useCinematic": true,
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "潮钟在旧甲板上空响起。璃喊我的名字，然后海扑了过来。"
+        },
+        {
+          "op": "time",
+          "text": "14 23:17"
+        }
+      ]
+    },
+    {
+      "id": "S01_00_LOOP_START",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "——客船的汽笛。",
+        "8 月 12 日 16:20，星见岛码头。",
+        "掌心里还残留着潮水的冰冷。刚才的一切，不是梦。",
+        "去照相馆。确认璃还在不在。"
+      ],
+      "useCinematic": true
     }
   ]
 }

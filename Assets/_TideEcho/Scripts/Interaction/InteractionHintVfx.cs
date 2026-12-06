@@ -28,10 +28,13 @@ namespace TideEcho
         private Vector3 _startLocalPosition;
         private float _timer;
         private int _frame;
-        // 程序生成的光晕贴图所有提示点共用一份（之前每个调查点各生成 3 张 Texture2D 且从不释放）。
-        private static Sprite _glowSprite;
-        private static Sprite _ringSprite;
-        private static Sprite _sparkleSprite;
+        public const string RingName = "SoftRing";
+        public static readonly string[] SparkleNames = { "Sparkle_A", "Sparkle_B", "Sparkle_C" };
+
+        // 程序生成的光晕贴图统一放在 ProceduralSprites 缓存里，全游戏共用一份。
+        private static Sprite GlowSprite => ProceduralSprites.Get("hint.glow", CreateSoftCircleSprite);
+        private static Sprite RingSprite => ProceduralSprites.Get("hint.ring", CreateRingSprite);
+        private static Sprite SparkleSprite => ProceduralSprites.Get("hint.sparkle", CreateSparkleSprite);
         private bool _visible; // 首次被任何相机渲染时 Unity 会调用 OnBecameVisible
 
         private void OnBecameVisible() { _visible = true; }
@@ -46,8 +49,8 @@ namespace TideEcho
 
         private void OnEnable()
         {
+            // 起始位置只在 Awake 记录一次；重新显示时不能用浮动中的位置，否则会越飘越高。
             if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
-            _startLocalPosition = transform.localPosition;
             EnsureLayeredSprites();
         }
 
@@ -95,32 +98,38 @@ namespace TideEcho
         {
             if (_renderer == null) return;
 
-            _glowSprite ??= CreateSoftCircleSprite();
-            _ringSprite ??= CreateRingSprite();
-            _sparkleSprite ??= CreateSparkleSprite();
-
             if (!useLegacyFrames || frames == null || frames.Length == 0)
-                _renderer.sprite = _glowSprite;
+                _renderer.sprite = GlowSprite;
 
             _renderer.sortingOrder = sortingOrderBase;
             SetRendererColor(_renderer, glowColor, pulseAlphaMin);
 
             if (_ringRenderer == null)
-                _ringRenderer = CreateChildRenderer("SoftRing", _ringSprite, sortingOrderBase + 1, Vector3.zero, Vector3.one * 1.05f);
+                _ringRenderer = CreateChildRenderer(RingName, RingSprite, sortingOrderBase + 1, Vector3.zero, Vector3.one * 1.05f);
 
             if (_sparkleRenderers == null || _sparkleRenderers.Length == 0)
             {
                 _sparkleRenderers = new[]
                 {
-                    CreateChildRenderer("Sparkle_A", _sparkleSprite, sortingOrderBase + 4, new Vector3(-0.18f, 0.18f, 0f), Vector3.one * 0.42f),
-                    CreateChildRenderer("Sparkle_B", _sparkleSprite, sortingOrderBase + 4, new Vector3(0.16f, 0.31f, 0f), Vector3.one * 0.32f),
-                    CreateChildRenderer("Sparkle_C", _sparkleSprite, sortingOrderBase + 4, new Vector3(0.02f, 0.46f, 0f), Vector3.one * 0.25f)
+                    CreateChildRenderer(SparkleNames[0], SparkleSprite, sortingOrderBase + 4, new Vector3(-0.18f, 0.18f, 0f), Vector3.one * 0.42f),
+                    CreateChildRenderer(SparkleNames[1], SparkleSprite, sortingOrderBase + 4, new Vector3(0.16f, 0.31f, 0f), Vector3.one * 0.32f),
+                    CreateChildRenderer(SparkleNames[2], SparkleSprite, sortingOrderBase + 4, new Vector3(0.02f, 0.46f, 0f), Vector3.one * 0.25f)
                 };
             }
         }
 
+        /// <summary>编辑器制作 prefab 时调用：预先建好光圈和闪光子物体（贴图在运行时从缓存赋值）。</summary>
+        public void BuildChildrenForPrefab()
+        {
+            CreateChildRenderer(RingName, null, sortingOrderBase + 1, Vector3.zero, Vector3.one * 1.05f);
+            CreateChildRenderer(SparkleNames[0], null, sortingOrderBase + 4, new Vector3(-0.18f, 0.18f, 0f), Vector3.one * 0.42f);
+            CreateChildRenderer(SparkleNames[1], null, sortingOrderBase + 4, new Vector3(0.16f, 0.31f, 0f), Vector3.one * 0.32f);
+            CreateChildRenderer(SparkleNames[2], null, sortingOrderBase + 4, new Vector3(0.02f, 0.46f, 0f), Vector3.one * 0.25f);
+        }
+
         private SpriteRenderer CreateChildRenderer(string childName, Sprite sprite, int sortingOrder, Vector3 localPosition, Vector3 localScale)
         {
+            // prefab 里已经有同名子物体时直接复用，只在缺失时才创建（兼容旧 prefab）。
             var child = transform.Find(childName);
             GameObject go = child != null ? child.gameObject : new GameObject(childName);
             go.transform.SetParent(transform, false);
@@ -129,7 +138,7 @@ namespace TideEcho
 
             var spriteRenderer = go.GetComponent<SpriteRenderer>();
             if (spriteRenderer == null) spriteRenderer = go.AddComponent<SpriteRenderer>();
-            spriteRenderer.sprite = sprite;
+            if (sprite != null) spriteRenderer.sprite = sprite;
             spriteRenderer.sortingOrder = sortingOrder;
             spriteRenderer.color = Color.clear;
             return spriteRenderer;

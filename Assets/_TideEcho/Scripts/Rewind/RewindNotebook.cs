@@ -13,8 +13,9 @@ namespace TideEcho
         public void AddEntry(string entry)
         {
             if (string.IsNullOrWhiteSpace(entry)) return;
-            if (!entries.Contains(entry)) entries.Add(entry);
-            TideEchoGame.Instance?.RefreshHud();
+            if (entries.Contains(entry)) return;
+            entries.Add(entry);
+            GameEvents.RaiseNotebookChanged();
         }
 
         public string GetLatest()
@@ -31,7 +32,7 @@ namespace TideEcho
         {
             entries.Clear();
             if (saved != null) entries.AddRange(saved);
-            TideEchoGame.Instance?.RefreshHud();
+            GameEvents.RaiseNotebookChanged();
         }
     }
 }

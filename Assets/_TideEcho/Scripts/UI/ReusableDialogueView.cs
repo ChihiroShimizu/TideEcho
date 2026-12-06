@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TideEcho;
 
 public class ReusableDialogueView : MonoBehaviour
 {
@@ -14,7 +15,22 @@ public class ReusableDialogueView : MonoBehaviour
     public Transform choiceRoot;
     public Button choiceButtonPrefab;
 
-    private readonly List<Button> _choiceButtons = new List<Button>();
+    // 选项按钮对象池：每次出现选项只复用已有按钮。
+    private ComponentPool<Button> _choicePool;
+    private readonly Dictionary<Button, Text> _choiceLabels = new Dictionary<Button, Text>();
+
+    private ComponentPool<Button> ChoicePool
+    {
+        get
+        {
+            if (_choicePool == null && choiceButtonPrefab != null && choiceRoot != null)
+            {
+                choiceButtonPrefab.gameObject.SetActive(false);
+                _choicePool = new ComponentPool<Button>(choiceButtonPrefab, choiceRoot);
+            }
+            return _choicePool;
+        }
+    }
 
     public void ShowLine(string speaker, string body, Sprite portrait, Action onContinue)
     {
@@ -43,18 +59,21 @@ public class ReusableDialogueView : MonoBehaviour
         ClearChoices();
         if (choiceContainer != null) choiceContainer.SetActive(true);
 
-        if (choices == null || choiceButtonPrefab == null || choiceRoot == null) return;
+        var pool = ChoicePool;
+        if (choices == null || pool == null) return;
 
         for (int i = 0; i < choices.Count; i++)
         {
             int index = i;
-            var button = Instantiate(choiceButtonPrefab, choiceRoot);
-            button.gameObject.SetActive(true);
-            var text = button.GetComponentInChildren<Text>();
+            var button = pool.Get();
+            if (!_choiceLabels.TryGetValue(button, out var text))
+            {
+                text = button.GetComponentInChildren<Text>(true);
+                _choiceLabels[button] = text;
+            }
             if (text != null) text.text = choices[i] ?? "";
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => onChoose?.Invoke(index));
-            _choiceButtons.Add(button);
         }
     }
 
@@ -74,12 +93,7 @@ public class ReusableDialogueView : MonoBehaviour
 
     public void ClearChoices()
     {
-        foreach (var button in _choiceButtons)
-        {
-            if (button != null) Destroy(button.gameObject);
-        }
-
-        _choiceButtons.Clear();
+        _choicePool?.ReleaseAll(button => button.onClick.RemoveAllListeners());
     }
 
     private void BringToFront()

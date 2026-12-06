@@ -41,7 +41,7 @@ namespace TideEcho
             }
 
             File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
-            TideEchoGame.Instance?.HUD?.ShowToast("已保存");
+            GameEvents.Toast("已保存");
             Debug.Log("[Tide Echo] 存档位置：" + SavePath);
         }
 

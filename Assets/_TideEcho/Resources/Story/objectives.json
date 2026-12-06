@@ -1,0 +1,24 @@
+{
+  "objectives": [
+    { "id": "night_deck", "text": "去码头西侧的旧甲板，找到璃说的“那个人”。",
+      "conditions": [ { "key": "minute", "op": ">=", "value": 1320 }, { "key": "seen_WATARU_ECHO", "op": "!flag" } ] },
+
+    { "id": "loop_find_ruri", "text": "回到照相馆找璃——这一次，抢先说出她要说的话。",
+      "conditions": [ { "key": "loopIndex", "op": ">=", "value": 1 }, { "key": "anchor_shell", "op": "!anchored" }, { "key": "seen_S01_02", "op": "!flag" } ] },
+    { "id": "loop_get_shell", "text": "回码头捡回裂纹贝壳，带给璃看。",
+      "conditions": [ { "key": "loopIndex", "op": ">=", "value": 1 }, { "key": "anchor_shell", "op": "!anchored" }, { "key": "anchor_shell", "op": "!item" } ] },
+    { "id": "loop_show_shell", "text": "把裂纹贝壳拿给璃看。",
+      "conditions": [ { "key": "loopIndex", "op": ">=", "value": 1 }, { "key": "anchor_shell", "op": "!anchored" } ] },
+    { "id": "loop_wait_night", "text": "告诉璃你准备好了，夜里在旧甲板会合。",
+      "conditions": [ { "key": "loopIndex", "op": ">=", "value": 1 } ] },
+
+    { "id": "wait_night", "text": "调查完了就告诉璃，夜里 22:30 去码头西侧的旧甲板。",
+      "conditions": [ { "key": "note_found", "op": "flag" } ] },
+    { "id": "search_darkroom", "text": "在照相馆和暗房里找出航留下的线索。",
+      "conditions": [ { "key": "seen_S00_02", "op": "flag" } ] },
+    { "id": "meet_ruri", "text": "去七濑照相馆见璃。",
+      "conditions": [ { "key": "anchor_shell", "op": "item" } ] },
+    { "id": "pick_shell", "text": "捡起码头上的裂纹贝壳。",
+      "conditions": [] }
+  ]
+}

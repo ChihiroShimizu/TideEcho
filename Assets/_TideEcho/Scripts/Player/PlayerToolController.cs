@@ -13,6 +13,16 @@ namespace TideEcho
             if (Instance == null || Instance == this) Instance = this;
         }
 
+        private void OnEnable()
+        {
+            GameEvents.InventoryChanged += ValidateEquipped;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.InventoryChanged -= ValidateEquipped;
+        }
+
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
@@ -50,13 +60,13 @@ namespace TideEcho
 
             if (!HasTool(tool))
             {
-                TideEchoGame.Instance?.HUD?.ShowToast("尚未获得：" + GetToolDisplayName(tool));
+                GameEvents.Toast("尚未获得：" + GetToolDisplayName(tool));
                 RefreshHud();
                 return false;
             }
 
             equippedTool = tool;
-            TideEchoGame.Instance?.HUD?.ShowToast("装备：" + GetToolDisplayName(equippedTool));
+            GameEvents.Toast("装备：" + GetToolDisplayName(equippedTool));
             RefreshHud();
             return true;
         }
@@ -64,7 +74,7 @@ namespace TideEcho
         public void Unequip()
         {
             equippedTool = ToolType.None;
-            TideEchoGame.Instance?.HUD?.ShowToast("收起道具");
+            GameEvents.Toast("收起道具");
             RefreshHud();
         }
 
@@ -142,8 +152,7 @@ namespace TideEcho
 
         private static void RefreshHud()
         {
-            if (TideEchoGame.Instance == null) return;
-            TideEchoGame.Instance.HUD?.Refresh(TideEchoGame.Instance.State, TideEchoGame.Instance.Inventory, TideEchoGame.Instance.Notebook);
+            GameEvents.RaiseEquipmentChanged();
         }
     }
 }

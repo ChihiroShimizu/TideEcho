@@ -264,7 +264,9 @@ public class ReusableCinematicDirector : MonoBehaviour
             }
         }
 
+        // 同一角色可能有多个日程实例（白天 / 夜里），优先当前显示的那个。
         var actors = FindObjectsOfType<ReusableCinematicActor>(true);
+        System.Array.Sort(actors, (a, b) => (b != null && b.gameObject.activeInHierarchy).CompareTo(a != null && a.gameObject.activeInHierarchy));
         foreach (var actor in actors)
         {
             if (actor == null) continue;

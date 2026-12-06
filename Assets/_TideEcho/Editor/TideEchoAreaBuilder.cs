@@ -69,7 +69,8 @@ namespace TideEcho.EditorTools
 
         [Serializable] private class SpawnConfig { public string id; public float[] px; }
         [Serializable] private class ExitConfig { public string id; public float[] rect; public string targetArea; public string targetSpawn; }
-        [Serializable] private class NpcConfig { public string characterId; public float[] px; }
+        // spawnId：同一角色有多个日程位置时用来区分（对应 NpcSpawnDefinition.spawnId）；留空 = characterId。
+        [Serializable] private class NpcConfig { public string characterId; public string spawnId; public float[] px; }
         [Serializable] private class InteractionConfig { public string dialogueNodeId; public float[] px; }
 
         // ---------------- 菜单 ----------------
@@ -320,7 +321,7 @@ namespace TideEcho.EditorTools
                 if (a.npcs != null)
                     foreach (var n in a.npcs)
                         if (n != null && n.px != null && n.px.Length >= 2)
-                            npcPositions[n.characterId] = origin + PxToLocal(n.px[0], n.px[1], size.x, size.y, ppu);
+                            npcPositions[string.IsNullOrEmpty(n.spawnId) ? n.characterId : n.spawnId] = origin + PxToLocal(n.px[0], n.px[1], size.x, size.y, ppu);
 
                 if (a.interactions != null)
                     foreach (var p in a.interactions)
@@ -335,8 +336,8 @@ namespace TideEcho.EditorTools
                 foreach (var def in npcDb.npcs)
                 {
                     if (def == null) continue;
-                    if (npcPositions.TryGetValue(def.characterId, out var pos)) def.position = pos;
-                    else report.AppendLine("⚠ NPC 没有在 areas.json 里指定位置：" + def.characterId);
+                    if (npcPositions.TryGetValue(def.Key, out var pos)) def.position = pos;
+                    else report.AppendLine("⚠ NPC 没有在 areas.json 里指定位置：" + def.Key);
                 }
                 EditorUtility.SetDirty(npcDb);
             }

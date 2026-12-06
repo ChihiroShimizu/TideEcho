@@ -27,6 +27,9 @@ namespace TideEcho
         public string rewindSpawnId = "dock";
 
         [Header("剧情节点")]
+        [Tooltip("潮钟（剧情）引发的回溯结束后播放的节点。")]
+        public string bellRewindNodeId = "S01_00_LOOP_START";
+        [Tooltip("调试 / 其他原因引发的回溯结束后播放的节点。")]
         public string rewindNodeId = "REWIND_TEST";
         public string permanentSealNodeId = "BAD_END_C_ETERNAL_SUMMER";
         public string tideOverflowNodeId = "BAD_END_E_NO_ONE_BELIEVES";
@@ -99,10 +102,8 @@ namespace TideEcho
         {
             var game = Game;
             if (game == null) return;
-            game.State.loop.day = day;
-            game.State.loop.minuteOfDay = Mathf.Clamp(minuteOfDay, 0, 24 * 60 - 1);
+            game.State.SetClock(day, Mathf.Clamp(minuteOfDay, 0, 24 * 60 - 1));
             CheckBell();
-            game.RefreshHud();
         }
 
         public void AdvanceMinutes(int minutes)
@@ -111,10 +112,8 @@ namespace TideEcho
             if (game == null || minutes <= 0) return;
             var loop = game.State.loop;
             int total = loop.day * 1440 + loop.minuteOfDay + minutes;
-            loop.day = total / 1440;
-            loop.minuteOfDay = total % 1440;
+            game.State.SetClock(total / 1440, total % 1440);
             CheckBell();
-            game.RefreshHud();
         }
 
         private void CheckBell()
@@ -124,8 +123,7 @@ namespace TideEcho
             bool reached = loop.day > FinalDay || (loop.day == FinalDay && loop.minuteOfDay >= BellMinute);
             if (!reached) return;
 
-            loop.day = FinalDay;
-            loop.minuteOfDay = BellMinute;
+            Game.State.SetClock(FinalDay, BellMinute);
             OnSeventhBell();
         }
 
@@ -160,8 +158,7 @@ namespace TideEcho
 
             int next = Mathf.Min(game.State.sealProgress + Mathf.Max(1, amount), StoryKeys.SealMax - 1);
             game.State.SetInt(StoryKeys.SealProgress, next);
-            game.HUD?.ShowToast("封存进度：" + next + "/" + StoryKeys.SealMax);
-            game.RefreshHud();
+            GameEvents.Toast("封存进度：" + next + "/" + StoryKeys.SealMax);
             return true;
         }
 
@@ -226,7 +223,7 @@ namespace TideEcho
                 if (guard != null) guard.Teleport(dockSpawnPosition);
                 else player.position = dockSpawnPosition;
             }
-            game.RefreshHud();
+            GameEvents.RaiseAll();
 
             if (state.tideMark >= StoryKeys.TideMax)
             {
@@ -234,7 +231,9 @@ namespace TideEcho
                 return;
             }
 
-            game.Dialogue?.StartNode(rewindNodeId);
+            GameEvents.RaiseLoopStarted(state.loopIndex);
+            string node = cause == RewindCause.Bell && !string.IsNullOrEmpty(bellRewindNodeId) ? bellRewindNodeId : rewindNodeId;
+            game.Dialogue?.StartNode(node);
         }
 
         private void QueueNode(string nodeId)

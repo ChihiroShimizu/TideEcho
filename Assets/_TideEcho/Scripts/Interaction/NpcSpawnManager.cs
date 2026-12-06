@@ -2,6 +2,10 @@ using UnityEngine;
 
 namespace TideEcho
 {
+    /// <summary>
+    /// 按 NpcSpawnDatabase 生成 NPC（prefab 实例），并按每条定义的 showWhen 管理日程显示。
+    /// 数据只有一份：Resources/NPC/ChapterOneNpcs.asset（位置由 areas.json + 区域构建工具写入）。
+    /// </summary>
     public class NpcSpawnManager : MonoBehaviour
     {
         private const string DefaultDatabaseResourcePath = "NPC/ChapterOneNpcs";
@@ -11,70 +15,91 @@ namespace TideEcho
         public bool spawnOnStart = true;
         public bool removeSceneAuthoredNpcs = true;
 
+        private readonly ConditionalPresenceSet _presence = new ConditionalPresenceSet();
         private bool _spawned;
+
+        public static NpcSpawnManager EnsureExists()
+        {
+            var manager = FindObjectOfType<NpcSpawnManager>();
+            if (manager == null) manager = new GameObject("NpcSpawnManager").AddComponent<NpcSpawnManager>();
+            manager.SpawnAll();
+            return manager;
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.StateChanged += _presence.MarkDirty;
+            GameEvents.InventoryChanged += _presence.MarkDirty;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.StateChanged -= _presence.MarkDirty;
+            GameEvents.InventoryChanged -= _presence.MarkDirty;
+        }
 
         private void Start()
         {
             if (spawnOnStart) SpawnAll();
         }
 
-        public static NpcSpawnManager EnsureExists()
+        private void LateUpdate()
         {
-            var manager = FindObjectOfType<NpcSpawnManager>();
-            if (manager == null)
-            {
-                var go = new GameObject("NpcSpawnManager");
-                manager = go.AddComponent<NpcSpawnManager>();
-            }
-
-            manager.SpawnAll();
-            return manager;
+            _presence.EvaluateIfDirty();
         }
 
         public void SpawnAll()
         {
             if (_spawned) return;
+            _spawned = true;
 
             if (database == null) database = Resources.Load<NpcSpawnDatabase>(DefaultDatabaseResourcePath);
+            if (database == null || database.npcs == null)
+            {
+                Debug.LogError("[Tide Echo] 找不到 NPC 数据：Resources/" + DefaultDatabaseResourcePath);
+                return;
+            }
 
             if (removeSceneAuthoredNpcs) RemoveSceneAuthoredNpcs();
             ClearRuntimeRoot();
 
+            // 先在未激活的父节点下生成并配置好，再统一激活：保证 Awake 读到的是配置后的数据。
             Transform root = new GameObject(RuntimeRootName).transform;
             root.SetParent(transform, false);
+            root.gameObject.SetActive(false);
 
-            var definitions = database != null && database.npcs != null ? database.npcs : CreateFallbackDefinitions();
-            foreach (var definition in definitions)
+            _presence.Clear();
+            foreach (var definition in database.npcs)
             {
                 if (definition == null) continue;
-                SpawnNpc(definition, root);
+                var go = SpawnNpc(definition, root);
+                _presence.Add(go, definition.showWhen);
             }
 
-            _spawned = true;
+            _presence.MarkDirty();
+            _presence.EvaluateIfDirty(true);
+            root.gameObject.SetActive(true);
         }
 
-        private static void SpawnNpc(NpcSpawnDefinition definition, Transform root)
+        private static GameObject SpawnNpc(NpcSpawnDefinition definition, Transform root)
         {
-            GameObject go;
-            if (definition.prefab != null)
+            if (definition.prefab == null)
             {
-                go = Instantiate(definition.prefab, definition.position, Quaternion.identity, root);
-            }
-            else
-            {
-                go = new GameObject("NPC_" + definition.displayName);
-                go.transform.SetParent(root, false);
-                go.transform.position = definition.position;
+                Debug.LogError("[Tide Echo] NPC 没有 prefab：" + definition.displayName);
+                var empty = new GameObject("NPC_" + definition.displayName);
+                empty.transform.SetParent(root, false);
+                return empty;
             }
 
-            go.SetActive(false);
+            var go = Instantiate(definition.prefab, definition.position, Quaternion.identity, root);
             ConfigureNpc(go, definition);
-            go.SetActive(true);
+            go.SetActive(true); // 父节点未激活，Awake 会在整体激活时才执行
+            return go;
         }
 
         private static void ConfigureNpc(GameObject go, NpcSpawnDefinition definition)
         {
-            go.name = "NPC_" + definition.displayName;
+            go.name = "NPC_" + definition.Key;
             go.transform.position = definition.position;
             go.transform.localScale = definition.scale == Vector3.zero ? Vector3.one : definition.scale;
 
@@ -97,10 +122,9 @@ namespace TideEcho
             if (actor == null) actor = go.AddComponent<ReusableCinematicActor>();
             actor.actorId = definition.characterId;
 
-            var animator = go.GetComponent<CompositeCharacterAnimator>();
             var bridge = go.GetComponent<TideEchoCinematicActorBridge>();
             if (bridge == null) bridge = go.AddComponent<TideEchoCinematicActorBridge>();
-            bridge.animator = animator;
+            bridge.animator = go.GetComponent<CompositeCharacterAnimator>();
         }
 
         private static void RemoveSceneAuthoredNpcs()
@@ -121,32 +145,6 @@ namespace TideEcho
             if (existing == null) return;
             existing.gameObject.SetActive(false);
             Destroy(existing.gameObject);
-        }
-
-        public static NpcSpawnDefinition[] CreateFallbackDefinitions()
-        {
-            return new[]
-            {
-                Def("七濑璃", "ruri_nanase", 6.6f, 2.8f, "NPC_RURI"),
-                Def("久我莲司", "renji_kuga", 18.4f, 13.3f, "NPC_RENJI"),
-                Def("白石凪", "nagi_shiraishi", -15.2f, 2.0f, "NPC_NAGI"),
-                Def("御堂真砂", "masago_mido", 10.7f, 11.2f, "NPC_MASAGO"),
-                Def("七濑航的回声", "wataru_nanase", -22.4f, -1.2f, "NPC_WATARU")
-            };
-        }
-
-        private static NpcSpawnDefinition Def(string displayName, string characterId, float x, float y, string dialogueNodeId)
-        {
-            return new NpcSpawnDefinition
-            {
-                displayName = displayName,
-                characterId = characterId,
-                position = new Vector3(x, y, 0f),
-                dialogueNodeId = dialogueNodeId,
-                scale = Vector3.one,
-                colliderRadius = 0.75f,
-                hintOffsetY = 1.05f
-            };
         }
     }
 }

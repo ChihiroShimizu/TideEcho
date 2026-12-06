@@ -27,6 +27,8 @@ namespace TideEcho.EditorTools
             "S00_05_DARKROOM_NOTE",
             "RENJI_KEY_WARNING",
             "WATARU_ECHO",
+            "S00_BELL",
+            "S01_00_LOOP_START",
             "REWIND_TEST"
         };
 
@@ -52,6 +54,7 @@ namespace TideEcho.EditorTools
             ValidateInventoryGridPopulation(errors);
             ValidateCompositeCharacterOffsets(errors);
             ValidateInteractableReachability(errors);
+            ValidateStructure(errors);
 
             if (errors.Count == 0)
             {
@@ -326,6 +329,38 @@ namespace TideEcho.EditorTools
                 controller.DestroyGeneratedRows();
                 inventory.Restore(savedItems);
             }
+        }
+
+        /// <summary>结构约束：视觉层在 prefab 里、NPC 日程 key 唯一、目标数据可读、HUD 有目标文本。</summary>
+        private static void ValidateStructure(List<string> errors)
+        {
+            var pointDb = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(InteractionSpawnDatabasePath);
+            if (pointDb != null && pointDb.pointPrefab != null && pointDb.pointPrefab.transform.Find(InvestigationPoint.VisualRootName) == null)
+                errors.Add("InvestigationPoint prefab has no InteractionVisual. Run Tide Echo/Setup/Apply Structure Upgrade.");
+
+            var npcDb = AssetDatabase.LoadAssetAtPath<NpcSpawnDatabase>(NpcSpawnDatabasePath);
+            if (npcDb?.npcs != null)
+            {
+                var keys = new HashSet<string>();
+                foreach (var npc in npcDb.npcs)
+                {
+                    if (npc == null) continue;
+                    if (!keys.Add(npc.Key)) errors.Add("Duplicate NPC spawn key (set spawnId): " + npc.Key);
+                    if (npc.prefab != null && npc.prefab.transform.Find(InvestigationPoint.VisualRootName) == null)
+                        errors.Add("NPC prefab has no InteractionVisual: " + npc.prefab.name);
+                }
+            }
+
+            var objectives = Resources.Load<TextAsset>(ObjectiveSystem.DefaultResourcePath);
+            var objectiveDb = objectives != null ? JsonUtility.FromJson<ObjectiveDatabase>(objectives.text) : null;
+            if (objectiveDb?.objectives == null || objectiveDb.objectives.Length == 0)
+                errors.Add("Missing or empty Resources/" + ObjectiveSystem.DefaultResourcePath + ".json");
+            else if (objectiveDb.objectives[objectiveDb.objectives.Length - 1].conditions?.Length > 0)
+                errors.Add("Last objective should have no conditions (fallback objective).");
+
+            var hud = Object.FindObjectOfType<HUDController>(true);
+            if (hud != null && hud.objectiveText == null)
+                errors.Add("HUDController.objectiveText is not assigned. Run Tide Echo/Setup/Apply Structure Upgrade.");
         }
 
         private static void ValidateInteractableReachability(List<string> errors)

@@ -14,6 +14,9 @@ namespace TideEcho
     ///          "time"（text="12 17:05"，即 8 月 12 日 17:05） "advance"（value=推进分钟）
     ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
     ///          "ending"（key=结局 id，记录已见结局）
+    ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
+    ///
+    /// 只读变量：day（日期）、minute（当天分钟数，22:00 = 1320），可用于条件。
     /// </summary>
     public static class StoryLogic
     {
@@ -72,7 +75,7 @@ namespace TideEcho
                 if (e != null) Apply(e, game);
             }
 
-            game.RefreshHud();
+            // 各数据源（GameState / 背包 / 笔记）自己会发事件，这里不再直接刷新 HUD。
         }
 
         private static void Apply(DialogueEffect e, TideEchoGame game)
@@ -117,7 +120,10 @@ namespace TideEcho
                     game.TimeLoop?.AdvanceMinutes(e.value);
                     break;
                 case "location":
-                    state.loop.locationLabel = e.text;
+                    state.SetLocation(e.text);
+                    break;
+                case "travel":
+                    if (AreaManager.Instance != null) AreaManager.Instance.RequestTravel(e.key, e.text);
                     break;
                 case "rewind":
                     game.TimeLoop?.TriggerRewind(e.text, ParseCause(e.key));

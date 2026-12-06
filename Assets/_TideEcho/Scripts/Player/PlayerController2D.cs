@@ -114,7 +114,7 @@ namespace TideEcho
 
             if (nearest == null)
             {
-                TideEchoGame.Instance?.HUD?.ShowToast("附近没有可交互对象");
+                GameEvents.Toast("附近没有可交互对象");
                 return;
             }
 
@@ -128,7 +128,7 @@ namespace TideEcho
             if (toolController == null) return;
             if (!toolController.HasEquippedTool())
             {
-                TideEchoGame.Instance?.HUD?.ShowToast("未装备可使用道具");
+                GameEvents.Toast("未装备可使用道具");
                 return;
             }
 
@@ -140,17 +140,17 @@ namespace TideEcho
             switch (toolController.equippedTool)
             {
                 case ToolType.Melee:
-                    TideEchoGame.Instance?.HUD?.ShowToast("挥击：可破坏障碍 / 击退回声体");
+                    GameEvents.Toast("挥击：可破坏障碍 / 击退回声体");
                     break;
                 case ToolType.Flashlight:
-                    TideEchoGame.Instance?.HUD?.ShowToast("照明：照出隐藏线索");
+                    GameEvents.Toast("照明：照出隐藏线索");
                     break;
                 case ToolType.Camera:
-                    TideEchoGame.Instance?.HUD?.ShowToast("拍摄：记录证据 / 干扰回声");
+                    GameEvents.Toast("拍摄：记录证据 / 干扰回声");
                     break;
                 case ToolType.Relic:
                     TideEchoGame.Instance?.Notebook?.AddEntry("裂纹贝壳微微发光，潮声像从背后传来。");
-                    TideEchoGame.Instance?.HUD?.ShowToast("回溯道具：记录异常");
+                    GameEvents.Toast("回溯道具：记录异常");
                     break;
             }
         }

@@ -955,6 +955,7 @@ GameObject:
   - component: {fileID: 1945057907069627077}
   - component: {fileID: 431328330943657535}
   - component: {fileID: 53638948566644614}
+  - component: {fileID: 929277271841082548}
   m_Layer: 0
   m_Name: InventoryRowPrefab
   m_TagString: Untagged
@@ -1065,6 +1066,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &929277271841082548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4695281654134505393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc06bf8707004b7b913a22f0d8db44d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 53638948566644614}
+  label: {fileID: 1372220454132878661}
+  icon: {fileID: 2170262750262952188}
 --- !u!1 &4708835749554812506
 GameObject:
   m_ObjectHideFlags: 0

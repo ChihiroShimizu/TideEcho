@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ChapterOneNpcs
   m_EditorClassIdentifier: 
   npcs:
-  - displayName: "\u4E03\u6FD1\u7483"
+  - spawnId: 
+    displayName: "\u4E03\u6FD1\u7483"
     characterId: ruri_nanase
     prefab: {fileID: 5526419329590063183, guid: 6b6361c9418b0407590a73626ea756bd, type: 3}
     position: {x: 100.76, y: 2.5866666, z: 0}
@@ -21,7 +22,12 @@ MonoBehaviour:
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75
     hintOffsetY: 1.05
-  - displayName: "\u4E45\u6211\u83B2\u53F8"
+    showWhen:
+    - key: minute
+      op: <
+      value: 1320
+  - spawnId: 
+    displayName: "\u4E45\u6211\u83B2\u53F8"
     characterId: renji_kuga
     prefab: {fileID: 2459906711110619150, guid: fdbb1c5a02fbb430b8de98f933b088ce, type: 3}
     position: {x: 0.425, y: 13.85, z: 0}
@@ -29,7 +35,12 @@ MonoBehaviour:
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75
     hintOffsetY: 1.05
-  - displayName: "\u767D\u77F3\u51EA"
+    showWhen:
+    - key: minute
+      op: <
+      value: 1320
+  - spawnId: 
+    displayName: "\u767D\u77F3\u51EA"
     characterId: nagi_shiraishi
     prefab: {fileID: 1412349450476626091, guid: 4e1dd1bf0e0ee4d92900fbc11f5812bb, type: 3}
     position: {x: 95.82667, y: 5.2533336, z: 0}
@@ -37,7 +48,12 @@ MonoBehaviour:
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75
     hintOffsetY: 1.05
-  - displayName: "\u5FA1\u5802\u771F\u7802"
+    showWhen:
+    - key: minute
+      op: <
+      value: 1320
+  - spawnId: 
+    displayName: "\u5FA1\u5802\u771F\u7802"
     characterId: masago_mido
     prefab: {fileID: 2785009959317850155, guid: fd39633def51b4fe7945ee2b2cf5d5ce, type: 3}
     position: {x: 105.56, y: 0.32, z: 0}
@@ -45,7 +61,12 @@ MonoBehaviour:
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75
     hintOffsetY: 1.05
-  - displayName: "\u4E03\u6FD1\u822A\u7684\u56DE\u58F0"
+    showWhen:
+    - key: minute
+      op: <
+      value: 1320
+  - spawnId: 
+    displayName: "\u4E03\u6FD1\u822A\u7684\u56DE\u58F0"
     characterId: wataru_nanase
     prefab: {fileID: 1087386240404732690, guid: 575e181eb11f4472a8bf3cacb645ccb8, type: 3}
     position: {x: -4.075, y: 0.6, z: 0}
@@ -53,3 +74,20 @@ MonoBehaviour:
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75
     hintOffsetY: 1.05
+    showWhen:
+    - key: minute
+      op: '>='
+      value: 1320
+  - spawnId: ruri_night
+    displayName: "\u4E03\u6FD1\u7483"
+    characterId: ruri_nanase
+    prefab: {fileID: 5526419329590063183, guid: 6b6361c9418b0407590a73626ea756bd, type: 3}
+    position: {x: 0.425, y: -0.525, z: 0}
+    dialogueNodeId: NPC_RURI_NIGHT
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: minute
+      op: '>='
+      value: 1320

@@ -54,9 +54,9 @@ namespace TideEcho
             public Sprite icon;
         }
 
-        private readonly List<Button> _rows = new List<Button>();
-        // 行按钮对象池：刷新时只隐藏/复用，避免每次切页、拾取都 Destroy + Instantiate。
-        private readonly List<Button> _rowPool = new List<Button>();
+        // 格子对象池：刷新时只回收/复用，避免每次切页、拾取都 Destroy + Instantiate。
+        private ComponentPool<InventoryCellView> _cells;
+        private bool _dirty;
         private PlayerToolController _player;
         private InventoryTab _tab = InventoryTab.Items;
         private ItemDefinition _selectedItem;
@@ -82,11 +82,26 @@ namespace TideEcho
             Close();
         }
 
+        private ComponentPool<InventoryCellView> Cells
+        {
+            get
+            {
+                if (_cells == null && rowButtonPrefab != null && listRoot != null)
+                {
+                    var template = rowButtonPrefab.GetComponent<InventoryCellView>();
+                    if (template == null) template = rowButtonPrefab.gameObject.AddComponent<InventoryCellView>();
+                    template.AutoWire();
+                    _cells = new ComponentPool<InventoryCellView>(template, listRoot);
+                }
+                return _cells;
+            }
+        }
+
         /// <summary>删除列表里所有运行时生成的格子（含对象池），只保留模板。编辑器校验后也用它清理场景。</summary>
         public void DestroyGeneratedRows()
         {
-            _rows.Clear();
-            _rowPool.Clear();
+            _cells?.DestroyAll();
+            _cells = null;
             if (listRoot == null) return;
             for (int i = listRoot.childCount - 1; i >= 0; i--)
             {
@@ -107,6 +122,25 @@ namespace TideEcho
         private void OnEnable()
         {
             BindControls();
+            GameEvents.InventoryChanged += MarkDirty;
+            GameEvents.NotebookChanged += MarkDirty;
+            GameEvents.EquipmentChanged += MarkDirty;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.InventoryChanged -= MarkDirty;
+            GameEvents.NotebookChanged -= MarkDirty;
+            GameEvents.EquipmentChanged -= MarkDirty;
+        }
+
+        private void MarkDirty() => _dirty = true;
+
+        private void LateUpdate()
+        {
+            if (!_dirty) return;
+            _dirty = false;
+            if (IsOpen) Refresh();
         }
 
         private void BindControls()
@@ -192,7 +226,7 @@ namespace TideEcho
                     break;
             }
 
-            if (_rows.Count == 0)
+            if (Cells == null || Cells.ActiveCount == 0)
                 ShowEmptyDetail();
         }
 
@@ -368,35 +402,9 @@ namespace TideEcho
 
         private void AddRow(string label, Action onClick, Sprite icon)
         {
-            if (rowButtonPrefab == null || listRoot == null) return;
-            Button row;
-            if (_rowPool.Count > 0)
-            {
-                row = _rowPool[_rowPool.Count - 1];
-                _rowPool.RemoveAt(_rowPool.Count - 1);
-                row.transform.SetAsLastSibling();
-            }
-            else
-            {
-                row = Instantiate(rowButtonPrefab, listRoot);
-            }
-            row.gameObject.SetActive(true);
-            row.name = "InventoryRow_" + label;
-
-            var text = row.GetComponentInChildren<Text>();
-            if (text != null) text.text = label;
-
-            var iconImage = FindChildImage(row.transform, "Icon");
-            if (iconImage != null)
-            {
-                iconImage.sprite = icon != null ? icon : defaultItemIcon;
-                iconImage.enabled = iconImage.sprite != null;
-                iconImage.preserveAspect = true;
-            }
-
-            row.onClick.RemoveAllListeners();
-            row.onClick.AddListener(() => onClick?.Invoke());
-            _rows.Add(row);
+            var cell = Cells?.Get();
+            if (cell == null) return;
+            cell.Bind(label, icon != null ? icon : defaultItemIcon, onClick);
         }
 
         private void AutoWireReferences()
@@ -452,14 +460,7 @@ namespace TideEcho
 
         private void ClearRows()
         {
-            foreach (var row in _rows)
-            {
-                if (row == null) continue;
-                row.onClick.RemoveAllListeners();
-                row.gameObject.SetActive(false);
-                _rowPool.Add(row);
-            }
-            _rows.Clear();
+            Cells?.ReleaseAll(cell => cell.Unbind());
         }
 
         private void ShowEmptyDetail()

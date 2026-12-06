@@ -28,6 +28,8 @@ namespace TideEcho
         public MapArea CurrentArea { get; private set; }
 
         private float _ignoreExitsUntil;
+        private string _pendingAreaId;
+        private string _pendingSpawnId;
 
         private void Awake()
         {
@@ -71,6 +73,26 @@ namespace TideEcho
                 if (area != null && area.Contains(worldPoint)) return area;
             }
             return null;
+        }
+
+        /// <summary>
+        /// 剧情请求的移动（对话效果 travel）：对话进行中先记下，对话结束、没有其他切换时再执行。
+        /// </summary>
+        public void RequestTravel(string areaId, string spawnId)
+        {
+            _pendingAreaId = areaId;
+            _pendingSpawnId = spawnId;
+        }
+
+        private void Update()
+        {
+            if (string.IsNullOrEmpty(_pendingAreaId)) return;
+            if (DialogueManager.IsDialogueActive || IsTransitioning) return;
+            string area = _pendingAreaId, spawn = _pendingSpawnId;
+            _pendingAreaId = null;
+            _pendingSpawnId = null;
+            _ignoreExitsUntil = 0f;
+            Travel(area, spawn);
         }
 
         /// <summary>走进出口时调用：带淡入淡出的区域切换。</summary>
@@ -155,8 +177,7 @@ namespace TideEcho
             var game = TideEchoGame.Instance;
             if (game != null)
             {
-                game.State.loop.locationLabel = area.displayName;
-                game.RefreshHud();
+                game.State.SetLocation(area.displayName);
             }
         }
 

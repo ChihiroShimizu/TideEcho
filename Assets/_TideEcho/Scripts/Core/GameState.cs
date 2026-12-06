@@ -31,6 +31,11 @@ namespace TideEcho
         public const int TideMax = 10;
         public const int AnchorTotal = 5;
 
+        // 只读的“虚拟变量”，条件里可以直接用：{"key":"minute","op":">=","value":1320} = 22:00 以后。
+        public const string Day = "day";
+        public const string Minute = "minute";
+        public const int NightStartMinute = 22 * 60;
+
         /// <summary>五件锚点物。锚定后随澄人跨周目。</summary>
         public static readonly string[] AnchorItemIds =
         {
@@ -132,16 +137,24 @@ namespace TideEcho
 
         public int GetInt(string key)
         {
+            if (key == StoryKeys.Day) return loop.day;
+            if (key == StoryKeys.Minute) return loop.minuteOfDay;
             return StoryKeys.IsPersistentInt(key) ? persistent.GetInt(key) : loop.GetInt(key);
         }
 
         public void SetInt(string key, int value)
         {
+            if (key == StoryKeys.Day || key == StoryKeys.Minute)
+            {
+                UnityEngine.Debug.LogWarning("[Tide Echo] day / minute 是只读变量，请用 time / advance 效果改时间。");
+                return;
+            }
             if (key == StoryKeys.TideMark) value = Clamp(value, 0, StoryKeys.TideMax);
             if (key == StoryKeys.SealProgress) value = Clamp(value, 0, StoryKeys.SealMax);
 
             if (StoryKeys.IsPersistentInt(key)) persistent.SetInt(key, value);
             else loop.SetInt(key, value);
+            GameEvents.RaiseStateChanged();
         }
 
         public void AddInt(string key, int delta)
@@ -161,11 +174,25 @@ namespace TideEcho
             {
                 persistent.SetFlag(flag, false);
                 loop.SetFlag(flag, false);
-                return;
             }
-
-            if (isPersistent || StoryKeys.IsPersistentFlag(flag)) persistent.SetFlag(flag, true);
+            else if (isPersistent || StoryKeys.IsPersistentFlag(flag)) persistent.SetFlag(flag, true);
             else loop.SetFlag(flag, true);
+            GameEvents.RaiseStateChanged();
+        }
+
+        /// <summary>改时间的唯一入口（TimeLoopManager 调用），会通知表现层。</summary>
+        public void SetClock(int day, int minuteOfDay)
+        {
+            loop.day = day;
+            loop.minuteOfDay = minuteOfDay;
+            GameEvents.RaiseStateChanged();
+        }
+
+        public void SetLocation(string label)
+        {
+            if (string.IsNullOrEmpty(label) || loop.locationLabel == label) return;
+            loop.locationLabel = label;
+            GameEvents.RaiseStateChanged();
         }
 
         public bool IsAnchored(string itemId) => persistent.anchoredItemIds.Contains(itemId);
@@ -173,6 +200,7 @@ namespace TideEcho
         public void ResetLoop()
         {
             loop = new LoopState();
+            GameEvents.RaiseStateChanged();
         }
 
         // ---- 便捷只读属性（HUD / 旧代码用）----

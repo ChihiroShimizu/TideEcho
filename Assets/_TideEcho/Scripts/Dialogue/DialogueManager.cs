@@ -97,7 +97,7 @@ namespace TideEcho
 
             if (!_nodes.TryGetValue(id, out _currentNode))
             {
-                TideEchoGame.Instance?.HUD?.ShowToast("找不到剧情节点：" + id);
+                GameEvents.Toast("找不到剧情节点：" + id);
                 return;
             }
 
@@ -111,6 +111,13 @@ namespace TideEcho
             }
 
             if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
+            // 上一个节点的演出节拍可能还在等待（例如从外部直接切换节点），先停掉，否则会锁住翻页。
+            if (_lineRoutine != null)
+            {
+                StopCoroutine(_lineRoutine);
+                _lineRoutine = null;
+            }
+            _beatPlaying = false;
             _lineIndex = 0;
             _awaitingChoice = false;
             _inputBlockedFrame = Time.frameCount;

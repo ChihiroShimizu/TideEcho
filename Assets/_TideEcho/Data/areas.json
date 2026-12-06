@@ -34,6 +34,13 @@
             980,
             860
           ]
+        },
+        {
+          "id": "west_deck",
+          "px": [
+            560,
+            690
+          ]
         }
       ],
       "exits": [
@@ -62,6 +69,14 @@
           "px": [
             560,
             170
+          ]
+        },
+        {
+          "characterId": "ruri_nanase",
+          "spawnId": "ruri_night",
+          "px": [
+            560,
+            745
           ]
         }
       ],
@@ -211,7 +226,7 @@
       ],
       "interactions": [
         {
-          "dialogueNodeId": "S00_02_PHOTO_SHOP",
+          "dialogueNodeId": "NPC_RURI",
           "px": [
             640,
             500

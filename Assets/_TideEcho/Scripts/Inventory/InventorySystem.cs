@@ -111,21 +111,15 @@ namespace TideEcho
             if (string.IsNullOrEmpty(id) || itemIds.Contains(id)) return false;
             itemIds.Add(id);
 
-            if (TideEchoGame.Instance != null)
-            {
-                TideEchoGame.Instance.HUD?.ShowToast("获得：" + GetDefinition(id).name);
-                TideEchoGame.Instance.RefreshHud();
-            }
-
-            RefreshPanel();
+            GameEvents.Toast("获得：" + GetDefinition(id).name);
+            GameEvents.RaiseInventoryChanged();
             return true;
         }
 
         public bool RemoveItem(string id)
         {
             if (!itemIds.Remove(id)) return false;
-            TideEchoGame.Instance?.RefreshHud();
-            RefreshPanel();
+            GameEvents.RaiseInventoryChanged();
             return true;
         }
 
@@ -155,9 +149,9 @@ namespace TideEcho
             if (anchored.Contains(id)) return false;
             anchored.Add(id);
 
-            game.HUD?.ShowToast("锚定：" + GetDefinition(id).name + "（" + anchored.Count + "/" + StoryKeys.AnchorTotal + "）");
-            game.RefreshHud();
-            RefreshPanel();
+            GameEvents.Toast("锚定：" + GetDefinition(id).name + "（" + anchored.Count + "/" + StoryKeys.AnchorTotal + "）");
+            GameEvents.RaiseInventoryChanged();
+            GameEvents.RaiseStateChanged();
             return true;
         }
 
@@ -200,12 +194,10 @@ namespace TideEcho
             RefreshPanel();
         }
 
+        // 背包只负责数据：变化通过 GameEvents.InventoryChanged 通知界面、装备、世界里的拾取点。
         private void RefreshPanel()
         {
-            // 手上的道具被清掉（回溯、读档、移除）时自动收起。
-            PlayerToolController.Instance?.ValidateEquipped();
-            var panel = InventoryPanelController.Instance;
-            if (panel != null && InventoryPanelController.IsOpen) panel.Refresh();
+            GameEvents.RaiseInventoryChanged();
         }
 
         private void EnsureFallbackDefinitions()
