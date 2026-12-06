@@ -16,6 +16,9 @@ namespace TideEcho
 
         public SpriteRenderer background;
 
+        [Tooltip("夜色遮罩强度倍数：本身画成夜景的地图、室内调低。")]
+        [Range(0f, 1f)] public float nightDarkness = 1f;
+
         [Tooltip("没有背景图时使用的镜头范围（世界坐标）。")]
         public Bounds fallbackBounds = new Bounds(Vector3.zero, new Vector3(20f, 12f, 0f));
 
@@ -31,6 +34,15 @@ namespace TideEcho
         {
             var b = GetCameraBounds();
             return worldPoint.x >= b.min.x && worldPoint.x <= b.max.x && worldPoint.y >= b.min.y && worldPoint.y <= b.max.y;
+        }
+
+        /// <summary>地图像素坐标（左上角为原点，和 Tools/MapAuthoring 一致）→ 世界坐标。</summary>
+        public Vector2 PixelToWorld(float px, float py)
+        {
+            if (background == null || background.sprite == null) return (Vector2)transform.position + new Vector2(px, -py) * 0.025f;
+            var b = background.bounds;
+            float ppu = background.sprite.pixelsPerUnit;
+            return new Vector2(b.min.x + px / ppu, b.max.y - py / ppu);
         }
 
         public AreaSpawnPoint FindSpawn(string spawnId)

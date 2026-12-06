@@ -122,6 +122,40 @@ namespace TideEcho.EditorTools
             Debug.Log(sb.ToString());
         }
 
+        [MenuItem(Menu + "Prologue: Go To Inn (after S00-02)")]
+        private static void JumpInn()
+        {
+            var game = TideEchoGame.Instance;
+            if (game == null) return;
+            game.State.SetFlag("seen_S00_02", true);
+            game.TimeLoop?.SetTime(12, 19 * 60);
+            AreaManager.Instance?.PlaceAt("inn", "door");
+        }
+
+        [MenuItem(Menu + "Prologue: Start Night Stealth (S00-04)")]
+        private static void JumpStealth()
+        {
+            var game = TideEchoGame.Instance;
+            if (game == null) return;
+            game.State.SetFlag("seen_S00_02", true);
+            game.State.SetFlag("seen_S00_03", true);
+            game.Dialogue?.StartNode("S00_04_SMS");
+        }
+
+        [MenuItem(Menu + "Prologue: Festival (S00-05)")]
+        private static void JumpFestival() => TideEchoGame.Instance?.Dialogue?.StartNode("S00_05_MONTAGE");
+
+        [MenuItem(Menu + "Prologue: Log Stealth")]
+        private static void LogStealth()
+        {
+            var d = StealthDirector.Instance;
+            var p = PlayerController2D.Instance;
+            Debug.Log("[Tide Echo][Debug] stealth active=" + (d != null && d.IsActive) + " suspicion=" + (d != null ? d.Suspicion : 0f)
+                + " player=" + (p != null ? (Vector2)p.transform.position : Vector2.zero)
+                + " area=" + (AreaManager.Instance?.CurrentArea != null ? AreaManager.Instance.CurrentArea.areaId : "")
+                + " battery=" + (p != null ? p.GetComponent<ToolUseSystem>().Battery : 0f));
+        }
+
         [MenuItem(Menu + "Log: State")]
         private static void LogState()
         {
@@ -174,6 +208,10 @@ namespace TideEcho.EditorTools
         [MenuItem(Menu + "Dialogue: Force End", true)]
         [MenuItem(Menu + "Checkpoint: Reach Next", true)]
         [MenuItem(Menu + "Log: Checkpoints", true)]
+        [MenuItem(Menu + "Prologue: Go To Inn (after S00-02)", true)]
+        [MenuItem(Menu + "Prologue: Start Night Stealth (S00-04)", true)]
+        [MenuItem(Menu + "Prologue: Festival (S00-05)", true)]
+        [MenuItem(Menu + "Prologue: Log Stealth", true)]
         [MenuItem(Menu + "Log: State", true)]
         private static bool PlayModeOnly() => Application.isPlaying && TideEchoGame.Instance != null;
     }

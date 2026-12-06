@@ -14,6 +14,8 @@ namespace TideEcho
     ///          "time"（text="12 17:05"，即 8 月 12 日 17:05；"today 22:30" = 今天或下一天的 22:30） "advance"（value=推进分钟）
     ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
 ///          "ending"（key=结局 id，记录已见结局）
+    ///          "screenFlash"（text=white/blue/red/black，value=毫秒）  "cg"（key=CG 名，"off" 隐藏；text=blue 为蓝色调闪回）
+    ///          "refillBattery"（手电充满）
     ///          "checkpoint"（key=回溯点 id：到达危机前的决策节点，当场拍快照；写在决策之前）
     ///          "rewind" 的 key 还可以是 Story（剧情强制回溯，默认不涨潮）
     ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
@@ -127,6 +129,15 @@ namespace TideEcho
                 case "travel":
                     if (AreaManager.Instance != null) AreaManager.Instance.RequestTravel(e.key, e.text);
                     break;
+                case "screenFlash":
+                    ScreenFlash.Instance?.Flash(ParseColor(e.text), 0.85f, e.value > 0 ? e.value / 1000f : 0.6f);
+                    break;
+                case "cg":
+                    CgView.Instance?.Show(e.key, e.text == "blue" ? new Color(0.55f, 0.75f, 1f, 1f) : Color.white);
+                    break;
+                case "refillBattery":
+                    PlayerController2D.Instance?.GetComponent<ToolUseSystem>()?.RefillBattery();
+                    break;
                 case "checkpoint":
                     game.TimeLoop?.MarkCheckpoint(e.key);
                     break;
@@ -166,6 +177,17 @@ namespace TideEcho
             }
 
             return int.TryParse(parts[0], out day);
+        }
+
+        private static Color ParseColor(string name)
+        {
+            switch (name)
+            {
+                case "blue": return new Color(0.35f, 0.6f, 1f, 1f);
+                case "red": return new Color(1f, 0.2f, 0.2f, 1f);
+                case "black": return Color.black;
+                default: return Color.white;
+            }
         }
 
         private static RewindCause ParseCause(string key)

@@ -52,6 +52,9 @@ MonoBehaviour:
     - key: minute
       op: <
       value: 1320
+    - key: seen_S00_02
+      op: '!flag'
+      value: 0
   - spawnId: 
     displayName: "\u5FA1\u5802\u771F\u7802"
     characterId: masago_mido
@@ -65,6 +68,9 @@ MonoBehaviour:
     - key: minute
       op: <
       value: 1320
+    - key: seen_S00_02
+      op: '!flag'
+      value: 0
   - spawnId: 
     displayName: "\u4E03\u6FD1\u822A\u7684\u56DE\u58F0"
     characterId: wataru_nanase
@@ -91,3 +97,89 @@ MonoBehaviour:
     - key: minute
       op: '>='
       value: 1320
+  - spawnId: masago_inn
+    displayName: "\u5FA1\u5802\u771F\u7802"
+    characterId: masago_mido
+    prefab: {fileID: 2785009959317850155, guid: fd39633def51b4fe7945ee2b2cf5d5ce, type: 3}
+    position: {x: 199.27, y: -0.36, z: 0}
+    dialogueNodeId: NPC_MASAGO_INN
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
+    - key: seen_S00_02
+      op: flag
+      value: 0
+    - key: s00_night
+      op: '!flag'
+      value: 0
+  - spawnId: nagi_inn
+    displayName: "\u767D\u77F3\u51EA"
+    characterId: nagi_shiraishi
+    prefab: {fileID: 1412349450476626091, guid: 4e1dd1bf0e0ee4d92900fbc11f5812bb, type: 3}
+    position: {x: 200.57, y: 2.94, z: 0}
+    dialogueNodeId: NPC_NAGI_INN
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
+    - key: seen_S00_02
+      op: flag
+      value: 0
+    - key: s00_night
+      op: '!flag'
+      value: 0
+  - spawnId: ruri_west
+    displayName: "\u4E03\u6FD1\u7483"
+    characterId: ruri_nanase
+    prefab: {fileID: 5526419329590063183, guid: 6b6361c9418b0407590a73626ea756bd, type: 3}
+    position: {x: 292.375, y: 1.1, z: 0}
+    dialogueNodeId: NPC_RURI_WEST
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
+    - key: s00_night
+      op: flag
+      value: 0
+  - spawnId: wataru_west
+    displayName: "\u4E03\u6FD1\u822A\u7684\u56DE\u58F0"
+    characterId: wataru_nanase
+    prefab: {fileID: 1087386240404732690, guid: 575e181eb11f4472a8bf3cacb645ccb8, type: 3}
+    position: {x: 292.375, y: 3.475, z: 0}
+    dialogueNodeId: NPC_WATARU_WEST
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
+    - key: s00_night
+      op: flag
+      value: 0
+  - spawnId: masago_fest
+    displayName: "\u5FA1\u5802\u771F\u7802"
+    characterId: masago_mido
+    prefab: {fileID: 2785009959317850155, guid: fd39633def51b4fe7945ee2b2cf5d5ce, type: 3}
+    position: {x: 403.4889, y: 3.6444445, z: 0}
+    dialogueNodeId: NPC_MASAGO_FEST
+    scale: {x: 1, y: 1, z: 1}
+    colliderRadius: 0.75
+    hintOffsetY: 1.05
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
+    - key: s00_festival
+      op: flag
+      value: 0

@@ -61,6 +61,8 @@ namespace TideEcho.EditorTools
             public int cellPixels = 8;
             public float[] origin;
             public float cameraSize = 5f;
+            [Tooltip("夜色遮罩强度（本身就是夜景的地图调低，室内调低）。")]
+            public float nightDarkness = 1f;
             public SpawnConfig[] spawns;
             public ExitConfig[] exits;
             public NpcConfig[] npcs;
@@ -171,7 +173,8 @@ namespace TideEcho.EditorTools
             if (showDialog)
             {
                 EditorUtility.DisplayDialog("Tide Echo",
-                    "已用美术地图搭建 " + built.Count + " 个区域。\n\n" + report + "\n请检查后保存场景（Cmd+S）。", "OK");
+                    // macOS 的原生对话框遇到很长的中文文本会崩溃（NSInvalidArgumentException），详细报告只打到 Console。
+                    "已用美术地图搭建 " + built.Count + " 个区域。详细报告见 Console。\n请检查后保存场景（Cmd+S）。", "OK");
             }
             return true;
         }
@@ -209,6 +212,7 @@ namespace TideEcho.EditorTools
             area.areaId = a.id;
             area.displayName = a.displayName;
             area.cameraSize = a.cameraSize;
+            area.nightDarkness = a.nightDarkness > 0f ? a.nightDarkness : 1f;
 
             var background = new GameObject("Background");
             background.transform.SetParent(root.transform, false);

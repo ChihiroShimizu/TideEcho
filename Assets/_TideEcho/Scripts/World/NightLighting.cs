@@ -55,6 +55,13 @@ namespace TideEcho
 
         private void LateUpdate()
         {
+            var area = AreaManager.Instance != null ? AreaManager.Instance.CurrentArea : null;
+            float factor = area != null ? area.nightDarkness : 1f;
+            if (!Mathf.Approximately(factor, _areaFactor))
+            {
+                _areaFactor = factor;
+                ApplyColor();
+            }
             if (!Mathf.Approximately(_current, _target))
             {
                 _current = Mathf.MoveTowards(_current, _target, fadeSpeed * Time.deltaTime);
@@ -64,10 +71,12 @@ namespace TideEcho
             if (_renderer.enabled) FitToCamera();
         }
 
+        private float _areaFactor = 1f;
+
         private void ApplyColor()
         {
             var c = nightColor;
-            c.a *= _current;
+            c.a *= _current * _areaFactor;
             _renderer.color = c;
         }
 

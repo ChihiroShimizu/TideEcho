@@ -114,6 +114,17 @@ namespace TideEcho
             point.iconScale = definition.iconScale;
             point.requiredTool = definition.requiredTool;
             point.hiddenUntilLit = definition.hiddenUntilLit;
+
+            var gaze = go.GetComponent<GazeTrigger>();
+            if (definition.gazeSeconds > 0f && !string.IsNullOrEmpty(definition.gazeNodeId))
+            {
+                if (gaze == null) gaze = go.AddComponent<GazeTrigger>();
+                gaze.seconds = definition.gazeSeconds;
+                gaze.nodeId = definition.gazeNodeId;
+                gaze.conditions = definition.gazeWhen;
+                gaze.radius = collider.radius + 0.4f;
+            }
+            else if (gaze != null) gaze.enabled = false;
             // 视觉层沿用 prefab 里的 InteractionVisual，不再清空后由脚本重建。
         }
 

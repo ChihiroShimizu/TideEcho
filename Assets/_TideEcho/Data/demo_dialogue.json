@@ -111,9 +111,9 @@
       "emotion": "neutral",
       "lines": [
         "三年没回来，码头的味道倒是一点没变。",
-        "潮声、柴油味、晒裂的木栈桥……还有那家照相馆的招牌。",
-        "璃说她有我哥哥的线索。可航明明已经失踪三年了。",
-        "脚边这枚裂纹贝壳……她以前说过，带着它就不会被潮声骗走。"
+        "潮声、柴油味、晒裂的木栈桥……还有码头尽头那座白色的灯塔。",
+        "（澄人看着灯塔，下意识按了一下太阳穴。）",
+        "……脚边这枚裂纹贝壳，是璃以前送我的那种。"
       ],
       "choices": [
         {
@@ -159,8 +159,9 @@
       "notebookEntry": "获得锚点：裂纹贝壳。它会在回溯后保留微弱触感。",
       "lines": [
         "获得：裂纹贝壳。",
+        "小时候璃送的护身符。三年前的某天裂开了——澄人不记得是怎么裂的。",
         "它还没有被“锚定”。只有璃亲口承认它的来历，它才会跟着你穿过回溯。",
-        "道具界面中可以查看已获得的道具、证据和线索。"
+        "（远处传来一声相机快门。）"
       ],
       "choices": [
         {
@@ -168,6 +169,13 @@
           "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
+        }
+      ],
+      "effects": [
+        {
+          "op": "screenFlash",
+          "text": "white",
+          "value": 450
         }
       ]
     },
@@ -178,29 +186,71 @@
       "emotion": "serious",
       "lines": [
         "你终于回来了。",
-        "三年，一条消息都没有。我哥不见的第二个星期，你们家就搬走了。",
-        "……算了，先看这个。昨天拍的，西岸礁石。",
+        "（澄人：这句欢迎词听起来像审讯。）",
+        "本来就是。三年，一条消息都没有。我哥不见的第二个星期，你们家就搬走了。",
+        "（澄人：……那是我爸妈定的。）",
+        "嗯，你永远有别人替你决定。算了，先看这个。昨天拍的，西岸礁石。",
         "大人们说他在外地打工，三年没打过一通电话的那种打工。",
+        "（澄人：照片可能是旧的。）",
         "底片是我昨天自己冲的。想质疑我的暗房技术，可以，先排队。"
       ],
       "choices": [
         {
           "text": "相信她",
           "nextNode": "RURI_TRUST_PLUS",
-          "trustDelta": 1,
-          "tideDelta": 0
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "add",
+              "key": "ruriTrust",
+              "value": 1
+            },
+            {
+              "op": "item",
+              "key": "wataru_photo"
+            },
+            {
+              "op": "flag",
+              "key": "s00_believed",
+              "persistent": true
+            }
+          ]
         },
         {
-          "text": "要求先看证据",
+          "text": "先要求证据",
           "nextNode": "ASK_EVIDENCE",
           "trustDelta": 0,
-          "tideDelta": 0
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "item",
+              "key": "photo_negative"
+            },
+            {
+              "op": "flag",
+              "key": "s00_asked_evidence",
+              "persistent": true
+            }
+          ]
         },
         {
           "text": "劝她报警",
           "nextNode": "CALL_POLICE",
-          "trustDelta": -1,
-          "tideDelta": 0
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "effects": [
+            {
+              "op": "add",
+              "key": "ruriTrust",
+              "value": -1
+            },
+            {
+              "op": "flag",
+              "key": "s00_called_police",
+              "persistent": true
+            }
+          ]
         }
       ],
       "useCinematic": true,
@@ -368,18 +418,18 @@
       "id": "RURI_TRUST_PLUS",
       "speaker": "七濑璃",
       "characterId": "ruri_nanase",
-      "emotion": "sad",
+      "emotion": "neutral",
+      "useCinematic": false,
       "lines": [
-        "谢谢你没有立刻否定我。",
-        "三年前大家都说航是自己离开的，只有我知道他最后来过这里。",
-        "暗房里有旧相机和底片。先把它们收起来，别让久我先生看到。"
+        "……谢谢你没有立刻否定我。",
+        "照片给你。三年前大家都说航是自己离开的，只有我知道他最后来过西岸。"
       ],
       "choices": [
         {
-          "text": "结束对话",
-          "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 0
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_02_PROMISE"
         }
       ]
     },
@@ -387,37 +437,44 @@
       "id": "ASK_EVIDENCE",
       "speaker": "七濑璃",
       "characterId": "ruri_nanase",
-      "emotion": "serious",
+      "emotion": "annoyed",
+      "useCinematic": false,
       "lines": [
-        "可以。你先看底片。",
-        "岛上最近有很多“不可能”：退潮时出现湿脚印，空房间里有刚冲洗完的照片。",
-        "我一个人查不下去了。澄人，我需要你记住每一次异常。"
+        "（璃翻了个白眼。）",
+        "给。底片。你要是能在上面找出 PS 的痕迹，我请你吃一个夏天的刨冰。"
       ],
       "choices": [
         {
-          "text": "结束对话",
-          "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 0
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_02_PROMISE"
         }
       ]
     },
     {
       "id": "ASK_KUGA",
-      "speaker": "七濑璃",
-      "characterId": "ruri_nanase",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
       "emotion": "serious",
+      "useCinematic": false,
       "lines": [
-        "久我莲司现在负责岛上的治安。",
-        "他相信证据，但他更相信“不要让游客知道”。",
-        "如果他先拿到底片，这件事就会像三年前一样被压下去。"
+        "（门口的风铃响了。）报警？我就在门口。",
+        "照片给我看看。……所以呢？一张照片，能证明一个失踪三年的人还活着？",
+        "小鬼，别把她往海边带。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "s00_met_renji"
+        }
       ],
       "choices": [
         {
-          "text": "结束对话",
-          "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 0
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_02_PROMISE"
         }
       ]
     },
@@ -426,17 +483,17 @@
       "speaker": "七濑璃",
       "characterId": "ruri_nanase",
       "emotion": "angry",
+      "useCinematic": false,
       "lines": [
         "如果报警有用，我不会等到你回来。",
-        "当年的记录只写着“离岛未归”，连最后一卷底片都不见了。",
-        "久我先生只相信证据。那我们就先把证据找出来。"
+        "当年的记录只写着“离岛未归”，连最后一卷底片都不见了。"
       ],
       "choices": [
         {
-          "text": "结束对话",
-          "nextNode": "END",
           "trustDelta": 0,
-          "tideDelta": 0
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "ASK_KUGA"
         }
       ]
     },
@@ -982,7 +1039,7 @@
       "choices": [
         {
           "text": "记录回声",
-          "nextNode": "S00_BELL",
+          "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
         }
@@ -1192,38 +1249,15 @@
           "conditions": [
             {
               "key": "seen_S00_02",
-              "op": "!flag"
+              "op": "!flag",
+              "value": 0
             }
           ],
           "nextNode": "S00_02_PHOTO_SHOP"
         },
         {
-          "conditions": [
-            {
-              "key": "note_found",
-              "op": "flag"
-            },
-            {
-              "key": "minute",
-              "op": "<",
-              "value": 1320
-            }
-          ],
-          "nextNode": "RURI_READY_FOR_NIGHT"
-        },
-        {
-          "conditions": [
-            {
-              "key": "talk_ruri",
-              "op": "==",
-              "value": 0
-            }
-          ],
-          "nextNode": "RURI_L0_IDLE_1"
-        },
-        {
           "conditions": [],
-          "nextNode": "RURI_L0_IDLE_2"
+          "nextNode": "RURI_L0_INN_HINT"
         }
       ]
     },
@@ -1941,6 +1975,38 @@
           ]
         },
         {
+          "text": "走璃知道的礁石小路（她说过，航以前常走）",
+          "nextNode": "NIGHT_GO_REEF_SECRET",
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "conditions": [
+            {
+              "key": "s00_believed",
+              "op": "flag",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "key": "plan_reef"
+            },
+            {
+              "op": "time",
+              "text": "today 22:10"
+            },
+            {
+              "op": "location",
+              "text": "西岸入口"
+            },
+            {
+              "op": "travel",
+              "key": "harbor",
+              "text": "west_deck"
+            }
+          ]
+        },
+        {
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "我先去准备一下",
@@ -2591,6 +2657,1187 @@
         {
           "op": "ending",
           "key": "BAD_END_BREAKPOINT"
+        }
+      ]
+    },
+    {
+      "id": "S00_01_CREW",
+      "speaker": "船员",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "小哥，行李别忘了。今天风向怪，晚上别靠近西岸。"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "loopIndex",
+              "op": ">=",
+              "value": 1
+            }
+          ],
+          "nextNode": "S01_01_CREW"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "西岸？那边以前不是放烟花的地方吗。",
+          "nextNode": "S00_01_CREW_2"
+        }
+      ]
+    },
+    {
+      "id": "S00_01_CREW_2",
+      "speaker": "船员",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "早不放了。那边的潮声，听久了会听见人说话。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "那挺省电话费的。",
+          "nextNode": "S00_01_CREW_3"
+        }
+      ]
+    },
+    {
+      "id": "S00_01_CREW_3",
+      "speaker": "船员",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "你这孩子，嘴跟你爷爷一个样。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_crew"
+        },
+        {
+          "op": "notebook",
+          "text": "船员：晚上别靠近西岸，潮声听久了会听见人说话。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "结束对话",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S01_01_CREW",
+      "speaker": "船员",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "小哥，行李别忘了。今天风向怪——"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "晚上别靠近西岸，潮声听久了会听见人说话。",
+          "nextNode": "S01_01_CREW_2"
+        }
+      ]
+    },
+    {
+      "id": "S01_01_CREW_2",
+      "speaker": "船员",
+      "characterId": "",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "……你听谁说的？"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "你。大概三天以后的你。开玩笑的。",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_01_BANNER",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "码头广场上挂着祭典横幅：“星见岛潮迎祭 8 月 12 日—14 日”。",
+        "迎潮、留潮、送潮。最后一夜 23:17，祭典的钟会敲第七下。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "结束观察",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_02_PROMISE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "不管你信不信——送潮夜之前，我要把我哥找出来。你也一起。",
+        "晚上七点，潮灯屋。御堂会长在那里，祭典的人都在。她知道的，比她说的多。"
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "照相馆：璃给我看了航的照片——昨天、西岸礁石。她要在送潮夜之前找到他。"
+        },
+        {
+          "op": "notebook",
+          "text": "约定：晚上七点，潮灯屋。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "七点，潮灯屋。",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "RURI_L0_INN_HINT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "七点，潮灯屋。马路往右走就到。",
+        "我先把这台相机修好。"
+      ]
+    },
+    {
+      "id": "NPC_MASAGO_INN",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S00_03_INN_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "MASAGO_INN_IDLE"
+        }
+      ]
+    },
+    {
+      "id": "NPC_NAGI_INN",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S00_03_INN_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "NAGI_INN_IDLE"
+        }
+      ]
+    },
+    {
+      "id": "MASAGO_INN_IDLE",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "孩子，房间给你留好了。走廊尽头那间。",
+        "晚上别乱跑。潮来不问人。"
+      ]
+    },
+    {
+      "id": "NAGI_INN_IDLE",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "他的生命体征稳定。只是每天 19:12，像有人把他的开关拨下去一样。",
+        "……你也觉得不是巧合，对吧。"
+      ]
+    },
+    {
+      "id": "S00_03_INN_1",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "happy",
+      "useCinematic": false,
+      "lines": [
+        "哎呀，澄人。潮来不问人，人回来总是好事。",
+        "你爷爷要是看见，嘴上不说，晚上一定多喝一杯。"
+      ],
+      "effects": [
+        {
+          "op": "time",
+          "text": "12 19:10"
+        },
+        {
+          "op": "location",
+          "text": "潮灯屋"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "他留下的灯塔钥匙还在吗？",
+          "nextNode": "S00_03_INN_2"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_2",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "灯塔早封了。",
+        "孩子，锅底糊掉的东西，刮出来也只会更苦。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_INN_3"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_3",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "御堂先生，打断一下。",
+        "这位先生连续三晚在 19:12 前后意识丧失，血压、血糖都正常。",
+        "从临床角度，我倒很想刮刮锅底。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_INN_4"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_4",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "白石医生，年轻人别把巧合说得太吓人。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_INN_5"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_5",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "巧合要是每天准点出现，我们一般管它叫“症状”。"
+      ],
+      "effects": [
+        {
+          "op": "advance",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_INN_6"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_6",
+      "speaker": "渔民",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……同一天……又来了……"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_INN_7"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_7",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "（低声）……和我母亲说的一字不差。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_S00_03"
+        },
+        {
+          "op": "notebook",
+          "text": "潮灯屋：晕倒的渔民说“同一天又来了”。凪说，她母亲也说过一模一样的话。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_FISHERMAN",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "渔民躺在大厅的病床上，脸色发白，嘴唇还在动。"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S00_03_FISHERMAN_AFTER"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "结束观察",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_FISHERMAN_AFTER",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "他睡着了。嘴里还在念：同一天……",
+        "凪在病历上写下 19:12，又划掉，又写上。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "结束观察",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_PHOTO_FRAME",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "墙上挂着一张旧合照：1996 年潮迎祭。",
+        "角落里站着年轻的真砂，还有……爷爷。",
+        "第三个人的脸被墨水涂掉了，只剩白大褂的一角。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "记下合照",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_FLASHBACK",
+      "speaker": "",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "——蓝色。",
+        "一只少年的手，按在发光的控制台上。",
+        "……谁的手？"
+      ],
+      "effects": [
+        {
+          "op": "screenFlash",
+          "text": "blue",
+          "value": 700
+        },
+        {
+          "op": "cg",
+          "key": "cg_05_tide_mother_core",
+          "text": "blue"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_03_FLASHBACK_END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_FLASHBACK_END",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "（澄人按住太阳穴。）",
+        "照片还是照片。只是那片墨水，好像比刚才更湿了。"
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "off"
+        },
+        {
+          "op": "notebook",
+          "text": "潮灯屋：盯着 1996 年的合照时，眼前闪过一片蓝光。一只手按在发光的控制台上。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_GUESTROOM",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "走廊尽头的客房。被子晒过，有太阳的味道。"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S00_03_GUESTROOM_EARLY"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "躺下休息",
+          "nextNode": "S00_04_SMS"
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "再看看",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_GUESTROOM_EARLY",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "还早。先去大厅打个招呼。"
+      ]
+    },
+    {
+      "id": "S00_04_SMS",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "22:30。手机震了一下。",
+        "璃：“照片上的礁石在西岸。现在过去。”",
+        "（前台抽屉里有一把手电。电池不太行，省着用。）",
+        "（按 2 装备手电，Q 开关。跑步〔Shift〕会被听见，手电光会被远处看见。）"
+      ],
+      "effects": [
+        {
+          "op": "time",
+          "text": "today 22:30"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "现在过去",
+          "nextNode": "END",
+          "effects": [
+            {
+              "op": "flag",
+              "key": "s00_night"
+            },
+            {
+              "op": "flag",
+              "key": "stealth_west"
+            },
+            {
+              "op": "item",
+              "key": "flashlight"
+            },
+            {
+              "op": "refillBattery"
+            },
+            {
+              "op": "location",
+              "text": "西岸防波堤"
+            },
+            {
+              "op": "travel",
+              "key": "west_night",
+              "text": "entrance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S00_04_CAUGHT_MAIN",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "（手电光直直照在脸上。）所以呢？大晚上往封锁区跑。",
+        "主路我盯着。回去。",
+        "（这条路被封住了。换一条。）"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_CAUGHT_REEF",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "礁石滩？退潮也会淹死人。",
+        "小鬼，回去。（他在石滩入口拉了一道封锁线。）",
+        "（这条路被封住了。换一条。）"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_CAUGHT_BOATS",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "渔船甲板响得跟打鼓一样。下来。",
+        "（他把跳板拉上了岸。）回去。",
+        "（这条路被封住了。换一条。）"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_CAUGHT",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "所以呢？回去。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_FORCED",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "又是你。第四次了。",
+        "这回别想再溜。跟我走。"
+      ],
+      "effects": [
+        {
+          "op": "clearFlag",
+          "key": "stealth_west"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_FORCED_2"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_FORCED_2",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "被押着往回走的时候，防波堤那头传来璃的喊声。",
+        "长栈桥的尽头站着一个人影。离得太远，只听得见一句——"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_ECHO_FAR"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_FAR",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……璃，没事的。别来灯塔。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "s00_echo_partial"
+        },
+        {
+          "op": "notebook",
+          "text": "西岸：远远听见航的回声——“别来灯塔”。没能走近。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_RENJI_ARRIVES"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "……看见了吗？是我哥。"
+      ],
+      "effects": [
+        {
+          "op": "clearFlag",
+          "key": "stealth_west"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "先别过去。太安静了，连虫都不叫。",
+          "nextNode": "S00_04_ECHO_2"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_2",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "我等了三年，你让我冷静？"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_ECHO_3"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_3",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……璃，没事的。别来灯塔。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_ECHO_4"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_4",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "哥哥！"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_ECHO_5"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_5",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "还有……澄人？对不起。",
+        "第七次潮响之前，把我忘了吧。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_04_ECHO_6"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_ECHO_6",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "璃伸手去拉航——手直接穿过了他的手臂。",
+        "航的脚边没有影子，只有一圈蓝白色的潮痕。",
+        "警报声响了起来。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "s00_echo_full"
+        },
+        {
+          "op": "notebook",
+          "text": "西岸：航的回声说“第七次潮响之前，把我忘了吧”，还向我道歉。璃的手穿过了他。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……他为什么跟我道歉？",
+          "nextNode": "S00_04_RENJI_ARRIVES"
+        }
+      ]
+    },
+    {
+      "id": "S00_04_RENJI_ARRIVES",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "angry",
+      "useCinematic": false,
+      "lines": [
+        "两个小鬼。封锁线是装饰品？"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "S00_05_MONTAGE"
+        }
+      ]
+    },
+    {
+      "id": "NPC_RURI_WEST",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "嘘——"
+      ]
+    },
+    {
+      "id": "NPC_WATARU_WEST",
+      "speaker": "七濑航的回声",
+      "characterId": "wataru_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ]
+    },
+    {
+      "id": "S00_05_MONTAGE",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "8 月 13 日。灯塔的封锁线又加了一道。真砂说祭典委员会忙，三次把我们挡在门外。",
+        "凪的诊所里，那位渔民的病历不见了。",
+        "8 月 14 日，送潮夜。照相馆暗房的锁被撬开——航的底片，一张不剩。",
+        "傍晚，璃在祭典的人潮里松开了我的手。",
+        "然后，她不见了。"
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "black"
+        },
+        {
+          "op": "clearFlag",
+          "key": "s00_night"
+        },
+        {
+          "op": "flag",
+          "key": "s00_festival"
+        },
+        {
+          "op": "time",
+          "text": "14 22:50"
+        },
+        {
+          "op": "location",
+          "text": "祭典广场"
+        },
+        {
+          "op": "travel",
+          "key": "festival",
+          "text": "plaza"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_05_ARRIVE"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_ARRIVE",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "22:50，祭典广场。",
+        "灯笼一盏接一盏地亮着，璃不在任何一盏灯下。",
+        "（找找她最后待过的地方。）"
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "off"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_RURI_CAMERA",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "舞台边的石阶上，躺着一台旧相机。",
+        "璃的。镜头盖还开着。",
+        "（按 3 装备旧相机。走上参道石阶，对着灯塔的方向按下快门〔Q〕。）"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "捡起相机",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_LIGHTHOUSE",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "快门落下的一瞬间——",
+        "灯塔方向升起一道蓝色的光柱。",
+        "全岛的广播同时响了。是三十年前的录音。"
+      ],
+      "effects": [
+        {
+          "op": "screenFlash",
+          "text": "blue",
+          "value": 900
+        },
+        {
+          "op": "cg",
+          "key": "cg_02_tide_bell_reset",
+          "text": "blue"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S00_05_BROADCAST"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_BROADCAST",
+      "speaker": "广播里的男声",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "观测站记录。保存程序将于第七次潮响后执行。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "璃！你在哪？",
+          "nextNode": "S00_05_ECHO_RURI"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_ECHO_RURI",
+      "speaker": "回声璃",
+      "characterId": "echo_ruri",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "（声音从相机里传出）别找我。",
+        "三年不见，你还是只会一个人往前跑……",
+        "下一次，先去照相馆暗房，好吗？"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "三年？下一次？",
+          "nextNode": "S00_05_MASAGO"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_MASAGO",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "孩子，闭上眼。",
+        "这次也一样，不是死，是岛在喘气。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "这次“也”？",
+          "nextNode": "S00_05_RESET"
+        }
+      ]
+    },
+    {
+      "id": "S00_05_RESET",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "蓝光吞没了会场。",
+        "不是灾难。所有声音被海浪一点点抹平。",
+        "……黑暗里，传来客船靠岸的汽笛。"
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "送潮夜：璃的旧相机里传出她的声音——“下一次，先去照相馆暗房”。真砂说：这次也一样。"
+        },
+        {
+          "op": "time",
+          "text": "14 23:17"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NPC_MASAGO_FEST",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "璃？……我没看见，孩子。",
+        "钟快响了。站到灯下面去。"
+      ]
+    },
+    {
+      "id": "NIGHT_GO_REEF_SECRET",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "这边。退潮的时候，礁石会露出一条路。",
+        "我哥以前就是从这里绕过封锁线的……你那时候还说我胆子小。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "CAVE_GATE_PLAN"
         }
       ]
     }

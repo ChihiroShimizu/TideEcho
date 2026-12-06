@@ -21,11 +21,19 @@ namespace TideEcho
         private ToolUseSystem _toolUse;
 
         public Direction4 Facing => _facing;
+
+        public static PlayerController2D Instance { get; private set; }
+        /// <summary>本帧是否在移动 / 跑动（潜行的脚步声用）。</summary>
+        public bool IsMoving => _moveInput.sqrMagnitude > 0.01f && !IsInputLocked();
+        public bool IsRunning => IsMoving && Input.GetKey(KeyCode.LeftShift);
+        /// <summary>外部减速（例如摸黑走礁石滩）。1 = 正常。</summary>
+        [HideInInspector] public float speedMultiplier = 1f;
         private float _actionUntil;
         private float _inputLockedUntil;
 
         private void Awake()
         {
+            Instance = this;
             _rb = GetComponent<Rigidbody2D>();
             if (characterAnimator == null) characterAnimator = GetComponent<CompositeCharacterAnimator>();
             if (toolController == null) toolController = GetComponent<PlayerToolController>();
@@ -50,6 +58,7 @@ namespace TideEcho
 
             float speed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
             if (Time.time < _actionUntil) speed *= actionMoveMultiplier;
+            speed *= speedMultiplier;
             _rb.velocity = _moveInput.normalized * speed;
         }
 

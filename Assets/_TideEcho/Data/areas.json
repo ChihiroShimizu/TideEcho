@@ -178,8 +178,23 @@
             560,
             930
           ]
+        },
+        {
+          "dialogueNodeId": "S00_01_CREW",
+          "px": [
+            540,
+            1300
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_01_BANNER",
+          "px": [
+            600,
+            240
+          ]
         }
-      ]
+      ],
+      "nightDarkness": 1.0
     },
     {
       "id": "shop",
@@ -234,6 +249,17 @@
           ],
           "targetArea": "harbor",
           "targetSpawn": "north"
+        },
+        {
+          "id": "to_inn",
+          "rect": [
+            1068,
+            640,
+            1086,
+            800
+          ],
+          "targetArea": "inn",
+          "targetSpawn": "door"
         }
       ],
       "npcs": [
@@ -337,7 +363,192 @@
             760
           ]
         }
-      ]
+      ],
+      "nightDarkness": 1.0
+    },
+    {
+      "id": "inn",
+      "displayName": "潮灯屋",
+      "mapSprite": "Assets/_TideEcho/Art/Maps/06_clinic_interior_map.png",
+      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/inn_walkable.png",
+      "pixelsPerUnit": 100,
+      "cellPixels": 8,
+      "origin": [
+        200,
+        0
+      ],
+      "cameraSize": 3.0,
+      "spawns": [
+        {
+          "id": "door",
+          "px": [
+            545,
+            1170
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "to_shop",
+          "rect": [
+            470,
+            1285,
+            620,
+            1300
+          ],
+          "targetArea": "shop",
+          "targetSpawn": "road_right"
+        }
+      ],
+      "npcs": [
+        {
+          "spawnId": "masago_inn",
+          "characterId": "masago_mido",
+          "px": [
+            470,
+            760
+          ]
+        },
+        {
+          "spawnId": "nagi_inn",
+          "characterId": "nagi_shiraishi",
+          "px": [
+            600,
+            430
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "dialogueNodeId": "S00_03_FISHERMAN",
+          "px": [
+            650,
+            480
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_03_PHOTO_FRAME",
+          "px": [
+            250,
+            880
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_03_GUESTROOM",
+          "px": [
+            790,
+            1130
+          ]
+        }
+      ],
+      "nightDarkness": 0.35
+    },
+    {
+      "id": "west_night",
+      "displayName": "西岸防波堤",
+      "mapSprite": "Assets/_TideEcho/Art/Maps/03_harbor_night_map.png",
+      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/west_night_walkable.png",
+      "pixelsPerUnit": 40,
+      "cellPixels": 8,
+      "origin": [
+        300,
+        0
+      ],
+      "cameraSize": 6.0,
+      "spawns": [
+        {
+          "id": "entrance",
+          "px": [
+            512,
+            1310
+          ]
+        },
+        {
+          "id": "goal",
+          "px": [
+            238,
+            700
+          ]
+        }
+      ],
+      "exits": [],
+      "npcs": [
+        {
+          "spawnId": "ruri_west",
+          "characterId": "ruri_nanase",
+          "px": [
+            238,
+            680
+          ]
+        },
+        {
+          "spawnId": "wataru_west",
+          "characterId": "wataru_nanase",
+          "px": [
+            238,
+            585
+          ]
+        }
+      ],
+      "interactions": [],
+      "nightDarkness": 0.6
+    },
+    {
+      "id": "festival",
+      "displayName": "送潮夜·祭典广场",
+      "mapSprite": "Assets/_TideEcho/Art/Maps/10_festival_shrine_plaza_map.png",
+      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/festival_walkable.png",
+      "pixelsPerUnit": 45,
+      "cellPixels": 8,
+      "origin": [
+        400,
+        0
+      ],
+      "cameraSize": 5.0,
+      "spawns": [
+        {
+          "id": "entrance",
+          "px": [
+            545,
+            1320
+          ]
+        },
+        {
+          "id": "plaza",
+          "px": [
+            545,
+            960
+          ]
+        }
+      ],
+      "exits": [],
+      "npcs": [
+        {
+          "spawnId": "masago_fest",
+          "characterId": "masago_mido",
+          "px": [
+            700,
+            560
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "dialogueNodeId": "S00_05_RURI_CAMERA",
+          "px": [
+            380,
+            830
+          ]
+        },
+        {
+          "dialogueNodeId": "S00_05_LIGHTHOUSE",
+          "px": [
+            545,
+            300
+          ]
+        }
+      ],
+      "nightDarkness": 0.25
     }
   ]
 }

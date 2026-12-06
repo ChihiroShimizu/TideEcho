@@ -21,6 +21,11 @@ namespace TideEcho
         public ToolType requiredTool = ToolType.None;
         [Tooltip("只有被手电筒照到时才显形。")]
         public bool hiddenUntilLit;
+        [Tooltip("站在旁边不动多少秒后自动触发 gazeNodeId（0 = 没有凝视效果）。")]
+        public float gazeSeconds;
+        public string gazeNodeId;
+        [Tooltip("凝视生效的条件（例如先调查过）。触发一次后记旗标 gazed_<节点>。")]
+        public DialogueCondition[] gazeWhen;
     }
 
     [CreateAssetMenu(menuName = "Tide Echo/Interaction Spawn Database", fileName = "InteractionSpawnDatabase")]

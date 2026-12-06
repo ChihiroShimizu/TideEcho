@@ -93,6 +93,17 @@
   → 白光盖住、恢复快照 → 倒带时钟、时间滚回回溯点 → 淡出。浸透时潮线越过脚面、画面变暗。两个视图都是 `Tide Echo/Setup/Setup Screen Effects UI` 生成的场景 UI，海岸贴图在 `Art/UI/rewind_shore/`。
 - 台词 token：`{time}`、`{checkpoint}`（本周目最后到达的回溯点）、`{tide}`（潮位）、`{loop}`。
 
+## 序章用到的系统
+
+- **潜行**（`Scripts/Stealth/`）：`StealthDirector`（场景里一个，结构工具生成）读 `Resources/Story/stealth_west.json`。坐标全部是地图像素坐标，由 `MapArea.PixelToWorld` 换算。
+  本周目旗标 `activeFlag` 为真且玩家在 `areaId` 区域时生效：巡查（复用 NPC prefab，去掉交互，复制玩家的手电光锥当视野）沿 `guardPath` 巡逻；
+  视野锥 / 跑步声 / 渔船甲板声 / 礁石滩打滑声让怀疑值上升（头顶 ? / !），满了 = 被抓 → 播放该路线的 `caughtNodeId` → 赶回 `startSpawn`，路线旗标 `stealth_blocked_<id>` + 黄黑封锁线（带碰撞）；全部封锁后再被抓 → `forcedNodeId`。走到 `goal` → `goalNodeId`。
+- **手电电量**：`ToolUseSystem.Battery`（开着耗、关掉恢复，耗尽自动关），HUD 上 `FlashlightBatteryView`（持有手电时显示）。对话效果 `refillBattery`。
+- **凝视**：调查点定义里 `gazeSeconds / gazeNodeId / gazeWhen` → 运行时加 `GazeTrigger`：站在旁边不动、无对话持续 N 秒触发一次（旗标 `gazed_<节点>`）。
+- **CG / 闪回**：`CgView`（对话框下面一层），对话效果 `{"op":"cg","key":"cg_05_tide_mother_core","text":"blue"}`；`key` 为 `black` 是黑幕、`off` 关闭。回溯和新游戏时自动清掉。对话效果 `screenFlash`（text=white/blue/red/black，value=毫秒）。
+- **区域夜色**：`areas.json` 的 `nightDarkness`（0–1）乘到夜色遮罩上：本身画成夜景的地图（西岸夜 0.6、祭典 0.25）和室内（潮灯屋 0.35）调低。
+- 区域搭建菜单不再在对话框里放完整报告：macOS 原生对话框遇到很长的中文文本会让编辑器崩溃（NSInvalidArgumentException），报告只打到 Console。
+
 ## 调试菜单（Play 模式）
 
-`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、模拟危机失败、潮位设到浸透前一格 / 清零、调回溯代价与浸透线（直接改 RewindSettings 资源）、跳到约定夜晚、强制关闭对话、到达下一个回溯点、打印回溯点 / 线索 / 快照与“失败会回到哪”、打印状态（含工具目标点的位置 / 照亮状态）。
+`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、模拟危机失败、潮位设到浸透前一格 / 清零、调回溯代价与浸透线（直接改 RewindSettings 资源）、跳到约定夜晚、强制关闭对话、到达下一个回溯点、打印回溯点 / 线索 / 快照与“失败会回到哪”；序章跳转（潮灯屋、西岸潜行、送潮夜）与潜行状态、打印状态（含工具目标点的位置 / 照亮状态）。

@@ -371,8 +371,8 @@ bool soaked = plan.tideCost > 0 && tideAfter >= tideMax;
 string missing = target != null && plan.tideCost > 0 && plan.targetIndex == firstIncomplete ? target.MissingClueText() : "";
 
             if (view != null) yield return view.PlayOut(now);
-
-            if (shore != null)
+            CgView.Instance?.HideImmediate();
+if (shore != null)
             {
                 shore.Prepare(tideBefore, tideMax);
                 if (view != null) yield return view.RevealUnderlay();

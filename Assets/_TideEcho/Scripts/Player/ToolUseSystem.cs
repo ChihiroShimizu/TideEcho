@@ -27,7 +27,34 @@ namespace TideEcho
         public float cameraShutterDelay = 0.14f;
         public float meleeHitDelay = 0.16f;
 
+        [Header("手电电量（0–1）")]
+        [Tooltip("打开时每秒消耗。默认约 75 秒耗尽。")]
+        public float batteryDrainPerSecond = 1f / 75f;
+        [Tooltip("关闭时每秒恢复（不会卡死，只是要等）。")]
+        public float batteryRechargePerSecond = 1f / 60f;
+
         public bool FlashlightOn { get; private set; }
+        public float Battery { get; private set; } = 1f;
+
+        private void Update()
+        {
+            float before = Battery;
+            if (FlashlightOn)
+            {
+                Battery = Mathf.Max(0f, Battery - batteryDrainPerSecond * Time.deltaTime);
+                if (Battery <= 0f)
+                {
+                    SetFlashlight(false);
+                    GameEvents.Toast("手电没电了……关掉一会儿会慢慢恢复");
+                }
+            }
+            else
+            {
+                Battery = Mathf.Min(1f, Battery + batteryRechargePerSecond * Time.deltaTime);
+            }
+        }
+
+        public void RefillBattery() => Battery = 1f;
 
         private PlayerController2D _player;
         private PlayerToolController _tools;
@@ -83,6 +110,11 @@ namespace TideEcho
                     StartCoroutine(MeleeSwing(facing));
                     return 0.4f;
                 case ToolType.Flashlight:
+                    if (!FlashlightOn && Battery < 0.05f)
+                    {
+                        GameEvents.Toast("电量不够，等一会儿");
+                        return 0.1f;
+                    }
                     SetFlashlight(!FlashlightOn);
                     _animator?.PlayActionOnce("flashlight", facing, 0.3f);
                     GameEvents.Toast(FlashlightOn ? "打开手电筒" : "关闭手电筒");

@@ -101,6 +101,7 @@ namespace TideEcho
         public void StartNewGame()
         {
             if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
+            CgView.Instance?.HideImmediate();
             State = new GameState();
             Inventory?.ResetForNewLoop();
             Notebook?.Restore(null);

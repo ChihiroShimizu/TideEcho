@@ -35,7 +35,7 @@
       "need": 1,
       "clues": [
         {
-          "label": "说服莲司的证据（照片晾架的连拍 / 1996 年的胶卷）或巡逻告示",
+          "label": "说服莲司的证据（照片晾架的连拍 / 1996 年的胶卷）、巡逻告示，或者璃的礁石小路",
           "conditions": [],
           "anyOf": [
             {
@@ -51,6 +51,11 @@
             {
               "key": "patrol_notice",
               "op": "item",
+              "value": 0
+            },
+            {
+              "key": "s00_believed",
+              "op": "flag",
               "value": 0
             }
           ]

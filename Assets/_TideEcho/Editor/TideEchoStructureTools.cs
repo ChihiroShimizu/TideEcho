@@ -33,6 +33,7 @@ namespace TideEcho.EditorTools
             log.AppendLine(SetupPlayerTools());
             log.AppendLine(SetupWorldEffects());
             log.AppendLine(SetupScreenEffectsUi());
+            log.AppendLine(SetupPrologueSystems());
             SaveOpenScene();
             AssetDatabase.SaveAssets();
             Debug.Log(log.ToString());
@@ -429,6 +430,84 @@ namespace TideEcho.EditorTools
 
             EditorUtility.SetDirty(canvas.gameObject);
             return "屏幕特效：全屏闪光、回溯演出、回溯海岸";
+        }
+
+        // ------------------------------------------------------------------
+        // 序章用到的系统：潜行导演、CG / 闪回画面、手电电量 HUD
+        // ------------------------------------------------------------------
+        [MenuItem("Tide Echo/Setup/Setup Prologue Systems")]
+        public static string SetupPrologueSystems()
+        {
+            var notes = new System.Collections.Generic.List<string>();
+
+            if (Object.FindObjectOfType<StealthDirector>(true) == null)
+            {
+                var go = new GameObject("StealthDirector");
+                Undo.RegisterCreatedObjectUndo(go, "Stealth director");
+                go.AddComponent<StealthDirector>();
+                notes.Add("潜行导演");
+            }
+
+            var hud = Object.FindObjectOfType<HUDController>(true);
+            Font font = hud != null && hud.loopText != null ? hud.loopText.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+            // CG：放在对话框同一个 Canvas 里、对话框之前（被对话框盖住）。
+            var cg = Object.FindObjectOfType<CgView>(true);
+            var dialogue = Object.FindObjectOfType<ReusableDialogueView>(true);
+            if (cg == null && dialogue != null)
+            {
+                var parent = dialogue.transform.parent != null ? dialogue.transform.parent : dialogue.transform;
+                var rect = CreateUi("CgView", parent);
+                Stretch(rect);
+                cg = rect.gameObject.AddComponent<CgView>();
+                cg.group = rect.gameObject.AddComponent<CanvasGroup>();
+                cg.group.blocksRaycasts = false;
+                cg.image = AddImage("Image", rect, null, Vector2.zero, true);
+                cg.image.preserveAspect = false;
+                cg.image.color = Color.white;
+                cg.image.gameObject.SetActive(false);
+                rect.SetSiblingIndex(dialogue.transform.parent != null ? dialogue.transform.GetSiblingIndex() : 0);
+                notes.Add("CG 画面");
+            }
+            if (cg != null)
+            {
+                var list = new System.Collections.Generic.List<Sprite>();
+                foreach (var f in Directory.GetFiles(Root + "/Art/CG", "*.png"))
+                {
+                    ConfigureSpriteAt(f.Replace('\\', '/'), 100f);
+                    var s = AssetDatabase.LoadAssetAtPath<Sprite>(f.Replace('\\', '/'));
+                    if (s != null) list.Add(s);
+                }
+                cg.library = list.ToArray();
+                EditorUtility.SetDirty(cg);
+            }
+
+            // 手电电量：HUD 左上信息栏下面。
+            if (Object.FindObjectOfType<FlashlightBatteryView>(true) == null && hud != null && hud.loopText != null)
+            {
+                var canvas = hud.loopText.canvas.rootCanvas;
+                var host = CreateUi("FlashlightBattery", canvas.transform);
+                host.anchorMin = host.anchorMax = host.pivot = new Vector2(0f, 1f);
+                host.anchoredPosition = new Vector2(24f, -300f);
+                host.sizeDelta = new Vector2(120f, 58f);
+                var view = host.gameObject.AddComponent<FlashlightBatteryView>();
+                var content = CreateUi("Content", host);
+                Stretch(content);
+                view.root = content.gameObject;
+                string battery = Root + "/Art/UI/battery_power_ui/battery_power_ui_01.png";
+                ConfigureSpriteAt(battery, 100f);
+                view.frame = AddImage("Frame", content, AssetDatabase.LoadAssetAtPath<Sprite>(battery), Vector2.zero, true);
+                view.frame.preserveAspect = false;
+                view.frame.color = Color.white;
+                var empty = AddImage("Empty", content, null, Vector2.zero, true);
+                empty.color = new Color(0.02f, 0.04f, 0.08f, 0.82f);
+                view.emptyMask = empty.rectTransform;
+                content.gameObject.SetActive(false);
+                notes.Add("手电电量 HUD");
+            }
+
+            if (hud != null) EditorUtility.SetDirty(hud.gameObject);
+            return "序章系统：" + (notes.Count > 0 ? string.Join("、", notes) : "已存在");
         }
 
         private static RectTransform CreateUi(string name, Transform parent)
