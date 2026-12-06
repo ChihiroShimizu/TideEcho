@@ -14,7 +14,7 @@ namespace TideEcho
         public const string SealProgress = "sealProgress";  // 封存进度 0–7
         public const string TideMark = "tideMark";          // 潮痕值 0–10
         public const string ConcealCount = "concealCount";  // 隐瞒计数
-        public const string Breakpoint = "breakpoint";      // 回溯断点（绝对分钟 = 日×1440 + 当天分钟），每次回溯后移
+public const string Breakpoint = "breakpoint";      // 回溯断点 = 存档点序号（checkpoints.json 里的顺序），每次回溯按 RewindSettings 后移
 
         // ---- 本周目整数（回溯时清零）----
         public const string RuriTrust = "ruriTrust";
@@ -116,6 +116,29 @@ namespace TideEcho
         public List<string> anchoredItemIds = new List<string>();
         public List<string> sealPointsReached = new List<string>();
         public List<string> endingsSeen = new List<string>();
+        /// <summary>每个存档点最近一次到达时的快照（跨周目保留，存档一起写入）。</summary>
+        public List<CheckpointSnapshot> checkpoints = new List<CheckpointSnapshot>();
+
+        public CheckpointSnapshot FindCheckpoint(string id)
+        {
+            for (int i = 0; i < checkpoints.Count; i++)
+                if (checkpoints[i] != null && checkpoints[i].id == id) return checkpoints[i];
+            return null;
+        }
+
+        public void StoreCheckpoint(CheckpointSnapshot snapshot)
+        {
+            if (snapshot == null || string.IsNullOrEmpty(snapshot.id)) return;
+            for (int i = 0; i < checkpoints.Count; i++)
+            {
+                if (checkpoints[i] != null && checkpoints[i].id == snapshot.id)
+                {
+                    checkpoints[i] = snapshot;
+                    return;
+                }
+            }
+            checkpoints.Add(snapshot);
+        }
     }
 
     /// <summary>每个周目重置：时间、地点、信任、本周目旗标。</summary>
@@ -206,25 +229,40 @@ namespace TideEcho
         /// <summary>当前游戏时间（绝对分钟）。</summary>
         public int NowAbsolute => ToAbsolute(loop.day, loop.minuteOfDay);
 
-        /// <summary>回溯断点：回溯后回到的时间点。未设置时为 8/12 16:20。</summary>
-        public int BreakpointAbsolute
+        // ---------------- 存档点 / 回溯断点 ----------------
+        public const string CheckpointFlagPrefix = "cp:";
+
+        /// <summary>回溯断点：存档点序号。回溯不会早于它；它超过本周目到达的最后一个存档点时 = 追上了现在。</summary>
+        public int BreakpointIndex => Math.Max(0, persistent.GetInt(StoryKeys.Breakpoint));
+
+        public string BreakpointLabel => CheckpointCatalog.Describe(BreakpointIndex);
+
+        /// <summary>本周目是否到达过某个存档点（本周目旗标，回溯到更早的存档点后自然失效）。</summary>
+        public bool HasReachedCheckpoint(string id) => loop.HasFlag(CheckpointFlagPrefix + id);
+
+        /// <summary>本周目到达的最后一个存档点序号。起点（序号 0）永远算已到达。</summary>
+        public int LatestReachedCheckpointIndex
         {
             get
             {
-                int v = persistent.GetInt(StoryKeys.Breakpoint);
-                return v > 0 ? v : ToAbsolute(LoopState.StartDay, LoopState.StartMinute);
+                var list = CheckpointCatalog.All;
+                for (int i = list.Count - 1; i > 0; i--)
+                    if (HasReachedCheckpoint(list[i].id)) return i;
+                return 0;
             }
         }
 
-        public string BreakpointLabel => FormatAbsolute(BreakpointAbsolute);
-
-        /// <summary>新周目：清空本周目状态，时间回到当前回溯断点。</summary>
+        /// <summary>新周目：清空本周目状态，回到 8/12 16:20（起点存档点）。</summary>
         public void ResetLoop()
         {
             loop = new LoopState();
-            int bp = BreakpointAbsolute;
-            loop.day = bp / 1440;
-            loop.minuteOfDay = bp % 1440;
+            GameEvents.RaiseStateChanged();
+        }
+
+        /// <summary>回到某个存档点：本周目状态换成快照里的副本（快照本身不被修改）。</summary>
+        public void RestoreLoop(LoopState snapshot)
+        {
+            loop = snapshot != null ? UnityEngine.JsonUtility.FromJson<LoopState>(UnityEngine.JsonUtility.ToJson(snapshot)) : new LoopState();
             GameEvents.RaiseStateChanged();
         }
 

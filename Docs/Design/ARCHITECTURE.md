@@ -73,14 +73,24 @@
   `UI/ScreenFlash`、`World/NightLighting`（夜色遮罩，Visible Outside Mask）、玩家子物体 `FlashlightCone`（SpriteRenderer + SpriteMask）。
 - 特效贴图在 `Art/VFX/Processed/`：由原始 VFX 图离线处理（亮度转透明、裁掉拼图边缘），光锥和白图也是离线烘焙的，运行时不生成贴图。
 
-## 回溯断点与回溯演出
+## 存档点、回溯断点与回溯演出
 
-- **断点**：回溯回到的时间点，初始 8/12 16:20，每次回溯后移 `TimeLoopManager.breakpointStepMinutes`（默认 60 分钟），跨周目保存。
-- **失败**：回溯发生时，若后移后的断点 ≥ 当前时间（断点追上了现在），无法回溯 → 红色演出 + `BAD_END_BREAKPOINT` → 重新开始新游戏。
-- HUD 第一行显示断点；台词可用 `{time}`、`{breakpoint}`、`{loop}`；时间效果 `"today 22:30"` 表示“今天（若已过则明天）的 22:30”，断点后移后不会让时间倒流。
-- **演出**（`UI/RewindTransitionView`，独立 Canvas，平时隐藏）：震屏 + 深蓝侵入 + 时间裂隙放大 → 白闪（此时重置世界）→
-  倒带符号脉动、潮流逆旋、时间从“现在”滚回断点 → 淡出进入新周目。演出期间锁定输入、背包与存档。
+- **存档点**（`Resources/Story/checkpoints.json`，顺序 = 剧情时间顺序 = 序号）：
+  `dock_arrival`（码头·抵岛，周目起点，无需快照）→ `photo_shop`（照相馆 S00_02 / S01_02）→ `darkroom`（暗房 S00_05 / S01_02 的选择）→ `night_deck`（与璃约定后到旧甲板）。
+  对话效果 `{"op":"checkpoint","key":"photo_shop"}` 标记到达；**快照在对话结束、传送完成后的下一帧才拍**，所以同一节点里的 time / travel / item 都会包含在内。
+- **快照**（`CheckpointSnapshot`）：本周目状态副本、背包、区域与坐标，存在 `PersistentState.checkpoints`（跨周目、随存档写盘）；同一存档点再次到达会覆盖。
+  “本周目到达过哪些存档点”是本周目旗标 `cp:<id>`，回到早先的存档点后自然只剩当时已到达的那些。
+- **回溯断点** = 存档点序号（持久变量 `breakpoint`）。回溯永远不早于断点。
+- **可调规则**：`IRewindRule.Plan(RewindContext) → RewindPlan`。默认实现 `RewindSettings`（`Resources/Story/RewindSettings.asset`）：
+  - `stepsBack`：每次退回几个存档点（从本周目最后到达的算起，最少到断点）；0 = 直接退到断点。
+  - `breakpointAdvance`：每次回溯后断点后移几个存档点；0 = 断点不动。
+  - `failWhenCaught`：关掉后被追上时改为回到最后到达的存档点（简单模式 / 调试）。
+  需要完全不同的规则时实现 `IRewindRule` 赋给 `TimeLoopManager.Rule`，回溯流程不用改。
+- **失败**：断点 > 本周目最后到达的存档点（断点追上了现在）→ 红色演出 + `BAD_END_BREAKPOINT` → 重新开始新游戏。
+- 回到起点播放 `S01_00_LOOP_START`；回到其他存档点播放该存档点的 `rewindNodeId`，默认 `REWIND_TO_CHECKPOINT`。
+  台词 token：`{time}`、`{checkpoint}`（本周目最后到达的存档点）、`{breakpoint}`、`{loop}`。
+- 回溯演出（`RewindTransitionView`，独立 Canvas）：潮流裂隙 + 白闪 → 倒带时钟脉动、时间从“现在”滚回存档点时间、标题“第 N 周目 · 回到 <存档点>” → 淡出。演出期间锁定输入、背包与存档。
 
 ## 调试菜单（Play 模式）
 
-`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、让断点追上、跳到约定夜晚、打印状态（含工具目标点的位置 / 照亮状态）。
+`Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、让断点追上、跳到约定夜晚、强制关闭对话、到达下一个存档点、调 stepsBack / breakpointAdvance（直接改 RewindSettings 资源）、打印存档点与快照、打印状态（含工具目标点的位置 / 照亮状态）。

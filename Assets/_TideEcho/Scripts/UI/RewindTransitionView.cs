@@ -84,10 +84,10 @@ namespace TideEcho
             SetAlpha(flash, Color.white, 1f);
         }
 
-        public IEnumerator PlayIn(int fromAbsolute, int toAbsolute, int loopIndex)
+        public IEnumerator PlayIn(int fromAbsolute, int toAbsolute, string caption)
         {
             yield return Reveal(DeepBlue, 1f);
-            SetText(captionText, "第 " + loopIndex + " 周目 · 回到 " + GameState.FormatAbsolute(toAbsolute), 1f);
+            SetText(captionText, caption, 1f);
 
             // 时钟逆时针越转越快，时间从“现在”滚回断点。
             float angle = 0f;
@@ -108,10 +108,10 @@ namespace TideEcho
             yield return FadeOut();
         }
 
-        public IEnumerator PlayCaught(int nowAbsolute, int breakpointAbsolute)
+        public IEnumerator PlayCaught(string detail)
         {
             yield return Reveal(CaughtRed, 0.92f);
-            SetText(timeText, "断点 " + GameState.FormatAbsolute(breakpointAbsolute) + "  ≥  现在 " + GameState.FormatAbsolute(nowAbsolute), 1f);
+            SetText(timeText, detail, 1f);
             SetText(captionText, "回溯断点追上了现在。潮钟不会再给下一次。", 1f);
             if (clock != null) clock.color = new Color(1f, 0.55f, 0.55f, 0.85f);
 

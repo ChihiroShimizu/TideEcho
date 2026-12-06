@@ -125,6 +125,9 @@ namespace TideEcho
                 case "travel":
                     if (AreaManager.Instance != null) AreaManager.Instance.RequestTravel(e.key, e.text);
                     break;
+                case "checkpoint":
+                    game.TimeLoop?.MarkCheckpoint(e.key);
+                    break;
                 case "rewind":
                     game.TimeLoop?.TriggerRewind(e.text, ParseCause(e.key));
                     break;

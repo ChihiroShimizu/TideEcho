@@ -29,6 +29,7 @@ namespace TideEcho.EditorTools
             "WATARU_ECHO",
             "S00_BELL",
             "S01_00_LOOP_START",
+            "REWIND_TO_CHECKPOINT",
             "REWIND_TEST"
         };
 

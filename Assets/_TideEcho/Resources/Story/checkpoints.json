@@ -1,0 +1,8 @@
+{
+  "checkpoints": [
+    { "id": "dock_arrival", "label": "码头·抵岛", "rewindNodeId": "S01_00_LOOP_START" },
+    { "id": "photo_shop",   "label": "七濑照相馆", "rewindNodeId": "" },
+    { "id": "darkroom",     "label": "照相馆暗房", "rewindNodeId": "" },
+    { "id": "night_deck",   "label": "西侧旧甲板·夜", "rewindNodeId": "" }
+  ]
+}

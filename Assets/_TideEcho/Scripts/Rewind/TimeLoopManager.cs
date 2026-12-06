@@ -12,10 +12,12 @@ namespace TideEcho
     }
 
     /// <summary>
-    /// 循环规则（剧本 v2）：
-    /// - 回溯回到“回溯断点”（初始 8 月 12 日 16:20）的码头；周目数 +1；本周目变量重置。
-    /// - 每次回溯断点后移 breakpointStepMinutes；如果后移后的断点追上了回溯发生时的时间，
-    ///   就无法再回溯：判定最终失败（BAD_END_BREAKPOINT），之后重新开始新游戏。
+    /// 循环规则（剧本 v2 + 存档点）：
+    /// - 剧情里有几个固定的存档点（Resources/Story/checkpoints.json，剧情效果 checkpoint 标记到达）。
+    ///   到达时拍一张世界快照（本周目状态、背包、位置），跨周目保留。
+    /// - 回溯回到某个存档点；回到哪个、断点每次挪多少由 IRewindRule 决定（默认 RewindSettings，可调）。
+    /// - 回溯断点 = 存档点序号。断点越过了本周目到达的最后一个存档点 = 追上了现在：
+    ///   最终失败（BAD_END_BREAKPOINT），之后重新开始新游戏。周目数 +1。
     /// - 只有锚定过的锚点物跨周目保留；回溯笔记保留。
     /// - 潮痕不再每次回溯 +1，只在坏结局回溯时 +1；满 10 进入 BAD END E。
     /// - 封存进度只由剧情点（seal 效果）推进，最多 6/7；6/7 后的第七响 = 7/7 永久封存（BAD END C）。
@@ -52,11 +54,40 @@ namespace TideEcho
         private bool _permanentlySealed;
         private bool _tideOverflowTriggered;
 
-        [Header("回溯断点")]
-        [Tooltip("每次回溯后，断点往后推移的分钟数。")]
-        [Min(0)] public int breakpointStepMinutes = 60;
+        [Header("存档点 / 回溯断点")]
+        [Tooltip("回溯规则参数（退回几个存档点、断点每次后移几个）。空 = 读 Resources/Story/RewindSettings。")]
+        public RewindSettings rewindSettings;
         [Tooltip("断点追上现在时播放的结局节点。")]
         public string breakpointCaughtNodeId = "BAD_END_BREAKPOINT";
+        [Tooltip("回到非起点存档点后播放的节点（存档点没有单独指定 rewindNodeId 时）。")]
+        public string checkpointRewindNodeId = "REWIND_TO_CHECKPOINT";
+
+        private IRewindRule _rule;
+        private string _pendingCheckpointId;
+
+        /// <summary>回溯规则。默认用 rewindSettings；运行时可以换成任何 IRewindRule 实现。</summary>
+        public IRewindRule Rule
+        {
+            get
+            {
+                if (_rule == null)
+                {
+                    if (rewindSettings == null) rewindSettings = RewindSettings.LoadDefault();
+                    _rule = rewindSettings;
+                }
+                return _rule;
+            }
+            set => _rule = value;
+        }
+
+        public RewindSettings Settings
+        {
+            get
+            {
+                if (rewindSettings == null) rewindSettings = RewindSettings.LoadDefault();
+                return rewindSettings;
+            }
+        }
 
         /// <summary>回溯演出进行中（锁定玩家输入、背包、存档）。</summary>
         public static bool IsRewinding { get; private set; }
@@ -78,6 +109,7 @@ namespace TideEcho
             _pendingNodeId = null;
             _minuteAccumulator = 0f;
             _gameOver = false;
+            _pendingCheckpointId = null;
         }
 
         private void Update()
@@ -96,6 +128,13 @@ namespace TideEcho
             }
 
             if (dialogueActive || IsRewinding) return;
+
+            if (_pendingCheckpointId != null && !AreaManagerBusy)
+            {
+                string id = _pendingCheckpointId;
+                _pendingCheckpointId = null;
+                CaptureCheckpoint(id);
+            }
 
             if (_gameOver)
             {
@@ -121,6 +160,55 @@ namespace TideEcho
         }
 
         private TideEchoGame Game => TideEchoGame.Instance;
+
+        private static bool AreaManagerBusy =>
+            AreaManager.IsTransitioning || (AreaManager.Instance != null && AreaManager.Instance.HasPendingTravel);
+
+        // ---------------- 存档点 ----------------
+
+        /// <summary>
+        /// 剧情效果 checkpoint：立即记为本周目已到达；快照等对话结束、传送完成后再拍，
+        /// 这样同一节点里的 time / travel / item 效果都会包含在快照里。
+        /// </summary>
+        public void MarkCheckpoint(string id)
+        {
+            var game = Game;
+            int index = CheckpointCatalog.IndexOf(id);
+            if (game == null || index < 0)
+            {
+                Debug.LogWarning("[Tide Echo] 未定义的存档点：" + id);
+                return;
+            }
+            if (index == 0) return; // 起点不需要快照
+
+            bool first = !game.State.HasReachedCheckpoint(id);
+            game.State.SetFlag(GameState.CheckpointFlagPrefix + id, true);
+            _pendingCheckpointId = id;
+            if (first) GameEvents.Toast("存档点：" + CheckpointCatalog.Get(index).label);
+        }
+
+        private void CaptureCheckpoint(string id)
+        {
+            var game = Game;
+            if (game == null) return;
+            var snapshot = new CheckpointSnapshot
+            {
+                id = id,
+                capturedInLoop = game.State.loopIndex,
+                loop = JsonUtility.FromJson<LoopState>(JsonUtility.ToJson(game.State.loop)),
+                itemIds = game.Inventory != null ? game.Inventory.Snapshot() : new System.Collections.Generic.List<string>()
+            };
+            var p = player != null ? player : (PlayerToolController.Instance != null ? PlayerToolController.Instance.transform : null);
+            if (p != null)
+            {
+                snapshot.hasPosition = true;
+                snapshot.x = p.position.x;
+                snapshot.y = p.position.y;
+                snapshot.areaId = AreaManager.Instance != null && AreaManager.Instance.CurrentArea != null
+                    ? AreaManager.Instance.CurrentArea.areaId : "";
+            }
+            game.State.persistent.StoreCheckpoint(snapshot);
+        }
 
         // ---------------- 时间 ----------------
 
@@ -234,28 +322,38 @@ namespace TideEcho
             var state = game.State;
             var view = RewindTransitionView.Instance;
 
+            _pendingCheckpointId = null; // 回溯前没来得及拍的快照作废
             int now = state.NowAbsolute;
-            int nextBreakpoint = state.BreakpointAbsolute + breakpointStepMinutes;
-            bool caught = nextBreakpoint >= now;
+            var plan = Rule.Plan(new RewindContext
+            {
+                breakpointIndex = state.BreakpointIndex,
+                latestReachedIndex = state.LatestReachedCheckpointIndex,
+                checkpointCount = CheckpointCatalog.Count,
+                cause = cause
+            });
 
             if (view != null) yield return view.PlayOut(now);
 
-            if (caught)
+            if (plan.caught)
             {
-                game.Notebook?.AddEntry("回溯断点（" + GameState.FormatAbsolute(nextBreakpoint) + "）追上了现在（"
-                    + GameState.FormatAbsolute(now) + "）。没有下一次了。");
-                if (view != null) yield return view.PlayCaught(now, nextBreakpoint);
-                state.SetInt(StoryKeys.Breakpoint, nextBreakpoint); // 结局台词里的 {breakpoint} 显示追上的那个断点
+                string bpLabel = CheckpointCatalog.Describe(state.BreakpointIndex);
+                game.Notebook?.AddEntry("回溯断点（" + bpLabel + "）追上了现在（" + GameState.FormatAbsolute(now) + "）。没有下一次了。");
+                if (view != null) yield return view.PlayCaught("断点 " + bpLabel + "  ≥  现在 " + GameState.FormatAbsolute(now));
                 IsRewinding = false;
                 _gameOver = true;
                 game.Dialogue?.StartNode(breakpointCaughtNodeId);
                 yield break;
             }
 
-            state.SetInt(StoryKeys.Breakpoint, nextBreakpoint);
-            ApplyRewindToWorld(reason, cause);
+            var target = CheckpointCatalog.Get(plan.targetIndex);
+            var snapshot = plan.targetIndex > 0 && target != null ? state.persistent.FindCheckpoint(target.id) : null;
+            int targetTime = snapshot != null ? snapshot.AbsoluteTime : GameState.ToAbsolute(LoopState.StartDay, LoopState.StartMinute);
 
-            if (view != null) yield return view.PlayIn(now, nextBreakpoint, state.loopIndex);
+            state.SetInt(StoryKeys.Breakpoint, plan.nextBreakpointIndex);
+            ApplyRewindToWorld(reason, cause, snapshot);
+
+            string caption = "第 " + state.loopIndex + " 周目 · 回到 " + (target != null ? target.label : "码头");
+            if (view != null) yield return view.PlayIn(now, targetTime, caption);
             IsRewinding = false;
 
             if (state.tideMark >= StoryKeys.TideMax)
@@ -265,12 +363,21 @@ namespace TideEcho
             }
 
             GameEvents.RaiseLoopStarted(state.loopIndex);
-            string node = cause == RewindCause.Bell && !string.IsNullOrEmpty(bellRewindNodeId) ? bellRewindNodeId : rewindNodeId;
+            string node;
+            if (snapshot != null)
+                node = target != null && !string.IsNullOrEmpty(target.rewindNodeId) ? target.rewindNodeId : checkpointRewindNodeId;
+            else if (target != null && !string.IsNullOrEmpty(target.rewindNodeId) && cause == RewindCause.Bell)
+                node = target.rewindNodeId;
+            else
+                node = cause == RewindCause.Bell && !string.IsNullOrEmpty(bellRewindNodeId) ? bellRewindNodeId : rewindNodeId;
             game.Dialogue?.StartNode(node);
         }
 
-        /// <summary>在白光遮住画面时执行：重置周目、道具、调查点，把玩家放回码头。</summary>
-        private void ApplyRewindToWorld(string reason, RewindCause cause)
+        /// <summary>
+        /// 在白光遮住画面时执行：周目 +1；有快照就把本周目状态、背包、位置换成快照，
+        /// 没有（回到起点）就清空本周目并放回码头。锚定物和笔记跨周目保留。
+        /// </summary>
+        private void ApplyRewindToWorld(string reason, RewindCause cause, CheckpointSnapshot snapshot)
         {
             var game = Game;
             var state = game.State;
@@ -278,12 +385,33 @@ namespace TideEcho
             state.AddInt(StoryKeys.LoopIndex, 1);
             if (cause == RewindCause.BadEnd) state.AddInt(StoryKeys.TideMark, 1);
 
-            state.ResetLoop();
             _minuteAccumulator = 0f;
+            string label = string.IsNullOrEmpty(reason) ? "回溯" : reason;
+
+            if (snapshot != null)
+            {
+                state.RestoreLoop(snapshot.loop);
+                game.Inventory?.Restore(snapshot.itemIds);
+                foreach (var id in state.persistent.anchoredItemIds) game.Inventory?.AddItem(id);
+                InvestigationPoint.ResetAllForNewLoop();
+                var def = CheckpointCatalog.Get(CheckpointCatalog.IndexOf(snapshot.id));
+                game.Notebook?.AddEntry("第 " + state.loopIndex + " 周目开始：" + label + " → 回到存档点「" + (def != null ? def.label : snapshot.id) + "」");
+
+                bool placed = snapshot.hasPosition && AreaManager.Instance != null
+                    && AreaManager.Instance.PlaceAtPosition(snapshot.areaId, new Vector2(snapshot.x, snapshot.y));
+                if (!placed && snapshot.hasPosition && player != null)
+                {
+                    var g = player.GetComponent<WalkableGuard>();
+                    var pos = new Vector3(snapshot.x, snapshot.y, player.position.z);
+                    if (g != null) g.Teleport(pos); else player.position = pos;
+                }
+                GameEvents.RaiseAll();
+                return;
+            }
+
+            state.ResetLoop();
             game.Inventory?.ResetForNewLoop();
             InvestigationPoint.ResetAllForNewLoop();
-
-            string label = string.IsNullOrEmpty(reason) ? "回溯" : reason;
             game.Notebook?.AddEntry("第 " + state.loopIndex + " 周目开始：" + label);
 
             if (AreaManager.Instance != null && AreaManager.Instance.PlaceAt(rewindAreaId, rewindSpawnId))

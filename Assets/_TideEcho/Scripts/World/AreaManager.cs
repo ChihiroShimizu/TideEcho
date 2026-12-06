@@ -27,6 +27,9 @@ namespace TideEcho
 
         public MapArea CurrentArea { get; private set; }
 
+        /// <summary>剧情 travel 效果已排队、还没执行（存档点要等传送完成后再拍快照）。</summary>
+        public bool HasPendingTravel => !string.IsNullOrEmpty(_pendingAreaId);
+
         private float _ignoreExitsUntil;
         private string _pendingAreaId;
         private string _pendingSpawnId;

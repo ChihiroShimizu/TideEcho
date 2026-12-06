@@ -216,6 +216,10 @@
         {
           "op": "location",
           "text": "七濑照相馆"
+        },
+        {
+          "op": "checkpoint",
+          "key": "photo_shop"
         }
       ]
     },
@@ -247,6 +251,10 @@
         {
           "op": "notebook",
           "text": "第 1 周目：璃相信了循环。她问我，上一次她最后怎么样了。"
+        },
+        {
+          "op": "checkpoint",
+          "key": "photo_shop"
         }
       ],
       "choices": [
@@ -264,6 +272,10 @@
             {
               "op": "flag",
               "key": "ruriKnowsDisappearance"
+            },
+            {
+              "op": "checkpoint",
+              "key": "darkroom"
             }
           ]
         },
@@ -277,6 +289,10 @@
               "op": "add",
               "key": "concealCount",
               "value": 1
+            },
+            {
+              "op": "checkpoint",
+              "key": "darkroom"
             }
           ]
         }
@@ -556,6 +572,10 @@
         {
           "op": "flag",
           "key": "note_found"
+        },
+        {
+          "op": "checkpoint",
+          "key": "darkroom"
         }
       ]
     },
@@ -1605,6 +1625,10 @@
               "op": "travel",
               "key": "harbor",
               "text": "west_deck"
+            },
+            {
+              "op": "checkpoint",
+              "key": "night_deck"
             }
           ]
         },
@@ -1712,7 +1736,7 @@
       "emotion": "neutral",
       "lines": [
         "——客船的汽笛。",
-        "{time}，星见岛码头。比上一次晚了一点。",
+        "{time}，星见岛码头。和上一次一模一样。",
         "掌心里还残留着潮水的冰冷。刚才的一切，不是梦。",
         "去照相馆。确认璃还在不在。"
       ],
@@ -1821,13 +1845,26 @@
       "grantItemId": "blue_film"
     },
     {
+      "id": "REWIND_TO_CHECKPOINT",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "lines": [
+        "——潮声倒卷。",
+        "{time}，{checkpoint}。",
+        "这里是潮钟记住的地方。断点已经挪到了：{breakpoint}。",
+        "这一轮，得比上一轮走得更远。"
+      ],
+      "useCinematic": true
+    },
+    {
       "id": "BAD_END_BREAKPOINT",
       "speaker": "旁白",
       "characterId": "",
       "emotion": "neutral",
       "lines": [
         "潮钟响了。可这一次，没有白光。",
-        "回溯断点停在 {breakpoint}——它已经追上了现在。",
+        "回溯断点已经越过了这一轮走到的最后一个存档点——它追上了现在。",
         "时间不再倒流。送潮夜照常过去，璃没有回来。",
         "【BAD END · 断点】",
         "（游戏将从头开始。）"

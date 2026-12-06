@@ -341,7 +341,7 @@ namespace TideEcho
             }
         }
 
-        /// <summary>台词里的 {time}（当前时间）、{breakpoint}（回溯断点）、{loop}（周目）替换成实际值。</summary>
+/// <summary>台词里的 {time}（当前时间）、{breakpoint}（回溯断点）、{checkpoint}（本周目最后到达的存档点）、{loop}（周目）替换成实际值。</summary>
         private static string ExpandTokens(string line)
         {
             if (string.IsNullOrEmpty(line) || line.IndexOf('{') < 0) return line;
@@ -349,6 +349,7 @@ namespace TideEcho
             if (state == null) return line;
             return line.Replace("{time}", state.currentTimeLabel)
                        .Replace("{breakpoint}", state.BreakpointLabel)
+                       .Replace("{checkpoint}", CheckpointCatalog.Get(state.LatestReachedCheckpointIndex)?.label ?? "")
                        .Replace("{loop}", state.loopIndex.ToString());
         }
 
@@ -386,6 +387,12 @@ namespace TideEcho
             {
                 TideEchoGame.Instance.Notebook?.AddEntry(node.notebookEntry);
             }
+        }
+
+        /// <summary>调试 / 跳过演出用：立即关闭当前对话（不执行剩余选项）。</summary>
+        public void ForceEnd()
+        {
+            if (IsDialogueActive) EndDialogue();
         }
 
         private void EndDialogue()
