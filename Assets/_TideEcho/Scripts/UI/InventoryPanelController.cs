@@ -8,10 +8,12 @@ namespace TideEcho
     public class InventoryPanelController : MonoBehaviour
     {
         public static bool IsOpen { get; private set; }
+        public static InventoryPanelController Instance { get; private set; }
 
         public static InventoryPanelController EnsureExists()
         {
-            var existing = FindObjectOfType<InventoryPanelController>();
+            if (Instance != null) return Instance;
+            var existing = FindObjectOfType<InventoryPanelController>(true);
             if (existing != null) return existing;
 
             var canvas = FindObjectOfType<Canvas>();
@@ -53,6 +55,9 @@ namespace TideEcho
         }
 
         private readonly List<Button> _rows = new List<Button>();
+        // 行按钮对象池：刷新时只隐藏/复用，避免每次切页、拾取都 Destroy + Instantiate。
+        private readonly List<Button> _rowPool = new List<Button>();
+        private PlayerToolController _player;
         private InventoryTab _tab = InventoryTab.Items;
         private ItemDefinition _selectedItem;
         private string _selectedClue;
@@ -71,8 +76,32 @@ namespace TideEcho
 
         private void Awake()
         {
+            if (Instance == null) Instance = this;
             BindControls();
+            DestroyGeneratedRows();
             Close();
+        }
+
+        /// <summary>删除列表里所有运行时生成的格子（含对象池），只保留模板。编辑器校验后也用它清理场景。</summary>
+        public void DestroyGeneratedRows()
+        {
+            _rows.Clear();
+            _rowPool.Clear();
+            if (listRoot == null) return;
+            for (int i = listRoot.childCount - 1; i >= 0; i--)
+            {
+                var child = listRoot.GetChild(i);
+                if (rowButtonPrefab != null && child == rowButtonPrefab.transform) continue;
+                if (!child.name.StartsWith("InventoryRow_")) continue;
+                if (Application.isPlaying) Destroy(child.gameObject);
+                else DestroyImmediate(child.gameObject);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            IsOpen = false;
         }
 
         private void OnEnable()
@@ -99,12 +128,21 @@ namespace TideEcho
         {
             if (Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.Tab))
             {
-                Toggle();
+                // 剧情、演出、切换区域时不允许打开背包（关闭总是允许）。
+                if (IsOpen || CanOpenNow()) Toggle();
             }
             else if (IsOpen && Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
             }
+        }
+
+        public static bool CanOpenNow()
+        {
+            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning) return false;
+            if (Time.frameCount <= DialogueManager.LastClosedFrame) return false;
+            var director = ReusableCinematicDirector.Instance;
+            return director == null || !director.IsActive;
         }
 
         public void Toggle()
@@ -269,7 +307,7 @@ namespace TideEcho
             int index = 1;
             foreach (string entry in notebook.Entries)
             {
-                string label = "线索 " + index;
+                string label = "笔记 " + index;
                 string capturedEntry = entry;
                 AddRow(label, () => ShowClueDetail(label, capturedEntry), defaultClueIcon);
                 index++;
@@ -318,7 +356,7 @@ namespace TideEcho
         {
             if (_selectedItem == null || !CanEquip(_selectedItem)) return;
 
-            var player = FindObjectOfType<PlayerToolController>();
+            var player = GetPlayerTools();
             if (player == null) return;
 
             if (TryParseToolType(_selectedItem.toolType, out var tool))
@@ -331,8 +369,17 @@ namespace TideEcho
         private void AddRow(string label, Action onClick, Sprite icon)
         {
             if (rowButtonPrefab == null || listRoot == null) return;
-
-            var row = Instantiate(rowButtonPrefab, listRoot);
+            Button row;
+            if (_rowPool.Count > 0)
+            {
+                row = _rowPool[_rowPool.Count - 1];
+                _rowPool.RemoveAt(_rowPool.Count - 1);
+                row.transform.SetAsLastSibling();
+            }
+            else
+            {
+                row = Instantiate(rowButtonPrefab, listRoot);
+            }
             row.gameObject.SetActive(true);
             row.name = "InventoryRow_" + label;
 
@@ -407,9 +454,11 @@ namespace TideEcho
         {
             foreach (var row in _rows)
             {
-                if (row != null) Destroy(row.gameObject);
+                if (row == null) continue;
+                row.onClick.RemoveAllListeners();
+                row.gameObject.SetActive(false);
+                _rowPool.Add(row);
             }
-
             _rows.Clear();
         }
 
@@ -502,7 +551,7 @@ namespace TideEcho
 
         private void RefreshEquipped()
         {
-            var player = FindObjectOfType<PlayerToolController>();
+            var player = GetPlayerTools();
             if (equippedText != null)
             {
                 equippedText.text = "当前装备: " + (player != null
@@ -547,6 +596,12 @@ namespace TideEcho
                 case InventoryTab.Clues: return "线索";
                 default: return "道具";
             }
+        }
+
+        private PlayerToolController GetPlayerTools()
+        {
+            if (_player == null) _player = PlayerToolController.Instance;
+            return _player;
         }
 
         private static bool CanEquip(ItemDefinition item)

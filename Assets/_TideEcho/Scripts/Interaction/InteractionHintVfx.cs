@@ -28,9 +28,14 @@ namespace TideEcho
         private Vector3 _startLocalPosition;
         private float _timer;
         private int _frame;
-        private Sprite _glowSprite;
-        private Sprite _ringSprite;
-        private Sprite _sparkleSprite;
+        // 程序生成的光晕贴图所有提示点共用一份（之前每个调查点各生成 3 张 Texture2D 且从不释放）。
+        private static Sprite _glowSprite;
+        private static Sprite _ringSprite;
+        private static Sprite _sparkleSprite;
+        private bool _visible; // 首次被任何相机渲染时 Unity 会调用 OnBecameVisible
+
+        private void OnBecameVisible() { _visible = true; }
+        private void OnBecameInvisible() { _visible = false; }
 
         private void Awake()
         {
@@ -48,7 +53,8 @@ namespace TideEcho
 
         private void Update()
         {
-            if (_renderer == null) return;
+            // 不在镜头内（其他区域、画面外）就不做每帧动画。
+            if (_renderer == null || !_visible) return;
 
             if (useLegacyFrames && frames != null && frames.Length > 0)
             {

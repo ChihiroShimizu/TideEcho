@@ -80,15 +80,24 @@ namespace TideEcho
                 else if (hintVfx != null) hintVfx.SetActive(false);
             }
 
+            var game = TideEchoGame.Instance;
+            bool hasEvidence = !string.IsNullOrEmpty(evidenceId);
+            bool hasDialogue = !string.IsNullOrEmpty(dialogueNodeId);
+
+            // 对话里会发放这个道具时，交给对话发放（玩家可能选择“暂时离开”）；否则交互即拾取。
+            bool dialogueGrants = hasEvidence && hasDialogue && game?.Dialogue != null
+                && game.Dialogue.CanGrantItem(dialogueNodeId, evidenceId);
+
             bool pickedUp = false;
-            if (!string.IsNullOrEmpty(evidenceId))
+            if (hasEvidence && !dialogueGrants)
             {
-                pickedUp = TideEchoGame.Instance?.Inventory?.AddItem(evidenceId) == true;
+                pickedUp = game?.Inventory?.AddItem(evidenceId) == true;
             }
 
-            if (!string.IsNullOrEmpty(notebookEntry))
+            // 有道具的调查点由道具本身记录（背包“线索/道具”页），笔记只留剧情性的记录，避免重复。
+            if (!hasEvidence && !string.IsNullOrEmpty(notebookEntry))
             {
-                TideEchoGame.Instance?.Notebook?.AddEntry(notebookEntry);
+                game?.Notebook?.AddEntry(notebookEntry);
             }
 
             if (!string.IsNullOrEmpty(dialogueNodeId))
@@ -100,9 +109,15 @@ namespace TideEcho
                 TideEchoGame.Instance?.HUD?.ShowToast("调查：" + displayName);
             }
 
-            if (!string.IsNullOrEmpty(evidenceId) && (pickedUp || TideEchoGame.Instance?.Inventory?.HasItem(evidenceId) == true))
+            if (hasEvidence && (pickedUp || game?.Inventory?.HasItem(evidenceId) == true))
             {
                 ConsumeCollectedPickups(evidenceId);
+            }
+            else if (dialogueGrants && hideHintAfterInteract)
+            {
+                // 还没拿到道具（例如选择了离开），恢复提示，之后可以再来。
+                if (visualRoot != null) visualRoot.SetActive(true);
+                else if (hintVfx != null) hintVfx.SetActive(true);
             }
         }
 
@@ -278,7 +293,20 @@ namespace TideEcho
             return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 48f);
         }
 
+        // 同类道具图标只生成一次。
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite> PickupSpriteCache =
+            new System.Collections.Generic.Dictionary<string, Sprite>();
+
         private static Sprite CreateWorldPickupSprite(string evidenceId, string displayName)
+        {
+            string cacheKey = (evidenceId ?? "") + "|" + (displayName ?? "");
+            if (PickupSpriteCache.TryGetValue(cacheKey, out var cached) && cached != null) return cached;
+            var built = BuildWorldPickupSprite(evidenceId, displayName);
+            PickupSpriteCache[cacheKey] = built;
+            return built;
+        }
+
+        private static Sprite BuildWorldPickupSprite(string evidenceId, string displayName)
         {
             const int size = 48;
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);

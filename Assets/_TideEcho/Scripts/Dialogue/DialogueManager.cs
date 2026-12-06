@@ -110,6 +110,7 @@ namespace TideEcho
                     view?.Hide();
             }
 
+            if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
             _lineIndex = 0;
             _awaitingChoice = false;
             _inputBlockedFrame = Time.frameCount;
@@ -118,6 +119,50 @@ namespace TideEcho
             ApplyNodeRewards(_currentNode);
             StoryLogic.Apply(_currentNode.effects);
             ShowCurrentLine();
+        }
+
+        /// <summary>
+        /// 从 startNodeId 出发（沿选项、分支）是否有可能发放 itemId。
+        /// 调查点用它判断：道具交给对话发放（尊重“暂时离开”之类的选项），还是交互时直接拾取。
+        /// </summary>
+        public bool CanGrantItem(string startNodeId, string itemId)
+        {
+            if (string.IsNullOrEmpty(startNodeId) || string.IsNullOrEmpty(itemId)) return false;
+            if (_nodes.Count == 0) LoadDatabase();
+
+            var visited = new HashSet<string>();
+            var stack = new Stack<string>();
+            stack.Push(startNodeId);
+            while (stack.Count > 0)
+            {
+                string id = stack.Pop();
+                if (string.IsNullOrEmpty(id) || id == "END" || !visited.Add(id)) continue;
+                if (!_nodes.TryGetValue(id, out var node)) continue;
+
+                if (node.grantItemId == itemId || GrantsItem(node.effects, itemId)) return true;
+                if (node.cinematicBeats != null)
+                    foreach (var beat in node.cinematicBeats)
+                        if (beat != null && beat.grantItemId == itemId) return true;
+                if (node.branches != null)
+                    foreach (var branch in node.branches)
+                        if (branch != null) stack.Push(branch.nextNode);
+                if (node.choices != null)
+                    foreach (var choice in node.choices)
+                    {
+                        if (choice == null) continue;
+                        if (GrantsItem(choice.effects, itemId)) return true;
+                        stack.Push(choice.nextNode);
+                    }
+            }
+            return false;
+        }
+
+        private static bool GrantsItem(DialogueEffect[] effects, string itemId)
+        {
+            if (effects == null) return false;
+            foreach (var e in effects)
+                if (e != null && (e.op == "item" || e.op == "anchor") && e.key == itemId) return true;
+            return false;
         }
 
         /// <summary>沿着节点的 branches 跳转，直到落在一个没有满足分支的节点。</summary>
@@ -289,11 +334,15 @@ namespace TideEcho
             }
         }
 
+        // 立绘缓存：每句台词都会取立绘，避免重复拼路径和 Resources.Load。
+        private static readonly Dictionary<string, Sprite> PortraitCache = new Dictionary<string, Sprite>();
+
         private static Sprite LoadPortrait(string characterId, string emotion)
         {
             if (string.IsNullOrEmpty(characterId)) return null;
-
             if (string.IsNullOrEmpty(emotion)) emotion = "neutral";
+            string key = characterId + "|" + emotion;
+            if (PortraitCache.TryGetValue(key, out var cached)) return cached;
             string path = "Portraits/" + characterId + "/" + characterId + "_portrait_" + emotion;
             Sprite sprite = Resources.Load<Sprite>(path);
 
@@ -301,7 +350,7 @@ namespace TideEcho
             {
                 sprite = Resources.Load<Sprite>("Portraits/" + characterId + "/" + characterId + "_portrait_neutral");
             }
-
+            PortraitCache[key] = sprite;
             return sprite;
         }
 

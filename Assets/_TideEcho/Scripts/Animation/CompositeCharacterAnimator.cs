@@ -46,6 +46,9 @@ namespace TideEcho
         private Direction4 _direction = Direction4.Down;
         private float _timer;
         private int _frame;
+        // 当前动作/方向解析出的帧序列缓存；只有动作或方向变化时才重新查找。
+        private Sprite[] _cachedFrames;
+        private bool _framesDirty = true;
         private bool _pingPongForward = true;
         private float _overrideUntil;
 
@@ -105,6 +108,7 @@ namespace TideEcho
             {
                 _action = action;
                 _direction = direction;
+                _framesDirty = true;
                 _frame = 0;
                 _pingPongForward = true;
                 _timer = 0f;
@@ -121,7 +125,7 @@ namespace TideEcho
             }
 
             var renderer = GetRenderer();
-            var frames = ResolveFrames(GetActionSets(), _action, _direction, defaultAction);
+            var frames = GetCurrentFrames();
             if (frames == null || frames.Length == 0 || renderer == null)
             {
                 if (renderer != null) renderer.sprite = null;
@@ -141,10 +145,21 @@ namespace TideEcho
         private void ApplyFrame()
         {
             var renderer = GetRenderer();
-            var frames = ResolveFrames(GetActionSets(), _action, _direction, defaultAction);
+            _framesDirty = true;
+            var frames = GetCurrentFrames();
             _frame = 0;
             _pingPongForward = true;
             if (renderer != null) renderer.sprite = frames != null && frames.Length > 0 ? frames[0] : null;
+        }
+
+        private Sprite[] GetCurrentFrames()
+        {
+            if (_framesDirty || _cachedFrames == null)
+            {
+                _cachedFrames = ResolveFrames(GetActionSets(), _action, _direction, defaultAction);
+                _framesDirty = false;
+            }
+            return _cachedFrames;
         }
 
         private int GetNextFrameIndex(int frameCount)
@@ -285,6 +300,7 @@ namespace TideEcho
 
             actionSets = sets;
             lowerActionSets = sets;
+            _framesDirty = true;
             defaultAction = PickEditorDefaultAction(sets, "idle", "float_idle", "neutral");
         }
 

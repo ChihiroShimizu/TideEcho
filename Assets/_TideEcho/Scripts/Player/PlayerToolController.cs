@@ -4,7 +4,27 @@ namespace TideEcho
 {
     public class PlayerToolController : MonoBehaviour
     {
+        public static PlayerToolController Instance { get; private set; }
+
         public ToolType equippedTool = ToolType.None;
+
+        private void Awake()
+        {
+            if (Instance == null || Instance == this) Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        /// <summary>持有的道具里已经没有当前装备时（回溯、读档）静默收起。</summary>
+        public void ValidateEquipped()
+        {
+            if (equippedTool == ToolType.None || HasTool(equippedTool)) return;
+            equippedTool = ToolType.None;
+            RefreshHud();
+        }
 
         public ToolType[] quickSlots = new[]
         {

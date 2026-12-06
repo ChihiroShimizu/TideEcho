@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace TideEcho
 {
@@ -70,9 +71,11 @@ namespace TideEcho
                 if (IsInputLocked()) return;
             }
 
-            if (Input.GetKeyDown(KeyCode.Q) || Input.GetMouseButtonDown(0)) UseEquippedTool();
+            bool clickOnUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            if (Input.GetKeyDown(KeyCode.Q) || (Input.GetMouseButtonDown(0) && !clickOnUi)) UseEquippedTool();
 
-            if (Input.GetKeyDown(KeyCode.R))
+            // 手动回溯只用于调试（编辑器 / Development Build）。
+            if (Debug.isDebugBuild && Input.GetKeyDown(KeyCode.R))
             {
                 TideEchoGame.Instance?.TimeLoop?.TriggerRewind("手动测试回溯：玩家按下 R");
             }

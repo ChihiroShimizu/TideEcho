@@ -299,24 +299,33 @@ namespace TideEcho.EditorTools
             var controller = Object.FindObjectOfType<InventoryPanelController>();
             if (game == null || inventory == null || controller == null) return;
 
+            // 校验会往场景里的背包塞测试道具并生成格子，结束后必须还原，
+            // 否则这些道具和格子会留在编辑器里的场景中，进入 Play 或保存场景后被带进游戏。
+            var savedItems = inventory.Snapshot();
             inventory.LoadDefinitions();
             inventory.AddItem("anchor_shell");
             inventory.AddItem("old_camera");
             inventory.AddItem("dock_timetable");
-
-            controller.Open();
-            if (controller.listRoot == null)
+            try
             {
-                errors.Add("InventoryPanelController.listRoot is not assigned after opening.");
-                return;
+                controller.Open();
+                if (controller.listRoot == null)
+                {
+                    errors.Add("InventoryPanelController.listRoot is not assigned after opening.");
+                    return;
+                }
+
+                int visibleCells = controller.listRoot.Cast<Transform>()
+                    .Count(child => child != null && child.gameObject.activeSelf && child.name.StartsWith("InventoryRow_"));
+                if (visibleCells <= 0)
+                    errors.Add("InventoryPanelController did not populate visible inventory icon cells after collecting items.");
             }
-
-            int visibleCells = controller.listRoot.Cast<Transform>()
-                .Count(child => child != null && child.gameObject.activeSelf && child.name.StartsWith("InventoryRow_"));
-            if (visibleCells <= 0)
-                errors.Add("InventoryPanelController did not populate visible inventory icon cells after collecting items.");
-
-            controller.Close();
+            finally
+            {
+                controller.Close();
+                controller.DestroyGeneratedRows();
+                inventory.Restore(savedItems);
+            }
         }
 
         private static void ValidateInteractableReachability(List<string> errors)

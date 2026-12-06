@@ -62,7 +62,9 @@ namespace TideEcho
 
         private void Update()
         {
-            if (DialogueManager.IsDialogueActive) return;
+            if (DialogueManager.IsDialogueActive || AreaManager.IsTransitioning) return;
+            var director = ReusableCinematicDirector.Instance;
+            if (director != null && director.IsActive) return;
             if (Input.GetKeyDown(quickSaveKey)) SaveGame();
             if (Input.GetKeyDown(quickLoadKey)) LoadGame();
         }
@@ -93,7 +95,8 @@ namespace TideEcho
 
         public void SaveGame()
         {
-            Save?.Save(State, Inventory, Notebook);
+            var player = PlayerToolController.Instance != null ? PlayerToolController.Instance.transform : null;
+            Save?.Save(State, Inventory, Notebook, player);
         }
 
         public void LoadGame()
@@ -106,10 +109,14 @@ namespace TideEcho
                 return;
             }
 
+            if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
             State = data.state ?? new GameState();
             Inventory?.Restore(data.itemIds);
             Notebook?.Restore(data.notebookEntries);
             InvestigationPoint.ResetAllForNewLoop();
+            TimeLoop?.OnStateLoaded();
+            if (data.hasPlayerPosition && AreaManager.Instance != null)
+                AreaManager.Instance.PlaceAtPosition(data.areaId, new Vector2(data.playerX, data.playerY));
             RefreshHud();
             HUD?.ShowToast("已读取存档");
         }

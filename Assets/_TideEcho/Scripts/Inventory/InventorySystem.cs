@@ -35,6 +35,10 @@ namespace TideEcho
         private void Awake()
         {
             LoadDefinitions();
+            // 新游戏从开局道具开始；itemIds 只用于运行时（序列化只是为了在 Inspector 里查看）。
+            itemIds.Clear();
+            foreach (var id in loopStartItemIds)
+                if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
         }
 
         public void LoadDefinitions()
@@ -198,7 +202,9 @@ namespace TideEcho
 
         private void RefreshPanel()
         {
-            var panel = FindObjectOfType<InventoryPanelController>();
+            // 手上的道具被清掉（回溯、读档、移除）时自动收起。
+            PlayerToolController.Instance?.ValidateEquipped();
+            var panel = InventoryPanelController.Instance;
             if (panel != null && InventoryPanelController.IsOpen) panel.Refresh();
         }
 

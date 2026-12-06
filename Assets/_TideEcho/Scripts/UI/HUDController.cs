@@ -25,7 +25,7 @@ namespace TideEcho
             if (locationText != null) locationText.text = state.currentTimeLabel + " | " + state.currentLocationLabel;
             if (notebookText != null && notebook != null) notebookText.text = "回溯笔记: " + notebook.GetLatest();
 
-            var playerTool = FindObjectOfType<PlayerToolController>();
+            var playerTool = PlayerToolController.Instance;
             if (toolText != null && playerTool != null)
                 toolText.text = "装备: " + PlayerToolController.GetToolDisplayName(playerTool.equippedTool);
         }

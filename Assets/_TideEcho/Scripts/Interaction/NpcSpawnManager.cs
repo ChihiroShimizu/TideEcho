@@ -88,7 +88,7 @@ namespace TideEcho
             point.displayName = definition.displayName;
             point.dialogueNodeId = definition.dialogueNodeId;
             point.evidenceId = "";
-            point.notebookEntry = "与 " + definition.displayName + " 对话。";
+            point.notebookEntry = "";
             point.showIcon = false;
             point.hideHintAfterInteract = false;
             point.hintLocalOffset = new Vector3(0f, definition.hintOffsetY > 0f ? definition.hintOffsetY : 1.05f, 0f);

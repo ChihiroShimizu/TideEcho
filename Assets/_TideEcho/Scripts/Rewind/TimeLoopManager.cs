@@ -48,6 +48,17 @@ namespace TideEcho
 
         public bool IsPermanentlySealed => _permanentlySealed;
 
+        /// <summary>读档后按存档里的状态重建内部标记，并丢弃读档前排队的回溯/剧情。</summary>
+        public void OnStateLoaded()
+        {
+            var state = Game != null ? Game.State : null;
+            _permanentlySealed = state != null && state.sealProgress >= StoryKeys.SealMax;
+            _tideOverflowTriggered = state != null && state.tideMark >= StoryKeys.TideMax;
+            _rewindPending = false;
+            _pendingNodeId = null;
+            _minuteAccumulator = 0f;
+        }
+
         private void Update()
         {
             bool dialogueActive = DialogueManager.IsDialogueActive;

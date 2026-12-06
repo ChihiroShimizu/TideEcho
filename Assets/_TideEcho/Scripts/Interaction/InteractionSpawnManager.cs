@@ -57,6 +57,8 @@ namespace TideEcho
 
         private void SpawnPoint(InteractionSpawnDefinition definition, Transform root)
         {
+            // 回溯测试点只在编辑器 / Development Build 里出现。
+            if (!Debug.isDebugBuild && definition.dialogueNodeId == "REWIND_TEST") return;
             GameObject go;
             if (pointPrefab != null)
             {

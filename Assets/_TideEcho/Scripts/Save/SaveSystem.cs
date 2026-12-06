@@ -11,20 +11,34 @@ namespace TideEcho
         public GameState state;
         public List<string> itemIds = new List<string>();
         public List<string> notebookEntries = new List<string>();
+        // v3：玩家所在区域与位置（旧存档没有这些字段时读档后留在原地）。
+        public string areaId;
+        public float playerX;
+        public float playerY;
+        public bool hasPlayerPosition;
     }
 
     public class SaveSystem : MonoBehaviour
     {
         private string SavePath => Path.Combine(Application.persistentDataPath, "tide_echo_save.json");
 
-        public void Save(GameState state, InventorySystem inventory, RewindNotebook notebook)
+        public void Save(GameState state, InventorySystem inventory, RewindNotebook notebook, Transform player = null)
         {
             var data = new SaveData
             {
+                version = 3,
                 state = state,
                 itemIds = inventory != null ? inventory.Snapshot() : new List<string>(),
                 notebookEntries = notebook != null ? notebook.Snapshot() : new List<string>()
             };
+            if (player != null)
+            {
+                data.hasPlayerPosition = true;
+                data.playerX = player.position.x;
+                data.playerY = player.position.y;
+                data.areaId = AreaManager.Instance != null && AreaManager.Instance.CurrentArea != null
+                    ? AreaManager.Instance.CurrentArea.areaId : "";
+            }
 
             File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
             TideEchoGame.Instance?.HUD?.ShowToast("已保存");

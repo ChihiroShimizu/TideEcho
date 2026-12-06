@@ -121,6 +121,25 @@ namespace TideEcho
             return true;
         }
 
+        /// <summary>读档用：把玩家放到指定区域内的某个位置，并切换镜头范围。</summary>
+        public bool PlaceAtPosition(string areaId, Vector2 position)
+        {
+            var area = !string.IsNullOrEmpty(areaId) ? GetArea(areaId) : FindAreaContaining(position);
+            if (area == null) area = FindAreaContaining(position);
+            if (area == null) return false;
+
+            if (player != null)
+            {
+                var guard = player.GetComponent<WalkableGuard>();
+                if (guard != null) guard.Teleport(position);
+                else player.position = new Vector3(position.x, position.y, player.position.z);
+            }
+
+            ApplyArea(area, true);
+            _ignoreExitsUntil = Time.time + arrivalCooldown;
+            return true;
+        }
+
         private void ApplyArea(MapArea area, bool snapCamera)
         {
             CurrentArea = area;
