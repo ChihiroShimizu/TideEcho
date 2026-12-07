@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b36b12e0a2744692aa11a9d3e5645c49, type: 3}
   m_Name: RewindSettings
   m_EditorClassIdentifier: 
-  tideMax: 10
-  rewindCost: 2
+  tideMax: 3
+  rewindCost: 1
   extraCostPerStepBack: 0
   prologueBellFree: 1
   storyRewindFree: 1
   rewindToFirstIncomplete: 1
+  resetTideOnCrisisCleared: 1
+  tideAfterCrisisCleared: 0
+  resetOnlyOnFirstClear: 1

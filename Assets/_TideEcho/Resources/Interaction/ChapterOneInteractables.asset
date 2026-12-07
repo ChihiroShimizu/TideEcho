@@ -621,7 +621,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u9000\u6F6E\u7684\u7901\u77F3\u5C0F\u8DEF"
-    position: {x: 296.7, y: -10.62, z: 0}
+    position: {x: 296.54, y: -7.72, z: 0}
     dialogueNodeId: WEST_REEF_PATH
     evidenceId: 
     notebookEntry: 
@@ -645,7 +645,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u7901\u6D1E\u5165\u53E3"
-    position: {x: 293.24, y: 7.52, z: 0}
+    position: {x: 293.34, y: 8.98, z: 0}
     dialogueNodeId: CAVE_ENTRANCE
     evidenceId: 
     notebookEntry: 
@@ -666,7 +666,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u9508\u6B7B\u7684\u9600\u95E8\uFF08\u5DE6\uFF09"
-    position: {x: 898.0182, y: 3.4, z: 0}
+    position: {x: 898.2, y: 3.2181818, z: 0}
     dialogueNodeId: VALVE_LEFT
     evidenceId: 
     notebookEntry: 
@@ -687,7 +687,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u9600\u95E8\uFF08\u4E2D\uFF09"
-    position: {x: 899.88184, y: 3.3818183, z: 0}
+    position: {x: 899.88184, y: 3.3090909, z: 0}
     dialogueNodeId: VALVE_MID
     evidenceId: 
     notebookEntry: 
@@ -708,7 +708,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u9600\u95E8\uFF08\u53F3\uFF09"
-    position: {x: 902.0182, y: 3.8090909, z: 0}
+    position: {x: 901.9727, y: 3.2181818, z: 0}
     dialogueNodeId: VALVE_RIGHT
     evidenceId: 
     notebookEntry: 
