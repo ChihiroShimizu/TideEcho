@@ -22,8 +22,11 @@ namespace TideEcho
         public Text tideText;
         public Text captionText;
         public Sprite[] idleFrames;
-
-        [Header("布局（参考分辨率 1920×1080，从画面底部算起）")]
+        [Tooltip("泡沫的循环帧（可留空，则只有一张静态泡沫）。")]
+        public Sprite[] foamFrames;
+        [Tooltip("浸透时澄人的姿势（水没过脚踝）。")]
+        public Sprite soakedSprite;
+[Header("布局（参考分辨率 1920×1080，从画面底部算起）")]
         [Tooltip("潮位 0 时海线离底部的高度。")]
         public float farEdgeY = 820f;
         [Tooltip("澄人脚的位置：潮线到这里就是浸透。")]
@@ -47,8 +50,8 @@ namespace TideEcho
         private float _waveTime;
         private float _frameTime;
         private int _frame;
-
-        private void Awake()
+        private bool _soaked;
+private void Awake()
         {
             Instance = this;
             Hide();
@@ -79,6 +82,7 @@ namespace TideEcho
             _waveTime = 0f;
             SetAlpha(darken, 0f);
             if (sumito != null) sumito.color = Color.white;
+            _soaked = false;
             SetText(tideText, "潮位 " + tideBefore + " / " + tideMax, 0.85f);
             SetText(captionText, "", 0f);
             ApplyEdge();
@@ -106,6 +110,8 @@ namespace TideEcho
 
             if (soaked)
             {
+                _soaked = true;
+                if (sumito != null && soakedSprite != null) sumito.sprite = soakedSprite;
                 for (float t = 0f; t < soakSeconds; t += Time.unscaledDeltaTime)
                 {
                     float k = t / soakSeconds;
@@ -132,15 +138,15 @@ namespace TideEcho
             _waveTime += Time.unscaledDeltaTime * waveSpeed;
             ApplyEdge();
 
-            if (sumito != null && idleFrames != null && idleFrames.Length > 0)
+            _frameTime += Time.unscaledDeltaTime;
+            if (_frameTime >= 0.22f)
             {
-                _frameTime += Time.unscaledDeltaTime;
-                if (_frameTime >= 0.22f)
-                {
-                    _frameTime = 0f;
-                    _frame = (_frame + 1) % idleFrames.Length;
-                    sumito.sprite = idleFrames[_frame];
-                }
+                _frameTime = 0f;
+                _frame++;
+                if (!_soaked && sumito != null && idleFrames != null && idleFrames.Length > 0)
+                    sumito.sprite = idleFrames[_frame % idleFrames.Length];
+                if (foam != null && foamFrames != null && foamFrames.Length > 0)
+                    foam.sprite = foamFrames[_frame % foamFrames.Length];
             }
         }
 

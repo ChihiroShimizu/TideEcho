@@ -102,6 +102,7 @@ namespace TideEcho
         {
             if (InventoryPanelController.IsOpen) InventoryPanelController.Instance?.Close();
             CgView.Instance?.HideImmediate();
+            ChapterCardView.Hide();
             State = new GameState();
             Inventory?.ResetForNewLoop();
             Notebook?.Restore(null);

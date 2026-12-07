@@ -158,6 +158,7 @@ namespace TideEcho
             if (Time.frameCount <= DialogueManager.LastClosedFrame) return true;
             if (AreaManager.IsTransitioning || TimeLoopManager.IsRewinding) return true;
             if (InventoryPanelController.IsOpen) return true;
+            if (StoryUi.ModalOpen) return true;
             if (DialogueManager.IsDialogueActive) return true;
 
             var cinematicDirector = ReusableCinematicDirector.Instance;

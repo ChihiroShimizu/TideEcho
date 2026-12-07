@@ -397,6 +397,7 @@ string missing = target != null && plan.tideCost > 0 && plan.targetIndex == firs
 
             if (view != null) yield return view.PlayOut(now);
             CgView.Instance?.HideImmediate();
+            ChapterCardView.Hide();
 if (shore != null)
             {
                 shore.Prepare(tideBefore, tideMax);

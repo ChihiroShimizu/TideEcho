@@ -397,7 +397,7 @@
       "choices": [
         {
           "text": "收好贝壳",
-          "nextNode": "END",
+          "nextNode": "RURI_DARK_PUZZLE_HINT",
           "trustDelta": 0,
           "tideDelta": 0
         }
@@ -787,22 +787,44 @@
     },
     {
       "id": "PHOTO_DRYING_RACK",
-      "speaker": "七濑璃",
-      "characterId": "ruri_nanase",
-      "emotion": "serious",
-      "notebookEntry": "线索：照片晾架。三张海堤照片显影顺序和拍摄时间相反。",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
       "lines": [
-        "这些照片不是我挂上去的。",
-        "第一张最晚拍，却最先显影完成。",
-        "第二张里灯柱旁边多了一个人影，第三张人影不见了，只剩脚印。",
-        "澄人，我们可能不是在找航出现的地点，而是在找他消失前的顺序。"
+        "晾架上挂着四张海堤的连拍，底片压在看片台的玻璃下面。",
+        "每张底片的角上，都拍进了一只钟。"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "drying_photos",
+              "op": "item",
+              "value": 0
+            }
+          ],
+          "nextNode": "PHOTO_RACK_DONE"
+        }
       ],
       "choices": [
         {
-          "text": "记录照片顺序",
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "排列底片",
           "nextNode": "END",
-          "trustDelta": 1,
-          "tideDelta": 0
+          "effects": [
+            {
+              "op": "negatives",
+              "key": "S01_02_ROUTE_FOUND"
+            }
+          ]
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "先不动",
+          "nextNode": "END"
         }
       ]
     },
@@ -1150,100 +1172,12 @@
               "value": 1
             },
             {
-              "key": "anchor_shell",
-              "op": "!anchored"
-            },
-            {
-              "key": "seen_S01_02",
-              "op": "!flag"
+              "key": "s01_into_darkroom",
+              "op": "!flag",
+              "value": 0
             }
           ],
-          "nextNode": "S01_02_DARKROOM_REVISIT"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "anchor_shell",
-              "op": "!anchored"
-            }
-          ],
-          "nextNode": "S01_02_SHELL_CONFIRM"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "minute",
-              "op": "<",
-              "value": 1320
-            }
-          ],
-          "nextNode": "NIGHT_PLAN"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "trustRift",
-              "op": "flag"
-            }
-          ],
-          "nextNode": "RURI_RIFT_IDLE"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "ruriKnowsDisappearance",
-              "op": "flag"
-            }
-          ],
-          "nextNode": "RURI_TOLD_IDLE"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            },
-            {
-              "key": "seen_S01_02",
-              "op": "flag"
-            },
-            {
-              "key": "ruriKnowsDisappearance",
-              "op": "!flag"
-            }
-          ],
-          "nextNode": "RURI_CONCEAL_IDLE"
-        },
-        {
-          "conditions": [
-            {
-              "key": "loopIndex",
-              "op": ">=",
-              "value": 1
-            }
-          ],
-          "nextNode": "RURI_TRUSTED_IDLE"
+          "nextNode": "S01_02_STEAL_LINES"
         },
         {
           "conditions": [
@@ -1753,10 +1687,65 @@
       "lines": [
         "——客船的汽笛。",
         "{time}，星见岛码头。和上一次一模一样。",
-        "掌心里还残留着潮水的冰冷。刚才的一切，不是梦。",
-        "去照相馆。确认璃还在不在。"
+        "掌心里还残留着潮水的冰冷。刚才的一切，不是梦。"
       ],
-      "useCinematic": true
+      "useCinematic": true,
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "ch1_cleared",
+              "op": "flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "CH1_DEMO_END"
+        },
+        {
+          "conditions": [
+            {
+              "key": "ch1_card",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "CH1_CARD"
+        }
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "rewind_notebook"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "打开行李箱",
+          "nextNode": "S01_01_NOTEBOOK",
+          "conditions": [
+            {
+              "key": "seen_notebook",
+              "op": "!flag",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "去照相馆。确认璃还在不在。",
+          "nextNode": "END",
+          "conditions": [
+            {
+              "key": "seen_notebook",
+              "op": "flag",
+              "value": 0
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "GET_FLASHLIGHT",
@@ -1868,7 +1857,8 @@
       "useCinematic": false,
       "lines": [
         "九点半了。照片里的礁石在西岸——今晚久我先生守在入口。",
-        "怎么过去，你来定。这一次别再一个人往前跑。"
+        "正面找他，就得有能让他闭嘴的证据。入口右边有间旧渔具仓库，后门直通防波堤，可里面黑得要命。",
+        "巡逻告示上写着十点一刻换班。……怎么过去，你来定。这一次别再一个人往前跑。"
       ],
       "effects": [
         {
@@ -1888,12 +1878,12 @@
         {
           "trustDelta": 0,
           "tideDelta": 0,
-          "text": "正面去找久我先生，跟他讲道理",
-          "nextNode": "CRISIS_RENJI_FRONT",
+          "text": "出发去西岸",
+          "nextNode": "END",
           "effects": [
             {
               "op": "flag",
-              "key": "plan_front"
+              "key": "night_go"
             },
             {
               "op": "time",
@@ -1905,111 +1895,15 @@
             },
             {
               "op": "travel",
-              "key": "harbor",
-              "text": "west_deck"
+              "key": "west_night",
+              "text": "entrance"
             }
           ]
         },
         {
           "trustDelta": 0,
           "tideDelta": 0,
-          "text": "用撬棍撬开旧仓库，从后门穿过去",
-          "nextNode": "NIGHT_GO_WAREHOUSE",
-          "conditions": [
-            {
-              "key": "crowbar",
-              "op": "item",
-              "value": 0
-            }
-          ],
-          "effects": [
-            {
-              "op": "flag",
-              "key": "plan_warehouse"
-            },
-            {
-              "op": "time",
-              "text": "today 22:10"
-            },
-            {
-              "op": "location",
-              "text": "西岸入口"
-            },
-            {
-              "op": "travel",
-              "key": "harbor",
-              "text": "west_deck"
-            }
-          ]
-        },
-        {
-          "trustDelta": 0,
-          "tideDelta": 0,
-          "text": "等 22:15 换班，趁空隙溜进去",
-          "nextNode": "NIGHT_GO_SHIFT",
-          "conditions": [
-            {
-              "key": "patrol_notice",
-              "op": "item",
-              "value": 0
-            }
-          ],
-          "effects": [
-            {
-              "op": "flag",
-              "key": "plan_shift"
-            },
-            {
-              "op": "time",
-              "text": "today 22:10"
-            },
-            {
-              "op": "location",
-              "text": "西岸入口"
-            },
-            {
-              "op": "travel",
-              "key": "harbor",
-              "text": "west_deck"
-            }
-          ]
-        },
-        {
-          "text": "走璃知道的礁石小路（她说过，航以前常走）",
-          "nextNode": "NIGHT_GO_REEF_SECRET",
-          "trustDelta": 0,
-          "tideDelta": 0,
-          "conditions": [
-            {
-              "key": "s00_believed",
-              "op": "flag",
-              "value": 0
-            }
-          ],
-          "effects": [
-            {
-              "op": "flag",
-              "key": "plan_reef"
-            },
-            {
-              "op": "time",
-              "text": "today 22:10"
-            },
-            {
-              "op": "location",
-              "text": "西岸入口"
-            },
-            {
-              "op": "travel",
-              "key": "harbor",
-              "text": "west_deck"
-            }
-          ]
-        },
-        {
-          "trustDelta": 0,
-          "tideDelta": 0,
-          "text": "我先去准备一下",
+          "text": "先去准备一下",
           "nextNode": "END"
         }
       ]
@@ -2074,6 +1968,12 @@
           "tideDelta": 0,
           "text": "不跟他废话，硬闯",
           "nextNode": "BAD_END_A_ARREST"
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……我再想想。",
+          "nextNode": "END"
         }
       ]
     },
@@ -2092,7 +1992,7 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
-          "nextNode": "CAVE_GATE_PLAN"
+          "nextNode": "WEST_PASS_OPEN"
         }
       ]
     },
@@ -2111,7 +2011,7 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
-          "nextNode": "CAVE_GATE_PLAN"
+          "nextNode": "WEST_PASS_OPEN"
         }
       ]
     },
@@ -2147,7 +2047,7 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
-          "nextNode": "CAVE_GATE_PLAN"
+          "nextNode": "WEST_PASS_OPEN"
         }
       ]
     },
@@ -2190,6 +2090,10 @@
         {
           "op": "flag",
           "key": "late_to_cave"
+        },
+        {
+          "op": "flag",
+          "key": "renji_away"
         }
       ],
       "choices": [
@@ -2197,7 +2101,7 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
-          "nextNode": "CAVE_GATE_PLAN"
+          "nextNode": "WEST_PASS_OPEN"
         }
       ]
     },
@@ -2213,6 +2117,10 @@
         "【BAD END A · 潮雾逮捕】潮声在铁窗外倒卷——"
       ],
       "effects": [
+        {
+          "op": "cg",
+          "key": "cg_16_bad_end_a_fog"
+        },
         {
           "op": "ending",
           "key": "BAD_END_A"
@@ -2245,10 +2153,6 @@
       ],
       "effects": [
         {
-          "op": "crisisCleared",
-          "key": "west_blockade"
-        },
-        {
           "op": "time",
           "text": "today 22:40"
         },
@@ -2266,11 +2170,25 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "一起进去",
-          "nextNode": "CRISIS_VALVES",
+          "nextNode": "END",
           "effects": [
             {
               "op": "flag",
               "key": "ruri_inside"
+            },
+            {
+              "op": "flag",
+              "key": "in_cave"
+            },
+            {
+              "op": "travel",
+              "key": "reef_cave",
+              "text": "entrance"
+            },
+            {
+              "op": "tideTimer",
+              "key": "VALVES_TIME_FAIL",
+              "value": 150
             }
           ]
         },
@@ -2278,11 +2196,25 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "你在外面望风",
-          "nextNode": "CRISIS_VALVES",
+          "nextNode": "END",
           "effects": [
             {
               "op": "clearFlag",
               "key": "ruri_inside"
+            },
+            {
+              "op": "flag",
+              "key": "in_cave"
+            },
+            {
+              "op": "travel",
+              "key": "reef_cave",
+              "text": "entrance"
+            },
+            {
+              "op": "tideTimer",
+              "key": "VALVES_TIME_FAIL",
+              "value": 150
             }
           ]
         }
@@ -2391,6 +2323,21 @@
           "text": "继续",
           "nextNode": "S01_05_RECORDING"
         }
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "cg_07_console_flashback",
+          "text": "blue"
+        },
+        {
+          "op": "flag",
+          "key": "valves_done"
+        },
+        {
+          "op": "tideTimer",
+          "value": 0
+        }
       ]
     },
     {
@@ -2410,6 +2357,21 @@
           "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RECORDING"
+        }
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "cg_07_console_flashback",
+          "text": "blue"
+        },
+        {
+          "op": "flag",
+          "key": "valves_done"
+        },
+        {
+          "op": "tideTimer",
+          "value": 0
         }
       ]
     },
@@ -2433,6 +2395,14 @@
         {
           "op": "notebook",
           "text": "礁洞：璃知道自己会失踪之后，变得不要命。潮水又近了一步。"
+        },
+        {
+          "op": "flag",
+          "key": "valves_done"
+        },
+        {
+          "op": "tideTimer",
+          "value": 0
         }
       ],
       "choices": [
@@ -2461,6 +2431,12 @@
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
+      ],
+      "effects": [
+        {
+          "op": "tideTimer",
+          "value": 0
+        }
       ]
     },
     {
@@ -2480,6 +2456,12 @@
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
+      ],
+      "effects": [
+        {
+          "op": "tideTimer",
+          "value": 0
+        }
       ]
     },
     {
@@ -2498,6 +2480,12 @@
           "tideDelta": 0,
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
+        }
+      ],
+      "effects": [
+        {
+          "op": "tideTimer",
+          "value": 0
         }
       ]
     },
@@ -2542,13 +2530,37 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
-          "nextNode": "S01_05_RURI_ASK"
+          "nextNode": "S01_05_RURI_ASK",
+          "conditions": [
+            {
+              "key": "ruri_inside",
+              "op": "flag",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "S01_05_RURI_RUNS_IN",
+          "conditions": [
+            {
+              "key": "ruri_inside",
+              "op": "!flag",
+              "value": 0
+            }
+          ]
         }
       ],
       "effects": [
         {
           "op": "crisisCleared",
           "key": "reef_gate"
+        },
+        {
+          "op": "cg",
+          "key": "off"
         }
       ]
     },
@@ -2600,6 +2612,10 @@
         "【第一章 · 同一天的码头 完】"
       ],
       "effects": [
+        {
+          "op": "cg",
+          "key": "cg_13_reef_door_bell"
+        },
         {
           "op": "seal",
           "key": "s01_reef_gate",
@@ -3128,15 +3144,27 @@
       "useCinematic": false,
       "lines": [
         "墙上挂着一张旧合照：1996 年潮迎祭。",
-        "角落里站着年轻的真砂，还有……爷爷。",
-        "第三个人的脸被墨水涂掉了，只剩白大褂的一角。"
+        "角落里站着年轻的真砂。",
+        "她身边那个人的脸被墨水涂掉了，只剩白大褂的一角。"
       ],
       "choices": [
         {
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "记下合照",
-          "nextNode": "END"
+          "nextNode": "END",
+          "effects": [
+            {
+              "op": "cg",
+              "key": "off"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "cg_08_festival_photo_1996"
         }
       ]
     },
@@ -3159,7 +3187,7 @@
         },
         {
           "op": "cg",
-          "key": "cg_05_tide_mother_core",
+          "key": "cg_07_console_flashback",
           "text": "blue"
         }
       ],
@@ -3564,6 +3592,10 @@
       ],
       "effects": [
         {
+          "op": "cg",
+          "key": "cg_09_wataru_echo_pier"
+        },
+        {
           "op": "flag",
           "key": "s00_echo_full"
         },
@@ -3596,6 +3628,12 @@
           "tideDelta": 0,
           "text": "……",
           "nextNode": "S00_05_MONTAGE"
+        }
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "off"
         }
       ]
     },
@@ -3635,7 +3673,7 @@
       "effects": [
         {
           "op": "cg",
-          "key": "black"
+          "key": "cg_10_festival_hand"
         },
         {
           "op": "clearFlag",
@@ -3851,7 +3889,955 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "继续",
+          "nextNode": "WEST_PASS_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "CH1_CARD",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "——第一章　同一天的码头"
+      ],
+      "effects": [
+        {
+          "op": "chapterCard",
+          "key": "chapter_card_01",
+          "text": "第一章|同一天的码头"
+        },
+        {
+          "op": "flag",
+          "key": "ch1_card",
+          "persistent": true
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "S01_00_LOOP_START",
+          "effects": [
+            {
+              "op": "chapterCard",
+              "key": "off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S01_01_NOTEBOOK",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "行李箱最上面压着一本旧笔记本。我不记得买过它。",
+        "封面写着「回溯笔记」。前几页被撕掉了，撕口已经发黄。",
+        "剩下的第一页，是我自己的字：「第七次潮响」「照相馆暗房」「灯塔钥匙」。",
+        "……我什么时候写的？"
+      ],
+      "effects": [
+        {
+          "op": "cg",
+          "key": "cg_11_rewind_notebook"
+        },
+        {
+          "op": "flag",
+          "key": "seen_notebook",
+          "persistent": true
+        },
+        {
+          "op": "notebook",
+          "text": "回溯笔记：前几页被撕掉了。剩下的第一页写着「第七次潮响」「照相馆暗房」「灯塔钥匙」。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "合上笔记本。先去照相馆。",
+          "nextNode": "END",
+          "effects": [
+            {
+              "op": "cg",
+              "key": "off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CH1_DEMO_END",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "【第一章 · 同一天的码头　完】",
+        "第二章「证据不会自己说话」制作中。",
+        "感谢游玩。之后可以继续在岛上走走。"
+      ],
+      "effects": [
+        {
+          "op": "chapterCard",
+          "key": "chapter_card_02",
+          "text": "第二章|证据不会自己说话"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "继续",
+          "nextNode": "END",
+          "effects": [
+            {
+              "op": "chapterCard",
+              "key": "off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S01_02_STEAL_LINES",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……你好？你是——"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "抢先说出她的台词",
+          "nextNode": "S01_02_STEAL_LINES_1"
+        }
+      ]
+    },
+    {
+      "id": "S01_02_STEAL_LINES_2",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "……你怎么知道我要说什么？",
+        "（她盯着你看了很久。）",
+        "进来说。暗房里没人听得见。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "跟她进暗房",
+          "nextNode": "END",
+          "effects": [
+            {
+              "op": "flag",
+              "key": "s01_into_darkroom"
+            },
+            {
+              "op": "travel",
+              "key": "darkroom",
+              "text": "door"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NPC_RURI_DARK",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S01_02",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S01_02_DARKROOM_REVISIT"
+        },
+        {
+          "conditions": [
+            {
+              "key": "anchor_shell",
+              "op": "!anchored",
+              "value": 0
+            }
+          ],
+          "nextNode": "S01_02_SHELL_CONFIRM"
+        },
+        {
+          "conditions": [
+            {
+              "key": "drying_photos",
+              "op": "!item",
+              "value": 0
+            }
+          ],
+          "nextNode": "RURI_DARK_PUZZLE_HINT"
+        },
+        {
+          "conditions": [],
+          "nextNode": "NIGHT_PLAN"
+        }
+      ]
+    },
+    {
+      "id": "RURI_DARK_PUZZLE_HINT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "还有件事。晾架上那几张海堤的连拍，不是我挂上去的。",
+        "底片压在看片台的玻璃下面，顺序全乱了。",
+        "你要是真的“见过”，就把它们按拍的先后排给我看。"
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "暗房：把看片台上的四张底片按拍摄时间排好。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "去看片台",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "PHOTO_RACK_DONE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "16:20、16:47、17:14、17:41。码头、礁石、旧仓库、去灯塔的小路。",
+        "每隔二十七分钟，航都出现在离灯塔更近一点的地方。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "记下",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S01_02_ROUTE_FOUND",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "surprised",
+      "useCinematic": false,
+      "lines": [
+        "……16:20、16:47、17:14、17:41。每隔二十七分钟。",
+        "码头、礁石、旧仓库、通往灯塔的小路——拍的是同一个人。",
+        "是我哥。他在往灯塔走。"
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "drying_photos"
+        },
+        {
+          "op": "flag",
+          "key": "ruri_half_trust"
+        },
+        {
+          "op": "add",
+          "key": "ruriTrust",
+          "value": 1
+        },
+        {
+          "op": "notebook",
+          "text": "证据：航的移动路线——每 27 分钟出现在不同位置，一路指向旧灯塔。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "这就是能让久我先生放行的证据。",
+          "nextNode": "S01_02_ROUTE_FOUND_2"
+        }
+      ]
+    },
+    {
+      "id": "S01_02_ROUTE_FOUND_2",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "……你说什么我都想先怀疑一遍。可这几张照片骗不了人。",
+        "九点半，回暗房找我。在那之前——",
+        "你要是有空，去诊所问问凪医生。她最近也在说“同一天”。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "好",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NPC_NAGI_CLINIC",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S01_02",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "NAGI_CLINIC_EARLY"
+        },
+        {
+          "conditions": [
+            {
+              "key": "seen_S01_03",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "S01_03_CLINIC_1"
+        },
+        {
+          "conditions": [],
+          "nextNode": "NAGI_CLINIC_IDLE"
+        }
+      ]
+    },
+    {
+      "id": "NAGI_CLINIC_EARLY",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "傍晚的病人还没来。……你脸色很差。",
+        "真有事，晚上八点以后再来。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "好",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S01_03_CLINIC_1",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "“时间在重复”？",
+        "从临床角度，我应该给你开安眠药，再建议你去本土看精神科。"
+      ],
+      "effects": [
+        {
+          "op": "time",
+          "text": "12 20:00"
+        },
+        {
+          "op": "location",
+          "text": "白石诊所"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "但你没开。",
+          "nextNode": "S01_03_CLINIC_2"
+        }
+      ]
+    },
+    {
+      "id": "S01_03_CLINIC_2",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "因为今天早上，我口袋里多了一张便签。我的字迹，但我不记得写过。",
+        "上面写着：“不要让祭典钟声响满七次。”"
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "nagi_memo"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……还有呢？",
+          "nextNode": "S01_03_CLINIC_3"
+        }
+      ]
+    },
+    {
+      "id": "S01_03_CLINIC_3",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "我手上有四份病历。渔民、游客、小学生——",
+        "还有长期病房里的那位。她是我母亲。",
+        "十年来，她每天傍晚都说“同一天又来了”。我一直把它记成认知障碍。"
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "medical_records"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "如果不是呢？",
+          "nextNode": "S01_03_CLINIC_4"
+        }
+      ]
+    },
+    {
+      "id": "S01_03_CLINIC_4",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "那我这十年的病历就得全部重写。",
+        "所以请你证明给我看。这串数字我现在写下来，封进药柜——",
+        "0417-233-09。下一轮，把它带回来给我。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "seen_S01_03"
+        },
+        {
+          "op": "flag",
+          "key": "nagi_code_known",
+          "persistent": true
+        },
+        {
+          "op": "add",
+          "key": "nagiTrust",
+          "value": 1
+        },
+        {
+          "op": "notebook",
+          "text": "凪的数字：0417-233-09。下一轮，把它带回去给她。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "我会记住的。",
+          "nextNode": "S01_03_CLINIC_5"
+        }
+      ]
+    },
+    {
+      "id": "S01_03_CLINIC_5",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "母亲的病房在走廊左边。",
+        "她床头有一支旧录音笔——1996 年她工作时用的。别吵醒她。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "嗯",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NAGI_CLINIC_IDLE",
+      "speaker": "白石凪",
+      "characterId": "nagi_shiraishi",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "九点半之前回去吧。夜里的西岸，不是散步的地方。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NPC_SAWAKO",
+      "speaker": "白石佐和子",
+      "characterId": "sawako_shiraishi",
+      "emotion": "sad",
+      "useCinematic": false,
+      "lines": [
+        "……同一天，又来了。",
+        "（她望着窗外的海，好像没有看见你。）"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "WARD_RECORDER",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "床头柜上有一支老式录音笔，外壳贴着褪色的标签：S.SHIRAISHI 1996。",
+        "按下播放——先是潮水声，然后是很轻的女声：",
+        "“如果有一天我忘了，请让凪记得。”"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "recorder_heard"
+        },
+        {
+          "op": "notebook",
+          "text": "锚点线索：诊所录音笔。佐和子 1996 年用过的录音笔，现在由凪保管。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "放回原处",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NPC_RURI_WEST_CH1",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "s00_believed",
+              "op": "flag",
+              "value": 0
+            }
+          ],
+          "nextNode": "RURI_WEST_HINT_REEF"
+        },
+        {
+          "conditions": [],
+          "nextNode": "RURI_WEST_HINT"
+        }
+      ]
+    },
+    {
+      "id": "RURI_WEST_HINT",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "封锁线拉过整个入口。久我先生在正中间。",
+        "找他讲道理，还是绕右边仓库的后门——你定。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "嗯",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "RURI_WEST_HINT_REEF",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "封锁线拉过整个入口。久我先生在正中间。",
+        "……左边那片礁石，退潮的时候能走过去。我哥以前就是从那儿溜进去的。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "嗯",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "NPC_RENJI_WEST",
+      "speaker": "久我莲司",
+      "characterId": "renji_kuga",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "……"
+      ],
+      "branches": [
+        {
+          "conditions": [],
+          "nextNode": "CRISIS_RENJI_FRONT"
+        }
+      ]
+    },
+    {
+      "id": "WEST_WAREHOUSE",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "入口右边，巡查亭后面是旧渔具仓库。后门正对着防波堤。"
+      ],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "key": "crowbar",
+              "op": "!item",
+              "value": 0
+            }
+          ],
+          "nextNode": "WAREHOUSE_LOCKED"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "撬开它",
+          "nextNode": "NIGHT_GO_WAREHOUSE",
+          "conditions": [
+            {
+              "key": "crowbar",
+              "op": "item",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "算了",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "WAREHOUSE_LOCKED",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "门上挂着一把锈锁，晃一晃就掉铁屑。",
+        "要是有根撬棍……码头那边好像见过一根。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "WEST_SHADOW",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "巡查亭边上有一块灯照不到的阴影。巡逻告示上写着：22:15 换班。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "缩在这里等",
+          "nextNode": "NIGHT_GO_SHIFT"
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "不等了",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "WEST_REEF_PATH",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "这边。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "跟着璃走礁石",
+          "nextNode": "NIGHT_GO_REEF_SECRET"
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "等一下",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "WEST_PASS_OPEN",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "过来了。",
+        "礁洞在防波堤左边那条礁石路的尽头。快点，潮水不等人。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "west_pass"
+        },
+        {
+          "op": "crisisCleared",
+          "key": "west_blockade"
+        },
+        {
+          "op": "notebook",
+          "text": "过了西岸的封锁线。礁洞在防波堤左侧礁石路的尽头。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "走",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "CAVE_ENTRANCE",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "礁石之间裂开一道黑口，里面传来断断续续的人声。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "进去",
           "nextNode": "CAVE_GATE_PLAN"
+        },
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "再等等",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "VALVE_LEFT",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "左边那个阀门锈得最厉害，阀柄上缠着海草。",
+        "……手先动了。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "拧下去",
+          "nextNode": "CRISIS_VALVES"
+        }
+      ]
+    },
+    {
+      "id": "VALVE_MID",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "中间的阀门拧不动。水压从另一头顶着——",
+        "像是要先把哪边的水放掉。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "VALVE_RIGHT",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "右边的阀门拧不动。水压从另一头顶着——",
+        "像是要先把哪边的水放掉。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "VALVES_TIME_FAIL",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "潮水涨上来了。三分钟，比想象的短得多。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "CAVE_FLOOD_FAIL"
+        }
+      ]
+    },
+    {
+      "id": "NPC_RURI_CAVE",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "门边三个阀门……左边那个锈死了。",
+        "快一点，水已经到脚踝了。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "嗯",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S01_02_STEAL_LINES_1",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "“海原家的？我哥以前总提起你。”——你接下来要说这句，对吧。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "S01_02_STEAL_LINES_2"
+        }
+      ]
+    },
+    {
+      "id": "S01_05_RURI_RUNS_IN",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "洞口传来踩水的声音——璃听见了扬声器里的声音，一路跑了进来。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
+          "nextNode": "S01_05_RURI_ASK"
         }
       ]
     }

@@ -111,3 +111,15 @@
 ## 调试菜单（Play 模式）
 
 `Tide Echo/Debug (Play Mode)`：给全部装备、切到夜里、立即潮钟回溯、模拟危机失败、潮位设到浸透前一格 / 清零、调回溯代价与浸透线（直接改 RewindSettings 资源）、跳到约定夜晚、强制关闭对话、到达下一个回溯点、打印回溯点 / 线索 / 快照与“失败会回到哪”；序章跳转（潮灯屋、西岸潜行、送潮夜）与潜行状态、打印状态（含工具目标点的位置 / 照亮状态）。
+
+## 第一章场景与剧情系统（2026-12-07）
+
+- **区域**（Data/areas.json，碰撞遮罩在 Art/Maps/Collision/）：码头 harbor → 照相馆外 shop →（店门）暗房 darkroom /（左边小路顶）诊所 clinic →（左侧小间）长期病房 ward /（马路右边）潮灯屋外 inn_exterior → 潮灯屋一楼 inn；西岸防波堤 west_night（序章潜行 + 第一章封锁线）；西岸礁洞 reef_cave。
+  新图的碰撞以美术给的草稿遮罩为底，按可达性检查补宽了窄处（西岸三条潜行路线、礁洞左阀门、潮灯屋外广场、大厅相框）。
+- **配置工具**：`Tide Echo/Setup/Chapter One Content` 可重复运行——登记第一章 NPC / 调查点（位置仍由 areas.json 决定）、刷新 CG 库、回溯海岸美术、相机背景色，最后重建区域。
+- **剧情道具** `StoryPropDirector`：Resources/Story/story_props.json，按条件出现的实体（例：西岸封锁带，`west_pass` 后消失）。坐标用地图像素，Build Areas 重建不会丢。
+- **暗房底片谜题** `NegativeSortPanel`：对话效果 `negatives`（key = 排对后的节点）。背景是 cg_12 看片台，四张底片按钟上时间 16:20 → 16:47 → 17:14 → 17:41 排；鼠标或 1–4 / 退格 / 回车 / Esc。
+- **潮位门计时** `TideGateTimer`：对话效果 `tideTimer`（value = 秒，key = 超时节点；value 0 停止）。对话、转场、回溯、谜题界面打开时暂停；新周目自动停止。
+- **章节标题卡** `ChapterCardView`：对话效果 `chapterCard`（key = Resources/UI/chapter_cards 图名，text = "第一章|同一天的码头"，key off 隐藏）。
+- **道具图标**：items.json 的 `icon` → Resources/Icons/<icon>（锚定后优先 <icon>_anchored）。
+- **测试菜单** `Tide Echo/Debug Ch1`：传送到各区域、发夜间道具、直接到礁洞口。

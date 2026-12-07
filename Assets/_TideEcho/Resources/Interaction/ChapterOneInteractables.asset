@@ -157,7 +157,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u6697\u623F\u5E95\u7247"
-    position: {x: 98.76, y: 2.0533333, z: 0}
+    position: {x: 599.1929, y: -0.25714287, z: 0}
     dialogueNodeId: S00_04_DARKROOM_NEGATIVE
     evidenceId: photo_negative
     notebookEntry: "\u8BC1\u636E\uFF1A\u5F02\u5E38\u5E95\u7247\u3002\u7F16\u53F7\u3001\u65E5\u671F\u548C\u7167\u7247\u5185\u5BB9\u4E92\u76F8\u77DB\u76FE\u3002"
@@ -175,7 +175,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u6697\u623F\u4FBF\u6761"
-    position: {x: 103.69334, y: 1.92, z: 0}
+    position: {x: 601.55, y: -1.2571429, z: 0}
     dialogueNodeId: S00_05_DARKROOM_NOTE
     evidenceId: darkroom_note
     notebookEntry: "\u4FBF\u6761\uFF1A\u6F6E\u949F\u54CD\u8D77\u524D\uFF0C\u522B\u8BA9\u76F8\u673A\u5BF9\u51C6\u6D77\u9762\u3002"
@@ -193,7 +193,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u663E\u5F71\u836F\u6C34\u69FD"
-    position: {x: 97.56, y: 2.1866667, z: 0}
+    position: {x: 598.6214, y: -0.75714284, z: 0}
     dialogueNodeId: DEVELOPER_TRAY
     evidenceId: developer_tray
     notebookEntry: "\u7EBF\u7D22\uFF1A\u663E\u5F71\u6DB2\u8868\u9762\u6D6E\u7740\u50CF\u949F\u6446\u4E00\u6837\u7684\u767D\u7EBF\u3002"
@@ -210,12 +210,12 @@ MonoBehaviour:
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u7167\u7247\u667E\u67B6"
-    position: {x: 104.22667, y: 1.7866666, z: 0}
+  - displayName: "\u7167\u7247\u667E\u67B6\xB7\u770B\u7247\u53F0"
+    position: {x: 599.6929, y: 0.13571429, z: 0}
     dialogueNodeId: PHOTO_DRYING_RACK
-    evidenceId: drying_photos
-    notebookEntry: "\u7EBF\u7D22\uFF1A\u4E09\u5F20\u6D77\u5824\u7167\u7247\u663E\u5F71\u987A\u5E8F\u548C\u62CD\u6444\u65F6\u95F4\u76F8\u53CD\u3002"
-    hideHintAfterInteract: 1
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
@@ -229,7 +229,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u8BCA\u6240\u95E8\u524D\u8BB0\u5F55\u677F"
-    position: {x: 95.82667, y: 6.9866667, z: 0}
+    position: {x: 701.77, y: -3.66, z: 0}
     dialogueNodeId: CLINIC_NOTICE
     evidenceId: clinic_notice
     notebookEntry: "\u7EBF\u7D22\uFF1A\u8BCA\u6240\u8BB0\u5F55\u677F\u4E0A\u7684\u65F6\u95F4\u88AB\u6D82\u6539\u3002"
@@ -244,7 +244,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u8BCA\u6240\u836F\u67DC"
-    position: {x: 95.82667, y: 3.52, z: 0}
+    position: {x: 700.17, y: 0.24, z: 0}
     dialogueNodeId: CLINIC_MEDICINE_CABINET
     evidenceId: medicine_cabinet
     notebookEntry: "\u7EBF\u7D22\uFF1A\u836F\u67DC\u5C11\u4E86\u4E00\u5377\u7EF7\u5E26\uFF0C\u767B\u8BB0\u65F6\u95F4\u4E5F\u662F
@@ -447,7 +447,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u6655\u5012\u7684\u6E14\u6C11"
-    position: {x: 201.07, y: 2.44, z: 0}
+    position: {x: 197.97, y: -2.56, z: 0}
     dialogueNodeId: S00_03_FISHERMAN
     evidenceId: 
     notebookEntry: 
@@ -468,7 +468,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u5927\u5385\u76F8\u6846"
-    position: {x: 197.07, y: -1.56, z: 0}
+    position: {x: 196.92, y: 0.24, z: 0}
     dialogueNodeId: S00_03_PHOTO_FRAME
     evidenceId: festival_photo_1996
     notebookEntry: "\u7EBF\u7D22\uFF1A1996 \u5E74\u6F6E\u8FCE\u796D\u5408\u7167\u3002\u5E74\u8F7B\u7684\u771F\u7802\u3001\u7237\u7237\uFF0C\u8FD8\u6709\u4E00\u4E2A\u88AB\u58A8\u6C34\u6D82\u6389\u7684\u7814\u7A76\u5458\u3002"
@@ -534,7 +534,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u5BA2\u623F"
-    position: {x: 202.47, y: -4.06, z: 0}
+    position: {x: 203.41, y: 5.14, z: 0}
     dialogueNodeId: S00_03_GUESTROOM
     evidenceId: 
     notebookEntry: 
@@ -550,6 +550,177 @@ MonoBehaviour:
       op: flag
       value: 0
     - key: s00_night
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u5E8A\u5934\u7684\u5F55\u97F3\u7B14"
+    position: {x: 799.8905, y: 0.54285717, z: 0}
+    dialogueNodeId: WARD_RECORDER
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u65E7\u6E14\u5177\u4ED3\u5E93\u540E\u95E8"
+    position: {x: 303.24, y: -9.82, z: 0}
+    dialogueNodeId: WEST_WAREHOUSE
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: west_pass
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u5DE1\u67E5\u4EAD\u8FB9\u7684\u9634\u5F71"
+    position: {x: 302.64, y: -12.22, z: 0}
+    dialogueNodeId: WEST_SHADOW
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: west_pass
+      op: '!flag'
+      value: 0
+    - key: patrol_notice
+      op: item
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u9000\u6F6E\u7684\u7901\u77F3\u5C0F\u8DEF"
+    position: {x: 296.7, y: -10.62, z: 0}
+    dialogueNodeId: WEST_REEF_PATH
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: west_pass
+      op: '!flag'
+      value: 0
+    - key: s00_believed
+      op: flag
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u7901\u6D1E\u5165\u53E3"
+    position: {x: 293.24, y: 7.52, z: 0}
+    dialogueNodeId: CAVE_ENTRANCE
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: west_pass
+      op: flag
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u9508\u6B7B\u7684\u9600\u95E8\uFF08\u5DE6\uFF09"
+    position: {x: 898.0182, y: 3.4, z: 0}
+    dialogueNodeId: VALVE_LEFT
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u9600\u95E8\uFF08\u4E2D\uFF09"
+    position: {x: 899.88184, y: 3.3818183, z: 0}
+    dialogueNodeId: VALVE_MID
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u9600\u95E8\uFF08\u53F3\uFF09"
+    position: {x: 902.0182, y: 3.8090909, z: 0}
+    dialogueNodeId: VALVE_RIGHT
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
       op: '!flag'
       value: 0
     requiredTool: 0

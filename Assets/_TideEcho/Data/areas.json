@@ -1,554 +1,910 @@
 {
-  "note": "像素坐标以地图左上角为原点。由 Tools/MapAuthoring 生成，可直接手改后重新运行 Tide Echo/Map/Build Areas From Painted Maps。",
-  "areas": [
+ "note": "像素坐标以地图左上角为原点。由 Tools/MapAuthoring 生成，可直接手改后重新运行 Tide Echo/Map/Build Areas From Painted Maps。",
+ "areas": [
+  {
+   "id": "harbor",
+   "displayName": "星见岛码头",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/02_harbor_day_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/harbor_walkable.png",
+   "pixelsPerUnit": 40,
+   "cellPixels": 8,
+   "origin": [
+    0,
+    0
+   ],
+   "cameraSize": 5.0,
+   "spawns": [
     {
-      "id": "harbor",
-      "displayName": "星见岛码头",
-      "mapSprite": "Assets/_TideEcho/Art/Maps/02_harbor_day_map.png",
-      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/harbor_walkable.png",
-      "pixelsPerUnit": 40,
-      "cellPixels": 8,
-      "origin": [
-        0,
-        0
-      ],
-      "cameraSize": 5.0,
-      "spawns": [
-        {
-          "id": "dock",
-          "px": [
-            575,
-            1220
-          ]
-        },
-        {
-          "id": "north",
-          "px": [
-            560,
-            75
-          ]
-        },
-        {
-          "id": "east_path",
-          "px": [
-            980,
-            860
-          ]
-        },
-        {
-          "id": "west_deck",
-          "px": [
-            560,
-            690
-          ]
-        }
-      ],
-      "exits": [
-        {
-          "id": "to_shop",
-          "rect": [
-            512,
-            0,
-            606,
-            20
-          ],
-          "targetArea": "shop",
-          "targetSpawn": "road_left"
-        }
-      ],
-      "npcs": [
-        {
-          "characterId": "wataru_nanase",
-          "px": [
-            380,
-            700
-          ]
-        },
-        {
-          "characterId": "renji_kuga",
-          "px": [
-            560,
-            170
-          ]
-        },
-        {
-          "characterId": "ruri_nanase",
-          "spawnId": "ruri_night",
-          "px": [
-            560,
-            745
-          ]
-        }
-      ],
-      "interactions": [
-        {
-          "dialogueNodeId": "GET_SHELL",
-          "px": [
-            585,
-            1110
-          ]
-        },
-        {
-          "dialogueNodeId": "DOCK_LOOK_AROUND",
-          "px": [
-            735,
-            1030
-          ]
-        },
-        {
-          "dialogueNodeId": "HARBOR_WET_FOOTPRINTS",
-          "px": [
-            577,
-            820
-          ]
-        },
-        {
-          "dialogueNodeId": "TIDE_GAUGE",
-          "px": [
-            690,
-            805
-          ]
-        },
-        {
-          "dialogueNodeId": "BREAKWATER_LAMP",
-          "px": [
-            290,
-            705
-          ]
-        },
-        {
-          "dialogueNodeId": "WAREHOUSE_DOOR",
-          "px": [
-            640,
-            300
-          ]
-        },
-        {
-          "dialogueNodeId": "KUGA_PATROL_NOTICE",
-          "px": [
-            585,
-            110
-          ]
-        },
-        {
-          "dialogueNodeId": "LIGHTHOUSE_BLOCKADE",
-          "px": [
-            400,
-            320
-          ]
-        },
-        {
-          "dialogueNodeId": "REWIND_TEST",
-          "px": [
-            460,
-            230
-          ]
-        },
-        {
-          "dialogueNodeId": "GET_FLASHLIGHT",
-          "px": [
-            585,
-            1180
-          ]
-        },
-        {
-          "dialogueNodeId": "GET_CROWBAR",
-          "px": [
-            700,
-            455
-          ]
-        },
-        {
-          "dialogueNodeId": "CROWBAR_CRATE",
-          "px": [
-            628,
-            1082
-          ]
-        },
-        {
-          "dialogueNodeId": "CAMERA_ECHO_TRACE",
-          "px": [
-            365,
-            675
-          ]
-        },
-        {
-          "dialogueNodeId": "FLASH_BLUE_FILM",
-          "px": [
-            560,
-            930
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_01_CREW",
-          "px": [
-            540,
-            1300
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_01_BANNER",
-          "px": [
-            600,
-            240
-          ]
-        }
-      ],
-      "nightDarkness": 1.0
+     "id": "dock",
+     "px": [
+      575,
+      1220
+     ]
     },
     {
-      "id": "shop",
-      "displayName": "七濑照相馆",
-      "mapSprite": "Assets/_TideEcho/Art/Maps/04_camera_shop_exterior_map.png",
-      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/shop_walkable.png",
-      "pixelsPerUnit": 75,
-      "cellPixels": 8,
-      "origin": [
-        100,
-        0
-      ],
-      "cameraSize": 4.0,
-      "spawns": [
-        {
-          "id": "road_left",
-          "px": [
-            60,
-            900
-          ]
-        },
-        {
-          "id": "door",
-          "px": [
-            640,
-            540
-          ]
-        },
-        {
-          "id": "alley_top",
-          "px": [
-            230,
-            60
-          ]
-        },
-        {
-          "id": "road_right",
-          "px": [
-            1030,
-            720
-          ]
-        }
-      ],
-      "exits": [
-        {
-          "id": "to_harbor",
-          "rect": [
-            0,
-            760,
-            18,
-            1045
-          ],
-          "targetArea": "harbor",
-          "targetSpawn": "north"
-        },
-        {
-          "id": "to_inn",
-          "rect": [
-            1068,
-            640,
-            1086,
-            800
-          ],
-          "targetArea": "inn",
-          "targetSpawn": "door"
-        }
-      ],
-      "npcs": [
-        {
-          "characterId": "ruri_nanase",
-          "px": [
-            600,
-            530
-          ]
-        },
-        {
-          "characterId": "nagi_shiraishi",
-          "px": [
-            230,
-            330
-          ]
-        },
-        {
-          "characterId": "masago_mido",
-          "px": [
-            960,
-            700
-          ]
-        }
-      ],
-      "interactions": [
-        {
-          "dialogueNodeId": "NPC_RURI",
-          "px": [
-            640,
-            500
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_03_WATARU_PHOTO",
-          "px": [
-            500,
-            515
-          ]
-        },
-        {
-          "dialogueNodeId": "CAMERA_TUTORIAL",
-          "px": [
-            770,
-            525
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_04_DARKROOM_NEGATIVE",
-          "px": [
-            450,
-            570
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_05_DARKROOM_NOTE",
-          "px": [
-            820,
-            580
-          ]
-        },
-        {
-          "dialogueNodeId": "DEVELOPER_TRAY",
-          "px": [
-            360,
-            560
-          ]
-        },
-        {
-          "dialogueNodeId": "PHOTO_DRYING_RACK",
-          "px": [
-            860,
-            590
-          ]
-        },
-        {
-          "dialogueNodeId": "CLINIC_NOTICE",
-          "px": [
-            230,
-            200
-          ]
-        },
-        {
-          "dialogueNodeId": "CLINIC_MEDICINE_CABINET",
-          "px": [
-            230,
-            460
-          ]
-        },
-        {
-          "dialogueNodeId": "SHRINE_APPROACH_LOCKED",
-          "px": [
-            1000,
-            690
-          ]
-        },
-        {
-          "dialogueNodeId": "SHRINE_WATER_BASIN",
-          "px": [
-            900,
-            760
-          ]
-        }
-      ],
-      "nightDarkness": 1.0
+     "id": "north",
+     "px": [
+      560,
+      75
+     ]
     },
     {
-      "id": "inn",
-      "displayName": "潮灯屋",
-      "mapSprite": "Assets/_TideEcho/Art/Maps/06_clinic_interior_map.png",
-      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/inn_walkable.png",
-      "pixelsPerUnit": 100,
-      "cellPixels": 8,
-      "origin": [
-        200,
-        0
-      ],
-      "cameraSize": 3.0,
-      "spawns": [
-        {
-          "id": "door",
-          "px": [
-            545,
-            1170
-          ]
-        }
-      ],
-      "exits": [
-        {
-          "id": "to_shop",
-          "rect": [
-            470,
-            1285,
-            620,
-            1300
-          ],
-          "targetArea": "shop",
-          "targetSpawn": "road_right"
-        }
-      ],
-      "npcs": [
-        {
-          "spawnId": "masago_inn",
-          "characterId": "masago_mido",
-          "px": [
-            470,
-            760
-          ]
-        },
-        {
-          "spawnId": "nagi_inn",
-          "characterId": "nagi_shiraishi",
-          "px": [
-            600,
-            430
-          ]
-        }
-      ],
-      "interactions": [
-        {
-          "dialogueNodeId": "S00_03_FISHERMAN",
-          "px": [
-            650,
-            480
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_03_PHOTO_FRAME",
-          "px": [
-            250,
-            880
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_03_GUESTROOM",
-          "px": [
-            790,
-            1130
-          ]
-        }
-      ],
-      "nightDarkness": 0.35
+     "id": "east_path",
+     "px": [
+      980,
+      860
+     ]
     },
     {
-      "id": "west_night",
-      "displayName": "西岸防波堤",
-      "mapSprite": "Assets/_TideEcho/Art/Maps/03_harbor_night_map.png",
-      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/west_night_walkable.png",
-      "pixelsPerUnit": 40,
-      "cellPixels": 8,
-      "origin": [
-        300,
-        0
-      ],
-      "cameraSize": 6.0,
-      "spawns": [
-        {
-          "id": "entrance",
-          "px": [
-            512,
-            1310
-          ]
-        },
-        {
-          "id": "goal",
-          "px": [
-            238,
-            700
-          ]
-        }
-      ],
-      "exits": [],
-      "npcs": [
-        {
-          "spawnId": "ruri_west",
-          "characterId": "ruri_nanase",
-          "px": [
-            238,
-            680
-          ]
-        },
-        {
-          "spawnId": "wataru_west",
-          "characterId": "wataru_nanase",
-          "px": [
-            238,
-            585
-          ]
-        }
-      ],
-      "interactions": [],
-      "nightDarkness": 0.6
-    },
-    {
-      "id": "festival",
-      "displayName": "送潮夜·祭典广场",
-      "mapSprite": "Assets/_TideEcho/Art/Maps/10_festival_shrine_plaza_map.png",
-      "walkMask": "Assets/_TideEcho/Art/Maps/Collision/festival_walkable.png",
-      "pixelsPerUnit": 45,
-      "cellPixels": 8,
-      "origin": [
-        400,
-        0
-      ],
-      "cameraSize": 5.0,
-      "spawns": [
-        {
-          "id": "entrance",
-          "px": [
-            545,
-            1320
-          ]
-        },
-        {
-          "id": "plaza",
-          "px": [
-            545,
-            960
-          ]
-        }
-      ],
-      "exits": [],
-      "npcs": [
-        {
-          "spawnId": "masago_fest",
-          "characterId": "masago_mido",
-          "px": [
-            700,
-            560
-          ]
-        }
-      ],
-      "interactions": [
-        {
-          "dialogueNodeId": "S00_05_RURI_CAMERA",
-          "px": [
-            380,
-            830
-          ]
-        },
-        {
-          "dialogueNodeId": "S00_05_LIGHTHOUSE",
-          "px": [
-            545,
-            300
-          ]
-        }
-      ],
-      "nightDarkness": 0.25
+     "id": "west_deck",
+     "px": [
+      560,
+      690
+     ]
     }
-  ]
+   ],
+   "exits": [
+    {
+     "id": "to_shop",
+     "rect": [
+      512,
+      0,
+      606,
+      20
+     ],
+     "targetArea": "shop",
+     "targetSpawn": "road_left"
+    }
+   ],
+   "npcs": [
+    {
+     "characterId": "wataru_nanase",
+     "px": [
+      380,
+      700
+     ]
+    },
+    {
+     "characterId": "renji_kuga",
+     "px": [
+      560,
+      170
+     ]
+    },
+    {
+     "characterId": "ruri_nanase",
+     "spawnId": "ruri_night",
+     "px": [
+      560,
+      745
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "GET_SHELL",
+     "px": [
+      585,
+      1110
+     ]
+    },
+    {
+     "dialogueNodeId": "DOCK_LOOK_AROUND",
+     "px": [
+      735,
+      1030
+     ]
+    },
+    {
+     "dialogueNodeId": "HARBOR_WET_FOOTPRINTS",
+     "px": [
+      577,
+      820
+     ]
+    },
+    {
+     "dialogueNodeId": "TIDE_GAUGE",
+     "px": [
+      690,
+      805
+     ]
+    },
+    {
+     "dialogueNodeId": "BREAKWATER_LAMP",
+     "px": [
+      290,
+      705
+     ]
+    },
+    {
+     "dialogueNodeId": "WAREHOUSE_DOOR",
+     "px": [
+      640,
+      300
+     ]
+    },
+    {
+     "dialogueNodeId": "KUGA_PATROL_NOTICE",
+     "px": [
+      585,
+      110
+     ]
+    },
+    {
+     "dialogueNodeId": "LIGHTHOUSE_BLOCKADE",
+     "px": [
+      400,
+      320
+     ]
+    },
+    {
+     "dialogueNodeId": "REWIND_TEST",
+     "px": [
+      460,
+      230
+     ]
+    },
+    {
+     "dialogueNodeId": "GET_FLASHLIGHT",
+     "px": [
+      585,
+      1180
+     ]
+    },
+    {
+     "dialogueNodeId": "GET_CROWBAR",
+     "px": [
+      700,
+      455
+     ]
+    },
+    {
+     "dialogueNodeId": "CROWBAR_CRATE",
+     "px": [
+      628,
+      1082
+     ]
+    },
+    {
+     "dialogueNodeId": "CAMERA_ECHO_TRACE",
+     "px": [
+      365,
+      675
+     ]
+    },
+    {
+     "dialogueNodeId": "FLASH_BLUE_FILM",
+     "px": [
+      560,
+      930
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_01_CREW",
+     "px": [
+      540,
+      1300
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_01_BANNER",
+     "px": [
+      600,
+      240
+     ]
+    }
+   ],
+   "nightDarkness": 1.0
+  },
+  {
+   "id": "shop",
+   "displayName": "七濑照相馆",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/04_camera_shop_exterior_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/shop_walkable.png",
+   "pixelsPerUnit": 75,
+   "cellPixels": 8,
+   "origin": [
+    100,
+    0
+   ],
+   "cameraSize": 4.0,
+   "spawns": [
+    {
+     "id": "road_left",
+     "px": [
+      60,
+      900
+     ]
+    },
+    {
+     "id": "door",
+     "px": [
+      640,
+      540
+     ]
+    },
+    {
+     "id": "alley_top",
+     "px": [
+      230,
+      60
+     ]
+    },
+    {
+     "id": "road_right",
+     "px": [
+      1030,
+      720
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_harbor",
+     "rect": [
+      0,
+      760,
+      18,
+      1045
+     ],
+     "targetArea": "harbor",
+     "targetSpawn": "north"
+    },
+    {
+     "id": "to_inn",
+     "rect": [
+      1068,
+      640,
+      1086,
+      800
+     ],
+     "targetArea": "inn_exterior",
+     "targetSpawn": "road"
+    },
+    {
+     "id": "to_darkroom",
+     "rect": [
+      575,
+      466,
+      705,
+      478
+     ],
+     "targetArea": "darkroom",
+     "targetSpawn": "door"
+    },
+    {
+     "id": "to_clinic",
+     "rect": [
+      172,
+      0,
+      252,
+      14
+     ],
+     "targetArea": "clinic",
+     "targetSpawn": "door"
+    }
+   ],
+   "npcs": [
+    {
+     "characterId": "ruri_nanase",
+     "px": [
+      600,
+      530
+     ]
+    },
+    {
+     "characterId": "nagi_shiraishi",
+     "px": [
+      230,
+      330
+     ]
+    },
+    {
+     "characterId": "masago_mido",
+     "px": [
+      960,
+      700
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "NPC_RURI",
+     "px": [
+      640,
+      500
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_03_WATARU_PHOTO",
+     "px": [
+      500,
+      515
+     ]
+    },
+    {
+     "dialogueNodeId": "CAMERA_TUTORIAL",
+     "px": [
+      770,
+      525
+     ]
+    },
+    {
+     "dialogueNodeId": "SHRINE_APPROACH_LOCKED",
+     "px": [
+      1000,
+      690
+     ]
+    },
+    {
+     "dialogueNodeId": "SHRINE_WATER_BASIN",
+     "px": [
+      900,
+      760
+     ]
+    }
+   ],
+   "nightDarkness": 1.0
+  },
+  {
+   "id": "inn",
+   "displayName": "潮灯屋",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/12_inn_1f_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/inn1f_walkable.png",
+   "pixelsPerUnit": 100,
+   "cellPixels": 8,
+   "origin": [
+    200,
+    0
+   ],
+   "cameraSize": 3.2,
+   "spawns": [
+    {
+     "id": "door",
+     "px": [
+      480,
+      1110
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_exterior",
+     "rect": [
+      300,
+      1172,
+      690,
+      1186
+     ],
+     "targetArea": "inn_exterior",
+     "targetSpawn": "door"
+    }
+   ],
+   "npcs": [
+    {
+     "spawnId": "masago_inn",
+     "characterId": "masago_mido",
+     "px": [
+      540,
+      640
+     ]
+    },
+    {
+     "spawnId": "nagi_inn",
+     "characterId": "nagi_shiraishi",
+     "px": [
+      365,
+      880
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "S00_03_FISHERMAN",
+     "px": [
+      340,
+      980
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_03_PHOTO_FRAME",
+     "px": [
+      235,
+      700
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_03_GUESTROOM",
+     "px": [
+      884,
+      210
+     ]
+    }
+   ],
+   "nightDarkness": 0.35
+  },
+  {
+   "id": "west_night",
+   "displayName": "西岸防波堤",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/14_west_breakwater_night_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/west_breakwater_walkable.png",
+   "pixelsPerUnit": 50,
+   "cellPixels": 8,
+   "origin": [
+    300,
+    0
+   ],
+   "cameraSize": 6.0,
+   "spawns": [
+    {
+     "id": "entrance",
+     "px": [
+      540,
+      1385
+     ]
+    },
+    {
+     "id": "goal",
+     "px": [
+      543,
+      330
+     ]
+    },
+    {
+     "id": "cave_mouth",
+     "px": [
+      215,
+      350
+     ]
+    }
+   ],
+   "exits": [],
+   "npcs": [
+    {
+     "spawnId": "ruri_west",
+     "characterId": "ruri_nanase",
+     "px": [
+      528,
+      262
+     ]
+    },
+    {
+     "spawnId": "wataru_west",
+     "characterId": "wataru_nanase",
+     "px": [
+      548,
+      208
+     ]
+    },
+    {
+     "spawnId": "renji_west",
+     "characterId": "renji_kuga",
+     "px": [
+      540,
+      1215
+     ]
+    },
+    {
+     "spawnId": "ruri_west_ch1",
+     "characterId": "ruri_nanase",
+     "px": [
+      455,
+      1330
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "WEST_WAREHOUSE",
+     "px": [
+      705,
+      1215
+     ]
+    },
+    {
+     "dialogueNodeId": "WEST_SHADOW",
+     "px": [
+      675,
+      1335
+     ]
+    },
+    {
+     "dialogueNodeId": "WEST_REEF_PATH",
+     "px": [
+      378,
+      1255
+     ]
+    },
+    {
+     "dialogueNodeId": "CAVE_ENTRANCE",
+     "px": [
+      205,
+      348
+     ]
+    }
+   ],
+   "nightDarkness": 0.6
+  },
+  {
+   "id": "festival",
+   "displayName": "送潮夜·祭典广场",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/10_festival_shrine_plaza_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/festival_walkable.png",
+   "pixelsPerUnit": 45,
+   "cellPixels": 8,
+   "origin": [
+    400,
+    0
+   ],
+   "cameraSize": 5.0,
+   "spawns": [
+    {
+     "id": "entrance",
+     "px": [
+      545,
+      1320
+     ]
+    },
+    {
+     "id": "plaza",
+     "px": [
+      545,
+      960
+     ]
+    }
+   ],
+   "exits": [],
+   "npcs": [
+    {
+     "spawnId": "masago_fest",
+     "characterId": "masago_mido",
+     "px": [
+      700,
+      560
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "S00_05_RURI_CAMERA",
+     "px": [
+      380,
+      830
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_05_LIGHTHOUSE",
+     "px": [
+      545,
+      300
+     ]
+    }
+   ],
+   "nightDarkness": 0.25
+  },
+  {
+   "id": "inn_exterior",
+   "displayName": "潮灯屋外",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/31_inn_exterior_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/inn_exterior_walkable.png",
+   "pixelsPerUnit": 90,
+   "cellPixels": 8,
+   "origin": [
+    500,
+    0
+   ],
+   "cameraSize": 4.5,
+   "spawns": [
+    {
+     "id": "road",
+     "px": [
+      450,
+      1330
+     ]
+    },
+    {
+     "id": "door",
+     "px": [
+      468,
+      975
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_shop",
+     "rect": [
+      268,
+      1432,
+      646,
+      1447
+     ],
+     "targetArea": "shop",
+     "targetSpawn": "road_right"
+    },
+    {
+     "id": "to_inn",
+     "rect": [
+      440,
+      876,
+      500,
+      890
+     ],
+     "targetArea": "inn",
+     "targetSpawn": "door"
+    }
+   ],
+   "npcs": [],
+   "interactions": [],
+   "nightDarkness": 0.4
+  },
+  {
+   "id": "darkroom",
+   "displayName": "七濑照相馆·暗房",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/13_darkroom_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/darkroom_walkable.png",
+   "pixelsPerUnit": 140,
+   "cellPixels": 8,
+   "origin": [
+    600,
+    0
+   ],
+   "cameraSize": 3.6,
+   "spawns": [
+    {
+     "id": "door",
+     "px": [
+      525,
+      1290
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_shop",
+     "rect": [
+      458,
+      1426,
+      596,
+      1440
+     ],
+     "targetArea": "shop",
+     "targetSpawn": "door"
+    }
+   ],
+   "npcs": [
+    {
+     "spawnId": "ruri_darkroom",
+     "characterId": "ruri_nanase",
+     "px": [
+      620,
+      780
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "PHOTO_DRYING_RACK",
+     "px": [
+      500,
+      705
+     ]
+    },
+    {
+     "dialogueNodeId": "DEVELOPER_TRAY",
+     "px": [
+      350,
+      830
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_04_DARKROOM_NEGATIVE",
+     "px": [
+      430,
+      760
+     ]
+    },
+    {
+     "dialogueNodeId": "S00_05_DARKROOM_NOTE",
+     "px": [
+      760,
+      900
+     ]
+    }
+   ],
+   "nightDarkness": 0.0
+  },
+  {
+   "id": "clinic",
+   "displayName": "白石诊所",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/06_clinic_interior_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/clinic_walkable.png",
+   "pixelsPerUnit": 100,
+   "cellPixels": 8,
+   "origin": [
+    700,
+    0
+   ],
+   "cameraSize": 3.2,
+   "spawns": [
+    {
+     "id": "door",
+     "px": [
+      545,
+      1170
+     ]
+    },
+    {
+     "id": "from_ward",
+     "px": [
+      390,
+      548
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_shop",
+     "rect": [
+      470,
+      1285,
+      620,
+      1300
+     ],
+     "targetArea": "shop",
+     "targetSpawn": "alley_top"
+    },
+    {
+     "id": "to_ward",
+     "rect": [
+      158,
+      542,
+      170,
+      572
+     ],
+     "targetArea": "ward",
+     "targetSpawn": "door"
+    }
+   ],
+   "npcs": [
+    {
+     "spawnId": "nagi_clinic",
+     "characterId": "nagi_shiraishi",
+     "px": [
+      450,
+      700
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "CLINIC_NOTICE",
+     "px": [
+      720,
+      1090
+     ]
+    },
+    {
+     "dialogueNodeId": "CLINIC_MEDICINE_CABINET",
+     "px": [
+      560,
+      700
+     ]
+    }
+   ],
+   "nightDarkness": 0.3
+  },
+  {
+   "id": "ward",
+   "displayName": "白石诊所·长期病房",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/16_clinic_ward_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/ward_walkable.png",
+   "pixelsPerUnit": 210,
+   "cellPixels": 8,
+   "origin": [
+    800,
+    0
+   ],
+   "cameraSize": 3.4,
+   "spawns": [
+    {
+     "id": "door",
+     "px": [
+      520,
+      1240
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_clinic",
+     "rect": [
+      372,
+      1422,
+      688,
+      1438
+     ],
+     "targetArea": "clinic",
+     "targetSpawn": "from_ward"
+    }
+   ],
+   "npcs": [
+    {
+     "spawnId": "sawako_ward",
+     "characterId": "sawako_shiraishi",
+     "px": [
+      300,
+      420
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "WARD_RECORDER",
+     "px": [
+      520,
+      610
+     ]
+    }
+   ],
+   "nightDarkness": 0.2
+  },
+  {
+   "id": "reef_cave",
+   "displayName": "西岸礁洞",
+   "mapSprite": "Assets/_TideEcho/Art/Maps/15_reef_cave_map.png",
+   "walkMask": "Assets/_TideEcho/Art/Maps/Collision/reef_cave_walkable.png",
+   "pixelsPerUnit": 110,
+   "cellPixels": 8,
+   "origin": [
+    900,
+    0
+   ],
+   "cameraSize": 4.0,
+   "spawns": [
+    {
+     "id": "entrance",
+     "px": [
+      420,
+      1300
+     ]
+    }
+   ],
+   "exits": [],
+   "npcs": [
+    {
+     "spawnId": "ruri_cave",
+     "characterId": "ruri_nanase",
+     "px": [
+      650,
+      430
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "dialogueNodeId": "VALVE_LEFT",
+     "px": [
+      325,
+      350
+     ]
+    },
+    {
+     "dialogueNodeId": "VALVE_MID",
+     "px": [
+      530,
+      352
+     ]
+    },
+    {
+     "dialogueNodeId": "VALVE_RIGHT",
+     "px": [
+      765,
+      305
+     ]
+    }
+   ],
+   "nightDarkness": 0.75
+  }
+ ]
 }

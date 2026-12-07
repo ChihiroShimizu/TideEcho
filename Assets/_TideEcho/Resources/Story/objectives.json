@@ -39,7 +39,7 @@
     },
     {
       "id": "s00_stealth",
-      "text": "避开巡查的手电，到防波堤西侧的长栈桥找璃。被发现就换一条路。",
+      "text": "避开巡查的手电，到防波堤尽头的长栈桥找璃。三条路：中间主路、左边礁石滩、右边旧渔船。被发现就换一条路。",
       "conditions": [
         {
           "key": "loopIndex",
@@ -86,6 +86,80 @@
       ]
     },
     {
+      "id": "ch1_done",
+      "text": "第一章已完成。第二章制作中——可以继续在岛上走走。",
+      "conditions": [
+        {
+          "key": "ch1_cleared",
+          "op": "flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_valves",
+      "text": "打开防水门旁的阀门。右边的水位计涨满之前。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "in_cave",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "valves_done",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_cave",
+      "text": "沿防波堤左边的礁石路走到尽头，进入礁洞。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "west_pass",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "in_cave",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_west",
+      "text": "过封锁线：找久我先生出示证据，或撬开右边仓库的后门，或等 22:15 换班。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "night_go",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "west_pass",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
       "id": "loop_find_ruri",
       "text": "回到照相馆找璃——这一次，抢先说出她要说的话。",
       "conditions": [
@@ -95,12 +169,25 @@
           "value": 1
         },
         {
-          "key": "anchor_shell",
-          "op": "!anchored"
+          "key": "s01_into_darkroom",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_talk_ruri",
+      "text": "在暗房里跟璃说话。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
         },
         {
           "key": "seen_S01_02",
-          "op": "!flag"
+          "op": "!flag",
+          "value": 0
         }
       ]
     },
@@ -115,17 +202,19 @@
         },
         {
           "key": "anchor_shell",
-          "op": "!anchored"
+          "op": "!anchored",
+          "value": 0
         },
         {
           "key": "anchor_shell",
-          "op": "!item"
+          "op": "!item",
+          "value": 0
         }
       ]
     },
     {
       "id": "loop_show_shell",
-      "text": "把裂纹贝壳拿给璃看。",
+      "text": "把裂纹贝壳拿给暗房里的璃看。",
       "conditions": [
         {
           "key": "loopIndex",
@@ -134,13 +223,46 @@
         },
         {
           "key": "anchor_shell",
-          "op": "!anchored"
+          "op": "!anchored",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_puzzle",
+      "text": "在暗房的看片台上，把四张底片按拍摄时间排好。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "drying_photos",
+          "op": "!item",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_clinic",
+      "text": "（可选）去诊所找凪医生：照相馆左边的小路往上走。准备好了就回暗房找璃。",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "seen_S01_03",
+          "op": "!flag",
+          "value": 0
         }
       ]
     },
     {
       "id": "loop_wait_night",
-      "text": "准备好照明、证据和工具，再找璃商量今晚怎么去西岸。",
+      "text": "准备好照明、证据和工具，回暗房找璃商量今晚怎么去西岸。",
       "conditions": [
         {
           "key": "loopIndex",

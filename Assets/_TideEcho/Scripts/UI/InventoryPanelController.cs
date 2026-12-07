@@ -640,6 +640,14 @@ namespace TideEcho
                 }
             }
 
+            if (!string.IsNullOrEmpty(item.icon))
+            {
+                var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
+                Sprite s = null;
+                if (state != null && state.IsAnchored(item.id)) s = Resources.Load<Sprite>("Icons/" + item.icon + "_anchored");
+                if (s == null) s = Resources.Load<Sprite>("Icons/" + item.icon);
+                if (s != null) return s;
+            }
             if (IsTool(item) && defaultToolIcon != null) return defaultToolIcon;
             if (IsClue(item) && defaultClueIcon != null) return defaultClueIcon;
             return defaultItemIcon;

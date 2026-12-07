@@ -17,6 +17,8 @@ namespace TideEcho
     ///          "screenFlash"（text=white/blue/red/black，value=毫秒）  "cg"（key=CG 名，"off" 隐藏；text=blue 为蓝色调闪回）
     ///          "refillBattery"（手电充满）
     ///          "checkpoint"（key=回溯点 id：到达危机前的决策节点，当场拍快照；写在决策之前）
+    ///          "negatives"（key=排对底片后进入的节点；对话结束后打开看片台）
+    ///          "tideTimer"（value=秒数，key=超时节点；value=0 停止）
     ///          "crisisCleared"（key=危机 id：危机解决，潮位按 RewindSettings 退回，默认从头计算）
     ///          "rewind" 的 key 还可以是 Story（剧情强制回溯，默认不涨潮）
     ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
@@ -141,6 +143,15 @@ namespace TideEcho
                     break;
                 case "checkpoint":
                     game.TimeLoop?.MarkCheckpoint(e.key);
+                    break;
+                case "chapterCard":
+                    ChapterCardView.Show(e.key, e.text);
+                    break;
+                case "negatives":
+                    NegativeSortPanel.OpenAfterDialogue(e.key);
+                    break;
+                case "tideTimer":
+                    if (e.value > 0) TideGateTimer.Begin(e.value, e.key); else TideGateTimer.Stop();
                     break;
                 case "crisisCleared":
                     game.TimeLoop?.MarkCrisisCleared(e.key);

@@ -93,7 +93,12 @@ namespace TideEcho.EditorTools
         }
 
         [MenuItem(Menu + "Dialogue: Force End")]
-        private static void ForceEndDialogue() => TideEchoGame.Instance?.Dialogue?.ForceEnd();
+        private static void ForceEndDialogue()
+        {
+            TideEchoGame.Instance?.Dialogue?.ForceEnd();
+            CgView.Instance?.HideImmediate();   // 强制结束时不会走到关 CG 的那一句
+            ChapterCardView.Hide();
+        }
 
         [MenuItem(Menu + "Checkpoint: Reach Next")]
         private static void ReachNext()

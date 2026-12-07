@@ -12,6 +12,8 @@ namespace TideEcho
         public string type;
         public string toolType;
         public string description;
+        [Tooltip("Resources/Icons 下的图标名（不含扩展名）。锚定后优先用 <icon>_anchored。")]
+        public string icon;
     }
 
     [System.Serializable]

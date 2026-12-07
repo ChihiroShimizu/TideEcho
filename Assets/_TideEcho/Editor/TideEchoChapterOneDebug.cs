@@ -1,0 +1,63 @@
+using UnityEditor;
+using UnityEngine;
+
+namespace TideEcho.EditorTools
+{
+    /// <summary>第一章测试用：传送到各区域、发测试道具。只在 Play 模式可用。</summary>
+    public static class TideEchoChapterOneDebug
+    {
+        private const string Menu = "Tide Echo/Debug Ch1/";
+
+        private static void Go(string area, string spawn)
+        {
+            if (AreaManager.Instance == null) return;
+            AreaManager.Instance.Travel(area, spawn);
+        }
+
+        [MenuItem(Menu + "Go: Shop Door")] private static void Shop() => Go("shop", "door");
+        [MenuItem(Menu + "Go: Shop Alley (clinic side)")] private static void Alley() => Go("shop", "alley_top");
+        [MenuItem(Menu + "Go: Darkroom")] private static void Dark() => Go("darkroom", "door");
+        [MenuItem(Menu + "Go: Clinic")] private static void Clinic() => Go("clinic", "door");
+        [MenuItem(Menu + "Go: Inn Exterior")] private static void InnExt() => Go("inn_exterior", "road");
+        [MenuItem(Menu + "Go: West Breakwater")] private static void West() => Go("west_night", "entrance");
+        [MenuItem(Menu + "Go: Reef Cave")] private static void Cave() => Go("reef_cave", "entrance");
+
+        [MenuItem(Menu + "Give: Night Kit (light, crowbar, route photos, film, notice)")]
+        private static void Kit()
+        {
+            var inv = TideEchoGame.Instance?.Inventory;
+            if (inv == null) return;
+            foreach (var id in new[] { "flashlight", "old_camera", "crowbar", "drying_photos", "film_1996", "patrol_notice", "anchor_shell" })
+                inv.AddItem(id);
+        }
+
+        [MenuItem(Menu + "Go: Cave Mouth (west passed, night kit)")]
+        private static void CaveMouth()
+        {
+            Kit();
+            var s = TideEchoGame.Instance?.State;
+            if (s == null) return;
+            foreach (var f in new[] { "s01_into_darkroom", "seen_S01_02", "night_go", "west_pass" }) s.SetFlag(f, true);
+            GameEvents.RaiseAll();
+            Go("west_night", "cave_mouth");
+        }
+
+        [MenuItem(Menu + "State: Darkroom Done (seen S01-02, into darkroom)")]
+        private static void DarkDone()
+        {
+            var s = TideEchoGame.Instance?.State;
+            if (s == null) return;
+            s.SetFlag("s01_into_darkroom", true);
+            s.SetFlag("seen_S01_02", true);
+            GameEvents.RaiseAll();
+        }
+
+        [MenuItem(Menu + "Go: Shop Door", true)] [MenuItem(Menu + "Go: Shop Alley (clinic side)", true)]
+        [MenuItem(Menu + "Go: Darkroom", true)] [MenuItem(Menu + "Go: Clinic", true)] [MenuItem(Menu + "Go: Inn Exterior", true)]
+        [MenuItem(Menu + "Go: West Breakwater", true)] [MenuItem(Menu + "Go: Reef Cave", true)]
+        [MenuItem(Menu + "Give: Night Kit (light, crowbar, route photos, film, notice)", true)]
+        [MenuItem(Menu + "State: Darkroom Done (seen S01-02, into darkroom)", true)]
+        [MenuItem(Menu + "Go: Cave Mouth (west passed, night kit)", true)]
+        private static bool Playing() => Application.isPlaying;
+    }
+}
