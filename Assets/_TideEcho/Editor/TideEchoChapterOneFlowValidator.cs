@@ -362,7 +362,7 @@ namespace TideEcho.EditorTools
             var toolUse = player != null ? player.GetComponent<ToolUseSystem>() : null;
             if (toolUse == null || toolUse.flashlightCone == null || toolUse.flashlightCone.GetComponent<SpriteMask>() == null)
                 errors.Add("Player is missing ToolUseSystem / FlashlightCone(SpriteMask). Run Tide Echo/Setup/Apply Structure Upgrade.");
-            if (Object.FindObjectOfType<NightLighting>(true) == null) errors.Add("Missing NightLighting overlay under Main Camera.");
+            if (Shader.Find("Lumen2D/Composite") == null) errors.Add("Missing Lumen2D shaders (Assets/Lumen2D/Runtime/Resources/Lumen2D).");
             var vfx = Object.FindObjectOfType<VfxPool>(true);
             if (vfx == null || vfx.template == null || vfx.flashBurst == null) errors.Add("Missing VfxPool or its template / sprites.");
             var rewind = Object.FindObjectOfType<RewindTransitionView>(true);

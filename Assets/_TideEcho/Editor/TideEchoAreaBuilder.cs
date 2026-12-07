@@ -61,13 +61,10 @@ namespace TideEcho.EditorTools
             public int cellPixels = 8;
             public float[] origin;
             public float cameraSize = 5f;
-            [Tooltip("夜色遮罩强度（本身就是夜景的地图调低，室内调低）。")]
-            public float nightDarkness = 1f;
-            [Tooltip("没有室外光时的暗度（0–1）。")]
-            public float baseDarkness = 1f;
-            [Tooltip("室外光透进来的比例（0–1）。")]
-            public float daylight = 1f;
+            [Tooltip("室内：不下雨不起雾。")]
             public bool indoor;
+            public LightingConfig lighting;
+            public LightConfig[] lights;
             public SpawnConfig[] spawns;
             public ExitConfig[] exits;
             public NpcConfig[] npcs;
@@ -79,6 +76,53 @@ namespace TideEcho.EditorTools
         // spawnId：同一角色有多个日程位置时用来区分（对应 NpcSpawnDefinition.spawnId）；留空 = characterId。
         [Serializable] private class NpcConfig { public string characterId; public string spawnId; public float[] px; }
         [Serializable] private class InteractionConfig { public string dialogueNodeId; public float[] px; }
+        // 亮度（Lumen2D）：区域能吃到多少天光 + 最低亮度；灯的位置 / 半径用地图像素。
+        [Serializable] private class LightingConfig { public float skyExposure = 1f; public float floor = 0.03f; public string tint = ""; }
+        [Serializable]
+        private class LightConfig
+        {
+            public float[] px;
+            public float r = 100f;          // 半径（像素）
+            public string color = "#ffcf8a";
+            public float i = 1f;            // 强度
+            public string mode = "night";   // night / always / sky
+            public string shape = "point";  // point / cone
+            public float angle = 60f;
+            public float dir = 270f;
+            public float flicker;
+        }
+
+        private static void BuildLighting(GameObject root, MapArea area, AreaConfig a, int width, int height, float ppu)
+        {
+            var lc = a.lighting ?? new LightingConfig();
+            var zone = root.AddComponent<Lumen2D.LumenZone>();
+            zone.skyExposure = Mathf.Clamp01(lc.skyExposure);
+            float f = Mathf.Max(0f, lc.floor);
+            zone.ambientFloor = new Color(f * 0.85f, f, f * 1.5f, 1f);
+            zone.tint = !string.IsNullOrEmpty(lc.tint) && ColorUtility.TryParseHtmlString(lc.tint, out var t) ? t : Color.white;
+            area.lightingZone = zone;
+
+            if (a.lights == null || a.lights.Length == 0) return;
+            var parent = new GameObject("Lights");
+            parent.transform.SetParent(root.transform, false);
+            int n = 0;
+            foreach (var l in a.lights)
+            {
+                if (l == null || l.px == null || l.px.Length < 2) continue;
+                var go = new GameObject("Light_" + (n++));
+                go.transform.SetParent(parent.transform, false);
+                go.transform.localPosition = PxToLocal(l.px[0], l.px[1], width, height, ppu);
+                var light = go.AddComponent<Lumen2D.LumenLight>();
+                light.radius = l.r / ppu;
+                light.intensity = l.i;
+                light.color = ColorUtility.TryParseHtmlString(l.color, out var c) ? c : new Color(1f, 0.85f, 0.6f);
+                light.mode = l.mode == "always" ? Lumen2D.LumenLightMode.Always : l.mode == "sky" ? Lumen2D.LumenLightMode.SkyDriven : Lumen2D.LumenLightMode.NightOnly;
+                light.shape = l.shape == "cone" ? Lumen2D.LumenLightShape.Cone : Lumen2D.LumenLightShape.Point;
+                light.coneAngle = l.angle;
+                light.direction = l.dir;
+                light.flicker = l.flicker;
+            }
+        }
 
         // ---------------- 菜单 ----------------
 
@@ -217,10 +261,8 @@ namespace TideEcho.EditorTools
             area.areaId = a.id;
             area.displayName = a.displayName;
             area.cameraSize = a.cameraSize;
-            area.nightDarkness = Mathf.Max(0f, a.nightDarkness);
-            area.baseDarkness = Mathf.Clamp01(a.baseDarkness);
-            area.daylight = Mathf.Clamp01(a.daylight);
             area.indoor = a.indoor;
+            BuildLighting(root, area, a, width, height, ppu);
 
             var background = new GameObject("Background");
             background.transform.SetParent(root.transform, false);

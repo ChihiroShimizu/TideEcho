@@ -260,10 +260,6 @@
           "key": "seen_S00_02"
         },
         {
-          "op": "time",
-          "text": "12 17:05"
-        },
-        {
           "op": "location",
           "text": "七濑照相馆"
         }
@@ -285,10 +281,6 @@
         {
           "op": "flag",
           "key": "seen_S01_02"
-        },
-        {
-          "op": "time",
-          "text": "12 17:20"
         },
         {
           "op": "location",
@@ -1588,7 +1580,8 @@
           "trustDelta": 0,
           "tideDelta": 0
         }
-      ]
+      ],
+      "effects": []
     },
     {
       "id": "NIGHT_FALLS",
@@ -1856,15 +1849,11 @@
       "emotion": "serious",
       "useCinematic": false,
       "lines": [
-        "九点半了。照片里的礁石在西岸——今晚久我先生守在入口。",
+        "天黑透了。照片里的礁石在西岸——今晚久我先生守在入口。",
         "正面找他，就得有能让他闭嘴的证据。入口右边有间旧渔具仓库，后门直通防波堤，可里面黑得要命。",
         "巡逻告示上写着十点一刻换班。……怎么过去，你来定。这一次别再一个人往前跑。"
       ],
       "effects": [
-        {
-          "op": "time",
-          "text": "today 21:30"
-        },
         {
           "op": "location",
           "text": "七濑照相馆"
@@ -1886,8 +1875,8 @@
               "key": "night_go"
             },
             {
-              "op": "time",
-              "text": "today 22:10"
+              "op": "advance",
+              "value": 20
             },
             {
               "op": "location",
@@ -2078,14 +2067,14 @@
       "emotion": "neutral",
       "useCinematic": false,
       "lines": [
-        "你们缩在防波堤的阴影里，一直等到 22:15。",
+        "你们缩在防波堤的阴影里，一直等到换班。",
         "莲司被换班的同事叫走了。入口空了。",
         "……可潮水不会等人。"
       ],
       "effects": [
         {
-          "op": "advance",
-          "value": 15
+          "op": "waitUntil",
+          "text": "22:15"
         },
         {
           "op": "flag",
@@ -2153,8 +2142,8 @@
       ],
       "effects": [
         {
-          "op": "time",
-          "text": "today 22:40"
+          "op": "advance",
+          "value": 10
         },
         {
           "op": "location",
@@ -2878,6 +2867,21 @@
               "key": "seen_S00_03",
               "op": "!flag",
               "value": 0
+            },
+            {
+              "key": "minute",
+              "op": "<",
+              "value": 1140
+            }
+          ],
+          "nextNode": "S00_03_INN_EARLY"
+        },
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "!flag",
+              "value": 0
             }
           ],
           "nextNode": "S00_03_INN_1"
@@ -2898,6 +2902,21 @@
         "……"
       ],
       "branches": [
+        {
+          "conditions": [
+            {
+              "key": "seen_S00_03",
+              "op": "!flag",
+              "value": 0
+            },
+            {
+              "key": "minute",
+              "op": "<",
+              "value": 1140
+            }
+          ],
+          "nextNode": "S00_03_INN_EARLY"
+        },
         {
           "conditions": [
             {
@@ -2947,10 +2966,6 @@
         "你爷爷要是看见，嘴上不说，晚上一定多喝一杯。"
       ],
       "effects": [
-        {
-          "op": "time",
-          "text": "12 19:10"
-        },
         {
           "op": "location",
           "text": "潮灯屋"
@@ -3260,7 +3275,13 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "躺下休息",
-          "nextNode": "S00_04_SMS"
+          "nextNode": "S00_04_SMS",
+          "effects": [
+            {
+              "op": "waitUntil",
+              "text": "22:30"
+            }
+          ]
         },
         {
           "trustDelta": 0,
@@ -3287,17 +3308,12 @@
       "emotion": "neutral",
       "useCinematic": false,
       "lines": [
-        "22:30。手机震了一下。",
+        "手机震了一下。",
         "璃：“照片上的礁石在西岸。现在过去。久我先生今晚在那边巡逻。”",
         "（前台抽屉里有一把手电。电池不太行，省着用。）",
         "（按 2 装备手电，Q 开关；Shift 跑步。）"
       ],
-      "effects": [
-        {
-          "op": "time",
-          "text": "today 22:30"
-        }
-      ],
+      "effects": [],
       "choices": [
         {
           "trustDelta": 0,
@@ -4099,6 +4115,16 @@
           "nextNode": "RURI_DARK_PUZZLE_HINT"
         },
         {
+          "conditions": [
+            {
+              "key": "minute",
+              "op": "<",
+              "value": 1290
+            }
+          ],
+          "nextNode": "RURI_WAIT_DARK"
+        },
+        {
           "conditions": [],
           "nextNode": "NIGHT_PLAN"
         }
@@ -4274,10 +4300,6 @@
         "从临床角度，我应该给你开安眠药，再建议你去本土看精神科。"
       ],
       "effects": [
-        {
-          "op": "time",
-          "text": "12 20:00"
-        },
         {
           "op": "location",
           "text": "白石诊所"
@@ -4872,6 +4894,71 @@
           "trustDelta": 0,
           "tideDelta": 0,
           "text": "记下来",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "S00_03_INN_EARLY",
+      "speaker": "御堂真砂",
+      "characterId": "masago_mido",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "哎呀，澄人？来早了。",
+        "晚饭七点才开，厨房还在忙。先去别处转转吧。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "好",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "RURI_WAIT_DARK",
+      "speaker": "七濑璃",
+      "characterId": "ruri_nanase",
+      "emotion": "serious",
+      "useCinematic": false,
+      "lines": [
+        "天还没黑透，西岸那边还有人在收网。",
+        "九点半以后再来找我。……我哪儿也不去。"
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "嗯",
+          "nextNode": "END"
+        }
+      ]
+    },
+    {
+      "id": "CH1_MISSED_NIGHT",
+      "speaker": "旁白",
+      "characterId": "",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "零点。灯塔那边传来一声潮钟。",
+        "第二天早上，照相馆的门没有开。璃没有回来。",
+        "……潮声倒卷回来，比上一次更近。"
+      ],
+      "effects": [
+        {
+          "op": "rewind",
+          "key": "BadEnd",
+          "text": "8 月 12 日夜：没能和璃一起去西岸"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "……",
           "nextNode": "END"
         }
       ]

@@ -120,7 +120,11 @@ namespace TideEcho
                     game.TimeLoop?.AddSealPoint(e.key, e.value <= 0 ? 1 : e.value);
                     break;
                 case "time":
-                    if (TryParseTime(e.text, out int day, out int minute)) game.TimeLoop?.SetTime(day, minute);
+                    // 时间会自己流动：剧情只把时钟往后拨，已经过了就保持现在（不会倒流）
+                    if (TryParseTime(e.text, out int day, out int minute))
+                    {
+                        if (day * 1440 + minute > state.NowAbsolute) game.TimeLoop?.SetTime(day, minute);
+                    }
                     else Debug.LogWarning("[Tide Echo] time 效果格式应为 \"12 17:05\"：" + e.text);
                     break;
                 case "advance":
@@ -137,6 +141,10 @@ namespace TideEcho
                     break;
                 case "cg":
                     CgView.Instance?.Show(e.key, e.text == "blue" ? new Color(0.55f, 0.75f, 1f, 1f) : Color.white);
+                    break;
+                case "waitUntil":
+                    // 等到某个时刻（"HH:MM"），只往后走；已经过了就不动
+                    if (TryParseClock(e.text, out int wm)) game.TimeLoop?.WaitUntil(wm, false);
                     break;
                 case "weather":
                     Weather.SetOverride(e.text);
@@ -173,6 +181,16 @@ namespace TideEcho
                     Debug.LogWarning("[Tide Echo] 未知效果 op：" + e.op);
                     break;
             }
+        }
+
+        public static bool TryParseClock(string text, out int minuteOfDay)
+        {
+            minuteOfDay = 0;
+            if (string.IsNullOrEmpty(text)) return false;
+            var hm = text.Trim().Split(':');
+            if (hm.Length != 2 || !int.TryParse(hm[0], out int h) || !int.TryParse(hm[1], out int m)) return false;
+            minuteOfDay = h * 60 + m;
+            return true;
         }
 
         public static bool TryParseTime(string text, out int day, out int minuteOfDay)

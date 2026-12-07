@@ -74,7 +74,7 @@ namespace TideEcho.EditorTools
             var outside = list.FirstOrDefault(n => n.Key == "ruri_nanase");
             if (outside != null) AddCondition(outside, C("s01_into_darkroom", "!flag"));
 
-            Upsert(list, "ruri_darkroom", "七濑璃", "ruri_nanase", "NPC_RURI_DARK", Loop1, C("s01_into_darkroom", "flag"), BeforeNight);
+            Upsert(list, "ruri_darkroom", "七濑璃", "ruri_nanase", "NPC_RURI_DARK", Loop1, C("s01_into_darkroom", "flag"), C("night_go", "!flag"));   // 璃一直在暗房等到出发
             Upsert(list, "nagi_clinic", "白石凪", "nagi_shiraishi", "NPC_NAGI_CLINIC", Loop1, BeforeNight);
             Upsert(list, "sawako_ward", "白石佐和子", "sawako_shiraishi", "NPC_SAWAKO", Loop1);
             Upsert(list, "renji_west", "久我莲司", "renji_kuga", "NPC_RENJI_WEST", Loop1, C("west_pass", "!flag"), C("renji_away", "!flag"));

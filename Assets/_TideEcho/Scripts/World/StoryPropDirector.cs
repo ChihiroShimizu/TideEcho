@@ -25,6 +25,8 @@ namespace TideEcho
             public bool tile = true;       // 精灵沿宽度平铺
             public int sortingOrder = 4;
             public float lightRadius;      // > 0：在这里放一个小光源（世界单位）
+            public float lightIntensity = 1.6f;
+            public string lightColor = "#cfe0ff";
             public DialogueCondition[] showWhen;
         }
 
@@ -110,8 +112,15 @@ namespace TideEcho
                 }
                 if (def.lightRadius > 0f)
                 {
-                    var light = go.AddComponent<LightSource>();
+                    // 挂在独立子物体上，避免被道具矩形的缩放拉伸
+                    var lgo = new GameObject("Light");
+                    lgo.transform.SetParent(go.transform, false);
+                    var light = lgo.AddComponent<Lumen2D.LumenLight>();
+                    light.mode = Lumen2D.LumenLightMode.Always;
                     light.radius = def.lightRadius;
+                    light.intensity = def.lightIntensity;
+                    light.inner = 0.2f;
+                    light.color = ColorUtility.TryParseHtmlString(def.lightColor, out var lc) ? lc : new Color(0.8f, 0.88f, 1f);
                 }
                 _props.Add((go, def.showWhen));
             }

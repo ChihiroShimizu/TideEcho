@@ -257,22 +257,10 @@ namespace TideEcho.EditorTools
             var cam = Camera.main;
             if (cam == null) return "世界特效：没有主相机";
 
+            // 亮度：旧的夜色遮罩换成 Lumen2D（TideLighting 挂在主相机上）
             var night = cam.transform.Find("NightOverlay");
-            if (night == null)
-            {
-                var go = new GameObject("NightOverlay");
-                Undo.RegisterCreatedObjectUndo(go, "Night overlay");
-                go.transform.SetParent(cam.transform, false);
-                night = go.transform;
-            }
-            night.localPosition = new Vector3(0f, 0f, 1f);
-            var nightRenderer = night.GetComponent<SpriteRenderer>();
-            if (nightRenderer == null) nightRenderer = night.gameObject.AddComponent<SpriteRenderer>();
-            nightRenderer.sprite = LoadVfx("white_4.png");
-            nightRenderer.sortingOrder = 500;
-            nightRenderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
-            nightRenderer.color = new Color(0f, 0f, 0f, 0f);
-            if (night.GetComponent<NightLighting>() == null) night.gameObject.AddComponent<NightLighting>();
+            if (night != null) Undo.DestroyObjectImmediate(night.gameObject);
+            if (cam.GetComponent<TideLighting>() == null) Undo.AddComponent<TideLighting>(cam.gameObject);
 
             var pool = Object.FindObjectOfType<VfxPool>(true);
             if (pool == null)

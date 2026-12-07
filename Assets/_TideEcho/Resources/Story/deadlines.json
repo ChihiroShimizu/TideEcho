@@ -1,0 +1,14 @@
+{
+  "deadlines": [
+    {
+      "id": "ch1_night",
+      "day": 13,
+      "at": "00:00",
+      "node": "CH1_MISSED_NIGHT",
+      "conditions": [
+        { "key": "loopIndex", "op": ">=", "value": 1 },
+        { "key": "ch1_cleared", "op": "!flag", "value": 0 }
+      ]
+    }
+  ]
+}

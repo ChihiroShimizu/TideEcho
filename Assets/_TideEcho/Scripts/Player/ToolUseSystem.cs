@@ -139,6 +139,7 @@ namespace TideEcho
             ScreenFlash.Instance?.Flash(Color.white, 0.75f, 0.28f);
             VfxPool.CameraFlash(front);
 
+            StartCoroutine(FlashBurst(front));
             // 闪光灯一闪：前方漆黑里藏着的东西会短暂显形。
             int revealed = RevealHidden(front, 2.4f, 2.5f);
 
@@ -162,45 +163,76 @@ namespace TideEcho
             if (target != null) target.TryUseTool(ToolType.Melee);
         }
 
-        [Header("不用照也看得见")]
-        [Tooltip("画面暗度低于这个值时（白天、透光的地方），“需要照亮”的点直接可见。")]
-        public float ambientRevealDarkness = 0.5f;
+        [Header("看不看得见")]
+        [Tooltip("某点能见度（亮度系统给出，0–1）达到这个值，“要照亮才看得见”的点才显形。")]
+        [Range(0f, 1f)] public float revealVisibility = 0.38f;
+
+        [Header("手电光（Lumen2D）")]
+        public float flashlightRadius = 4f;
+        public float flashlightIntensity = 1.6f;
+        public Color flashlightColor = new Color(1f, 0.95f, 0.82f);
+
+        private Lumen2D.LumenLight _flashlight;
+
+        private Lumen2D.LumenLight Flashlight
+        {
+            get
+            {
+                if (_flashlight != null) return _flashlight;
+                var go = new GameObject("FlashlightLight");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = flashlightOffset;
+                _flashlight = go.AddComponent<Lumen2D.LumenLight>();
+                _flashlight.shape = Lumen2D.LumenLightShape.Cone;
+                _flashlight.mode = Lumen2D.LumenLightMode.Always;
+                _flashlight.inner = 0.3f;
+                _flashlight.on = FlashlightOn;
+                return _flashlight;
+            }
+        }
 
         private void LateUpdate()
         {
             if (_player == null) return;
 
             var facing = _player.Facing;
-            if (FlashlightOn && flashlightCone != null)
-            {
-                flashlightCone.localPosition = flashlightOffset;
-                flashlightCone.localRotation = Quaternion.Euler(0f, 0f, Direction4Util.ToAngle(facing));
-            }
+            var fl = Flashlight;
+            fl.on = FlashlightOn;
+            fl.radius = flashlightRadius;
+            fl.intensity = flashlightIntensity;
+            fl.color = flashlightColor;
+            fl.coneAngle = lightHalfAngle * 2f;
+            Vector2 fv = Direction4Util.ToVector(facing);
+            fl.direction = Mathf.Atan2(fv.y, fv.x) * Mathf.Rad2Deg;
+            fl.transform.localPosition = flashlightOffset;
 
-            // 需要照亮才显形的点：手电光锥、场景里的小光源（璃的手机等）、或者环境本身够亮。
-            var night = NightLighting.Instance;
-            bool brightEnough = night == null || night.EffectiveDarkness < ambientRevealDarkness;
-            Vector2 origin = (Vector2)transform.position + flashlightOffset;
-            Vector2 dir = Direction4Util.ToVector(facing);
-            float cos = Mathf.Cos(lightHalfAngle * Mathf.Deg2Rad);
-            var lights = LightSource.All;
+            // 需要照亮才显形的点：看这一点的能见度（天光、灯、手电、璃的手机……都算进去）。
             var points = InvestigationPoint.All;
             for (int i = 0; i < points.Count; i++)
             {
                 var p = points[i];
                 if (p == null || !p.hiddenUntilLit || !p.isActiveAndEnabled) continue;
-                Vector2 pos = p.transform.position;
-                bool lit = brightEnough;
-                if (!lit && FlashlightOn)
-                {
-                    Vector2 to = pos - origin;
-                    float d = to.magnitude;
-                    lit = d <= lightRange && (d < 0.4f || Vector2.Dot(to / d, dir) >= cos);
-                }
-                for (int k = 0; !lit && k < lights.Count; k++)
-                    if (lights[k] != null && lights[k].Covers(pos)) lit = true;
-                p.SetLit(lit);
+                p.SetLit(TideLighting.Visibility(p.transform.position) >= revealVisibility);
             }
+        }
+
+        // 相机闪光：一瞬间把周围照亮。
+        private IEnumerator FlashBurst(Vector3 at)
+        {
+            var go = new GameObject("CameraFlashLight");
+            go.transform.position = at;
+            var l = go.AddComponent<Lumen2D.LumenLight>();
+            l.mode = Lumen2D.LumenLightMode.Always;
+            l.radius = 3.2f;
+            l.inner = 0.25f;
+            l.color = new Color(0.92f, 0.96f, 1f);
+            const float dur = 0.45f;
+            for (float t = 0f; t < dur; t += Time.deltaTime)
+            {
+                l.intensity = 2.2f * (1f - t / dur);
+                yield return null;
+            }
+            Destroy(go);
         }
 
         private int RevealHidden(Vector3 center, float radius, float seconds)
@@ -221,7 +253,8 @@ namespace TideEcho
         private void SetFlashlight(bool on)
         {
             FlashlightOn = on;
-            if (flashlightCone != null) flashlightCone.gameObject.SetActive(on);
+            if (flashlightCone != null) flashlightCone.gameObject.SetActive(false);   // 旧的遮罩光锥，已由 Lumen2D 手电光代替
+            if (_flashlight != null) _flashlight.on = on;
             // 关灯后由 LateUpdate 按环境光 / 其他光源重新判断。
         }
 

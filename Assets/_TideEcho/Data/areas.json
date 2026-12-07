@@ -194,7 +194,62 @@
           ]
         }
       ],
-      "nightDarkness": 1.0
+      "lighting": {
+        "skyExposure": 1,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            161,
+            452
+          ],
+          "r": 120,
+          "color": "#fff2c0",
+          "i": 1.2,
+          "mode": "night"
+        },
+        {
+          "px": [
+            806,
+            153
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        },
+        {
+          "px": [
+            944,
+            242
+          ],
+          "r": 120,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        },
+        {
+          "px": [
+            968,
+            597
+          ],
+          "r": 130,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            903,
+            565
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "shop",
@@ -344,7 +399,52 @@
           ]
         }
       ],
-      "nightDarkness": 1.0
+      "lighting": {
+        "skyExposure": 1,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            803,
+            755
+          ],
+          "r": 260,
+          "color": "#fff1cf",
+          "i": 1.2,
+          "mode": "night"
+        },
+        {
+          "px": [
+            161,
+            508
+          ],
+          "r": 180,
+          "color": "#fff1cf",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            629,
+            432
+          ],
+          "r": 170,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            774,
+            432
+          ],
+          "r": 150,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "inn",
@@ -421,8 +521,170 @@
           ]
         }
       ],
-      "nightDarkness": 0.35,
-      "indoor": true
+      "indoor": true,
+      "lighting": {
+        "skyExposure": 0.4,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            500,
+            322
+          ],
+          "r": 230,
+          "color": "#ffb46a",
+          "i": 1.1,
+          "mode": "always",
+          "flicker": 0.05
+        },
+        {
+          "px": [
+            532,
+            210
+          ],
+          "r": 130,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "always",
+          "flicker": 0.05
+        },
+        {
+          "px": [
+            935,
+            322
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "always",
+          "flicker": 0.05
+        },
+        {
+          "px": [
+            798,
+            89
+          ],
+          "r": 150,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "always"
+        },
+        {
+          "px": [
+            110,
+            422
+          ],
+          "r": 170,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "always"
+        },
+        {
+          "px": [
+            331,
+            529
+          ],
+          "r": 140,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "always",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            823,
+            987
+          ],
+          "r": 140,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "always",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            1021,
+            884
+          ],
+          "r": 150,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "always",
+          "flicker": 0.06
+        },
+        {
+          "px": [
+            545,
+            1161
+          ],
+          "r": 150,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "always"
+        },
+        {
+          "px": [
+            261,
+            97
+          ],
+          "r": 130,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "always",
+          "flicker": 0.05
+        },
+        {
+          "px": [
+            742,
+            113
+          ],
+          "r": 90,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "always"
+        },
+        {
+          "px": [
+            855,
+            137
+          ],
+          "r": 90,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "always"
+        },
+        {
+          "px": [
+            968,
+            258
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "always"
+        },
+        {
+          "px": [
+            669,
+            202
+          ],
+          "r": 90,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "always"
+        },
+        {
+          "px": [
+            450,
+            780
+          ],
+          "r": 260,
+          "color": "#ffcf8a",
+          "i": 0.35,
+          "mode": "always"
+        }
+      ]
     },
     {
       "id": "west_night",
@@ -531,7 +793,232 @@
           ]
         }
       ],
-      "nightDarkness": 1.25
+      "lighting": {
+        "skyExposure": 1,
+        "floor": 0.025
+      },
+      "lights": [
+        {
+          "px": [
+            456,
+            277
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            639,
+            277
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            335,
+            234
+          ],
+          "r": 95,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            235,
+            361
+          ],
+          "r": 80,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        },
+        {
+          "px": [
+            473,
+            460
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            458,
+            642
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            444,
+            831
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            598,
+            384
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            613,
+            544
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            634,
+            753
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            656,
+            968
+          ],
+          "r": 100,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            368,
+            1052
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            481,
+            1052
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            610,
+            1052
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            656,
+            1121
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            734,
+            1153
+          ],
+          "r": 120,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        },
+        {
+          "px": [
+            352,
+            1310
+          ],
+          "r": 130,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            732,
+            1315
+          ],
+          "r": 130,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            235,
+            652
+          ],
+          "r": 80,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "night"
+        },
+        {
+          "px": [
+            329,
+            492
+          ],
+          "r": 80,
+          "color": "#ffcf8a",
+          "i": 0.6,
+          "mode": "night"
+        },
+        {
+          "px": [
+            879,
+            323
+          ],
+          "r": 120,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            955,
+            481
+          ],
+          "r": 120,
+          "color": "#ffcf8a",
+          "i": 1.0,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "festival",
@@ -588,7 +1075,221 @@
           ]
         }
       ],
-      "nightDarkness": 0.25
+      "lighting": {
+        "skyExposure": 1,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            548,
+            677
+          ],
+          "r": 230,
+          "color": "#ffb46a",
+          "i": 1.2,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            403,
+            710
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            726,
+            734
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            323,
+            427
+          ],
+          "r": 180,
+          "color": "#ffb46a",
+          "i": 1.0,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            202,
+            548
+          ],
+          "r": 160,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            226,
+            726
+          ],
+          "r": 160,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            323,
+            952
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            750,
+            427
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 1.0,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            871,
+            581
+          ],
+          "r": 170,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            855,
+            742
+          ],
+          "r": 160,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            839,
+            919
+          ],
+          "r": 160,
+          "color": "#ffb46a",
+          "i": 0.9,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            758,
+            968
+          ],
+          "r": 150,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.1
+        },
+        {
+          "px": [
+            540,
+            234
+          ],
+          "r": 200,
+          "color": "#ffb46a",
+          "i": 1.0,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            419,
+            363
+          ],
+          "r": 120,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        },
+        {
+          "px": [
+            661,
+            363
+          ],
+          "r": 120,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        },
+        {
+          "px": [
+            484,
+            1048
+          ],
+          "r": 120,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        },
+        {
+          "px": [
+            613,
+            1048
+          ],
+          "r": 120,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        },
+        {
+          "px": [
+            411,
+            1290
+          ],
+          "r": 130,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        },
+        {
+          "px": [
+            694,
+            1290
+          ],
+          "r": 130,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.12
+        }
+      ]
     },
     {
       "id": "inn_exterior",
@@ -644,7 +1345,201 @@
       ],
       "npcs": [],
       "interactions": [],
-      "nightDarkness": 0.4
+      "lighting": {
+        "skyExposure": 1,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            145,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            218,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            290,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            363,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            597,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            726,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            806,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            887,
+            710
+          ],
+          "r": 95,
+          "color": "#ffb46a",
+          "i": 0.8,
+          "mode": "night",
+          "flicker": 0.08
+        },
+        {
+          "px": [
+            435,
+            766
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            613,
+            766
+          ],
+          "r": 110,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            830,
+            840
+          ],
+          "r": 200,
+          "color": "#ffb46a",
+          "i": 1.1,
+          "mode": "night",
+          "flicker": 0.06
+        },
+        {
+          "px": [
+            581,
+            1048
+          ],
+          "r": 160,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            271,
+            1048
+          ],
+          "r": 150,
+          "color": "#ffcf8a",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            387,
+            548
+          ],
+          "r": 170,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        },
+        {
+          "px": [
+            742,
+            548
+          ],
+          "r": 150,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        },
+        {
+          "px": [
+            916,
+            1290
+          ],
+          "r": 130,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        },
+        {
+          "px": [
+            960,
+            903
+          ],
+          "r": 120,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        },
+        {
+          "px": [
+            520,
+            930
+          ],
+          "r": 180,
+          "color": "#ffcf8a",
+          "i": 0.8,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "darkroom",
@@ -720,10 +1615,54 @@
           ]
         }
       ],
-      "nightDarkness": 1.0,
       "indoor": true,
-      "baseDarkness": 0.8,
-      "daylight": 0.55
+      "lighting": {
+        "skyExposure": 0.0,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            142,
+            323
+          ],
+          "r": 900,
+          "color": "#ff4a32",
+          "i": 1.7,
+          "mode": "always",
+          "flicker": 0.03
+        },
+        {
+          "px": [
+            540,
+            820
+          ],
+          "r": 760,
+          "color": "#ff5a40",
+          "i": 0.75,
+          "mode": "always"
+        },
+        {
+          "px": [
+            355,
+            121
+          ],
+          "r": 300,
+          "color": "#cfe0ff",
+          "i": 1.0,
+          "mode": "sky"
+        },
+        {
+          "px": [
+            863,
+            532
+          ],
+          "r": 180,
+          "color": "#fff0d0",
+          "i": 0.6,
+          "mode": "always"
+        }
+      ]
     },
     {
       "id": "clinic",
@@ -803,8 +1742,73 @@
           ]
         }
       ],
-      "nightDarkness": 0.3,
-      "indoor": true
+      "indoor": true,
+      "lighting": {
+        "skyExposure": 0.3,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            629,
+            129
+          ],
+          "r": 420,
+          "color": "#cfe0ff",
+          "i": 1.0,
+          "mode": "sky"
+        },
+        {
+          "px": [
+            266,
+            121
+          ],
+          "r": 260,
+          "color": "#cfe0ff",
+          "i": 0.8,
+          "mode": "sky"
+        },
+        {
+          "px": [
+            532,
+            403
+          ],
+          "r": 330,
+          "color": "#f4f6ff",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            532,
+            760
+          ],
+          "r": 360,
+          "color": "#f4f6ff",
+          "i": 1.0,
+          "mode": "night"
+        },
+        {
+          "px": [
+            260,
+            860
+          ],
+          "r": 260,
+          "color": "#f4f6ff",
+          "i": 0.8,
+          "mode": "night"
+        },
+        {
+          "px": [
+            780,
+            1050
+          ],
+          "r": 260,
+          "color": "#f4f6ff",
+          "i": 0.7,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "ward",
@@ -859,8 +1863,53 @@
           ]
         }
       ],
-      "nightDarkness": 0.2,
-      "indoor": true
+      "indoor": true,
+      "lighting": {
+        "skyExposure": 0.25,
+        "floor": 0.03
+      },
+      "lights": [
+        {
+          "px": [
+            992,
+            371
+          ],
+          "r": 620,
+          "color": "#cfe0ff",
+          "i": 1.1,
+          "mode": "sky"
+        },
+        {
+          "px": [
+            742,
+            116
+          ],
+          "r": 300,
+          "color": "#f4f6ff",
+          "i": 0.9,
+          "mode": "night"
+        },
+        {
+          "px": [
+            935,
+            1218
+          ],
+          "r": 200,
+          "color": "#ffcf8a",
+          "i": 0.7,
+          "mode": "night"
+        },
+        {
+          "px": [
+            520,
+            1300
+          ],
+          "r": 300,
+          "color": "#f4f6ff",
+          "i": 0.4,
+          "mode": "night"
+        }
+      ]
     },
     {
       "id": "reef_cave",
@@ -917,10 +1966,100 @@
           ]
         }
       ],
-      "nightDarkness": 1.4,
       "indoor": true,
-      "baseDarkness": 1.0,
-      "daylight": 0.35
+      "lighting": {
+        "skyExposure": 0.0,
+        "floor": 0.012
+      },
+      "lights": [
+        {
+          "px": [
+            323,
+            1355
+          ],
+          "r": 430,
+          "color": "#cfe0ff",
+          "i": 1.0,
+          "mode": "sky"
+        },
+        {
+          "px": [
+            226,
+            484
+          ],
+          "r": 70,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            250,
+            565
+          ],
+          "r": 70,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            145,
+            774
+          ],
+          "r": 70,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            202,
+            823
+          ],
+          "r": 70,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            935,
+            460
+          ],
+          "r": 80,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            855,
+            935
+          ],
+          "r": 70,
+          "color": "#5ef0e0",
+          "i": 0.35,
+          "mode": "always",
+          "flicker": 0.2
+        },
+        {
+          "px": [
+            548,
+            210
+          ],
+          "r": 120,
+          "color": "#6fd8ff",
+          "i": 0.3,
+          "mode": "always",
+          "flicker": 0.1
+        }
+      ]
     }
   ]
 }

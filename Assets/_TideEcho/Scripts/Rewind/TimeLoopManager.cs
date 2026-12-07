@@ -44,8 +44,8 @@ namespace TideEcho
         public const int BellMinute = 23 * 60 + 17;
 
         [Header("时间")]
-        [Tooltip("每现实秒推进的游戏分钟数。0 = 时间只由剧情 time / advance 效果推进。")]
-        public float gameMinutesPerSecond = 0f;
+        [Tooltip("每现实秒推进的游戏分钟数。默认现实 1 分钟 = 游戏 10 分钟。0 = 时间只由剧情推进。对话中、回溯演出中时间暂停。")]
+        public float minutesPerRealSecond = 10f / 60f;
 
         [Header("回溯规则")]
         [Tooltip("潮位上限、每次回溯的代价等。空 = 读 Resources/Story/RewindSettings。")]
@@ -115,9 +115,9 @@ namespace TideEcho
         {
             bool dialogueActive = DialogueManager.IsDialogueActive;
 
-            if (!_permanentlySealed && gameMinutesPerSecond > 0f && !dialogueActive)
+            if (!_permanentlySealed && minutesPerRealSecond > 0f && !dialogueActive && !IsRewinding && !_rewindPending)
             {
-                _minuteAccumulator += Time.deltaTime * gameMinutesPerSecond;
+                _minuteAccumulator += Time.deltaTime * minutesPerRealSecond;
                 int whole = Mathf.FloorToInt(_minuteAccumulator);
                 if (whole > 0)
                 {
@@ -277,6 +277,31 @@ namespace TideEcho
             if (game == null) return;
             game.State.SetClock(day, Mathf.Clamp(minuteOfDay, 0, 24 * 60 - 1));
             CheckBell();
+        }
+
+        /// <summary>当前分钟里已经走过的比例（0–1），给画面做平滑过渡用。</summary>
+        public float MinuteFraction => _minuteAccumulator;
+
+        /// <summary>
+        /// 等待 / 快进到某个时刻：只往后走，不会倒流。目标早于现在 = 第二天的这个时刻。
+        /// 返回实际经过的分钟数。剧情效果 waitUntil、等待面板都走这里。
+        /// </summary>
+        public int WaitUntil(int targetMinuteOfDay, bool allowNextDay = true)
+        {
+            var game = Game;
+            if (game == null) return 0;
+            var loop = game.State.loop;
+            int now = loop.day * 1440 + loop.minuteOfDay;
+            int target = loop.day * 1440 + Mathf.Clamp(targetMinuteOfDay, 0, 1439);
+            if (target <= now)
+            {
+                if (!allowNextDay) return 0;
+                target += 1440;
+            }
+            int delta = target - now;
+            _minuteAccumulator = 0f;
+            AdvanceMinutes(delta);
+            return delta;
         }
 
         public void AdvanceMinutes(int minutes)

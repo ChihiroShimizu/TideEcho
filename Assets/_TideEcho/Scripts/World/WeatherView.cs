@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TideEcho
 {
     /// <summary>
-    /// 雨和雾的画面（主相机子物体，由 NightLighting 自动创建）。室内区域不显示雨雾，
+    /// 雨和雾的画面（主相机子物体，由 TideLighting 自动创建）。室内区域不显示雨雾，
     /// 但亮度仍然受天气影响（见 MapArea.CurrentDarkness）。
     /// </summary>
     public class WeatherView : MonoBehaviour

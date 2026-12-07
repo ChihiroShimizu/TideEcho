@@ -202,9 +202,9 @@ MonoBehaviour:
     - key: s01_into_darkroom
       op: flag
       value: 0
-    - key: minute
-      op: <
-      value: 1320
+    - key: night_go
+      op: '!flag'
+      value: 0
   - spawnId: nagi_clinic
     displayName: "\u767D\u77F3\u51EA"
     characterId: nagi_shiraishi

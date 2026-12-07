@@ -268,7 +268,9 @@ namespace TideEcho
             bool lit = tools != null && tools.FlashlightOn;
             Vector2 toPlayer = playerPos - g;
             float dist = toPlayer.magnitude;
-            float range = _config.viewRange * (lit ? _config.flashlightVisibility : 1f) * WeatherViewFactor(lit);
+            // 站在暗处不容易被看见，灯下 / 打着手电很显眼（能见度来自亮度系统）
+            float vis = TideLighting.Visibility(playerPos);
+            float range = _config.viewRange * (lit ? _config.flashlightVisibility : Mathf.Lerp(0.45f, 1.1f, Mathf.Clamp01(vis * 1.6f))) * WeatherViewFactor(lit);
             Vector2 facing = Direction4Util.ToVector(_guardFacing);
             bool inCone = dist <= range && (dist < 0.35f || Vector2.Angle(facing, toPlayer) <= _config.viewAngle * 0.5f);
             bool heard = _noiseThisFrame > 0f && dist <= _noiseThisFrame;

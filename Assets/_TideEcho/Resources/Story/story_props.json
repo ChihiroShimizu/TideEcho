@@ -39,7 +39,7 @@
    "solid": false,
    "tile": false,
    "sortingOrder": 4,
-   "lightRadius": 1.5,
+   "lightRadius": 1.8,
    "showWhen": [
     {
      "key": "ruri_inside",
@@ -51,7 +51,9 @@
      "op": "flag",
      "value": 0
     }
-   ]
+   ],
+   "lightIntensity": 1.6,
+   "lightColor": "#cfe0ff"
   }
  ]
 }
