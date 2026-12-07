@@ -81,6 +81,20 @@ namespace TideEcho
             SetActionInternal(_baseAction, direction);
         }
 
+        /// <summary>这个角色有没有某个动作的帧（任一朝向）。用来在可选动作（如打着手电走路）缺图时退回普通动作。</summary>
+        public bool HasAction(string action)
+        {
+            var sets = GetActionSets();
+            if (sets == null || string.IsNullOrEmpty(action)) return false;
+            foreach (var set in sets)
+            {
+                if (set == null || set.directions == null || !string.Equals(set.action, action, StringComparison.OrdinalIgnoreCase)) continue;
+                foreach (var d in set.directions)
+                    if (d != null && HasUsableFrames(d.frames)) return true;
+            }
+            return false;
+        }
+
         public void PlayActionOnce(string action, Direction4 direction, float duration)
         {
             _overrideUntil = Time.time + duration;

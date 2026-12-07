@@ -31,3 +31,6 @@ crashlytics-buildid.txt
 # Python
 __pycache__/
 *.pyc
+
+# 美术替换前的旧帧（git 历史里也有）
+/ArtArchive/

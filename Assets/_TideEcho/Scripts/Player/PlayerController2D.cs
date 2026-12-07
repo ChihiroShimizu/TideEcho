@@ -102,6 +102,12 @@ namespace TideEcho
             bool moving = _moveInput.sqrMagnitude > 0.01f;
             bool running = moving && Input.GetKey(KeyCode.LeftShift);
             string action = moving ? (running ? "run" : "walk") : "idle";
+            if (_toolUse != null && _toolUse.FlashlightOn && !running)
+            {
+                // 打着手电：用举手电的走路 / 站立帧（没有这套图的角色保持普通动作）
+                string lit = moving ? "walk_flashlight" : "flashlight";
+                if (characterAnimator.HasAction(lit)) action = lit;
+            }
             characterAnimator.SetAction(action, _facing);
         }
 

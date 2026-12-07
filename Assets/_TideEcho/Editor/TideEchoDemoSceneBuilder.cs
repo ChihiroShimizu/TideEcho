@@ -206,7 +206,7 @@ namespace TideEcho.EditorTools
             EditorUtility.DisplayDialog("Tide Echo", "Single frame full-body character renderers refreshed.\n\nSave the scene after checking player and NPC sprites.", "OK");
         }
 
-        private static string InferCharacterId(GameObject go)
+        internal static string InferCharacterId(GameObject go)
         {
             if (go == null) return "";
             string name = go.name;
@@ -1119,7 +1119,7 @@ namespace TideEcho.EditorTools
             return root;
         }
 
-        private static void BuildCharacterFrameSets(CompositeCharacterAnimator animator, string characterId)
+        internal static void BuildCharacterFrameSets(CompositeCharacterAnimator animator, string characterId)
         {
             animator.actionSets = BuildFrameSets(Root + "/Art/CharacterFullBody/" + characterId);
             if (animator.actionSets == null || animator.actionSets.Length == 0)
