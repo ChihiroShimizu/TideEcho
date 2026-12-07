@@ -26,5 +26,11 @@ namespace TideEcho
     {
         int TideMax { get; }
         RewindPlan Plan(RewindContext context);
+
+        /// <summary>
+        /// 解决一次危机后潮位变成多少。返回 currentTide 表示不变。
+        /// firstClear = 这个危机是不是第一次被解决（回溯到更早的回溯点后重新解决同一个危机时为 false）。
+        /// </summary>
+        int TideAfterCrisisCleared(string crisisId, int currentTide, bool firstClear);
     }
 }

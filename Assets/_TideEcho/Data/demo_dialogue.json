@@ -300,7 +300,7 @@
         },
         {
           "op": "notebook",
-          "text": "第 1 周目：璃相信了循环。她问我，上一次她最后怎么样了。"
+          "text": "这一周目：璃相信了循环。她问我，上一次她最后怎么样了。"
         }
       ],
       "choices": [
@@ -2210,7 +2210,7 @@
       "lines": [
         "“所以呢？”莲司按住了你的肩膀。",
         "你在巡查所的长椅上坐到了天亮。送潮夜，没有人去拦那口钟。",
-        "【BAD END A · 潮雾逮捕】"
+        "【BAD END A · 潮雾逮捕】潮声在铁窗外倒卷——"
       ],
       "effects": [
         {
@@ -2244,6 +2244,10 @@
         "我跟你一起进去？还是在外面望风？"
       ],
       "effects": [
+        {
+          "op": "crisisCleared",
+          "key": "west_blockade"
+        },
         {
           "op": "time",
           "text": "today 22:40"
@@ -2539,6 +2543,12 @@
           "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RURI_ASK"
+        }
+      ],
+      "effects": [
+        {
+          "op": "crisisCleared",
+          "key": "reef_gate"
         }
       ]
     },
@@ -2960,7 +2970,7 @@
       "emotion": "serious",
       "useCinematic": false,
       "lines": [
-        "御堂先生，打断一下。",
+        "御堂会长，打断一下。",
         "这位先生连续三晚在 19:12 前后意识丧失，血压、血糖都正常。",
         "从临床角度，我倒很想刮刮锅底。"
       ],
@@ -3453,6 +3463,10 @@
         {
           "op": "clearFlag",
           "key": "stealth_west"
+        },
+        {
+          "op": "crisisCleared",
+          "key": "s00_west_stealth"
         }
       ],
       "choices": [

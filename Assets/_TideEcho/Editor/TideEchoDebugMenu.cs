@@ -63,6 +63,9 @@ namespace TideEcho.EditorTools
         [MenuItem(Menu + "Rewind: Crisis Failed (BadEnd)")]
         private static void CrisisFailed() => TideEchoGame.Instance?.TimeLoop?.TriggerRewind("调试：危机失败", RewindCause.BadEnd);
 
+        [MenuItem(Menu + "Rewind: Crisis Cleared (debug)")]
+        private static void CrisisCleared() => TideEchoGame.Instance?.TimeLoop?.MarkCrisisCleared("debug_" + UnityEngine.Random.Range(0, 99999));
+
         [MenuItem(Menu + "Rewind: Cost +1")]
         private static void CostUp() => TuneRule(1, 0);
 
@@ -201,6 +204,7 @@ namespace TideEcho.EditorTools
         [MenuItem(Menu + "Tide: Set To Max - 1", true)]
         [MenuItem(Menu + "Tide: Reset To 0", true)]
         [MenuItem(Menu + "Rewind: Crisis Failed (BadEnd)", true)]
+        [MenuItem(Menu + "Rewind: Crisis Cleared (debug)", true)]
         [MenuItem(Menu + "Rewind: Cost +1", true)]
         [MenuItem(Menu + "Rewind: Cost -1", true)]
         [MenuItem(Menu + "Rewind: Tide Max +2", true)]

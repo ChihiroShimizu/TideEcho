@@ -85,6 +85,10 @@
 - **回到哪里**：危机失败（`rewind` 效果，BadEnd / Interruption）或潮钟时，在本周目到达过的回溯点里找第一个“关键线索没拿到”的；都拿到了就回到最近的一个。
 - **潮位**：潮痕 `tideMark` = 回溯海岸上的潮位。每次回溯 + `rewindCost`；剧情也能加（让同伴涉险等）。回溯后潮位到 `tideMax` = 浸透 → `BAD_END_E`（潮水浸透）→ 重新开始新游戏。
   剧情里把潮位加满不会立刻结束，只是下一次回溯必然浸透。
+- **危机解决退潮**：对话效果 `crisisCleared`（key = 危机 id）→ `TimeLoopManager.MarkCrisisCleared` → `IRewindRule.TideAfterCrisisCleared(id, tide, firstClear)` 决定新潮位。
+  默认（RewindSettings）：`resetTideOnCrisisCleared` 开、`tideAfterCrisisCleared` = 0（从头计算）、`resetOnlyOnFirstClear` 开（为补线索回到更早的回溯点、重解同一危机时不再退潮）。
+  “解决过”记在跨周目旗标 `crisis_cleared:<id>`。目前的危机 id：`s00_west_stealth`（S00_04_ECHO）、`west_blockade`（CAVE_GATE_PLAN，所有过封锁的路线都汇到这里）、`reef_gate`（S01_05_RECORDING）。
+- **周目**：`loopIndex` 每次回溯 +1（危机失败和剧情回溯都算），台词里用 `{loop}`，不要写死数字。
 - **可调规则**：`IRewindRule.Plan(RewindContext) → RewindPlan{targetIndex, tideCost}`。默认实现 `RewindSettings`（`Resources/Story/RewindSettings.asset`）：
   `tideMax`（浸透线，默认 10）、`rewindCost`（每次回溯涨多少，默认 2）、`extraCostPerStepBack`（每多退一个回溯点额外涨多少，默认 0）、
   `prologueBellFree` / `storyRewindFree`（序章潮钟、剧情回溯 `rewind:Story` 不涨潮）、`rewindToFirstIncomplete`（关掉 = 总是回到最近的回溯点）。

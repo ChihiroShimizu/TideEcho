@@ -212,6 +212,31 @@ namespace TideEcho
             }
         }
 
+        public const string CrisisClearedFlagPrefix = "crisis_cleared:";
+
+        /// <summary>
+        /// 危机解决（对话效果 crisisCleared，key = 危机 id）。潮位按 Rule.TideAfterCrisisCleared 退回去，
+        /// 默认从头计算。“解决过”记在跨周目旗标里，用来区分第一次解决和补线索后的重解。
+        /// </summary>
+        public void MarkCrisisCleared(string crisisId)
+        {
+            var game = Game;
+            if (game == null || string.IsNullOrEmpty(crisisId) || IsRewinding) return;
+            var state = game.State;
+            string flag = CrisisClearedFlagPrefix + crisisId;
+            bool firstClear = !state.persistent.HasFlag(flag);
+            state.SetFlag(flag, true, true);
+
+            int before = state.tideMark;
+            int after = Mathf.Clamp(Rule.TideAfterCrisisCleared(crisisId, before, firstClear), 0, Rule.TideMax);
+            if (after == before) return;
+            state.SetInt(StoryKeys.TideMark, after);
+            _tideWarned = after >= Rule.TideMax;
+            GameEvents.Toast("潮水退去了（潮位 " + after + "/" + Rule.TideMax + "）");
+            game.Notebook?.AddEntry("危机解决：潮水退回了远处。");
+            GameEvents.RaiseAll();
+        }
+
         private Transform PlayerTransform =>
             player != null ? player : (PlayerToolController.Instance != null ? PlayerToolController.Instance.transform : null);
 
