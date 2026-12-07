@@ -43,9 +43,10 @@ namespace TideEcho
         private Collider2D[] _colliders;
         private bool _consumed;
         private bool _lit;
+        private float _flashUntil = -1f;   // 相机闪光短暂照亮
 
         public static IReadOnlyList<InvestigationPoint> All => Registry;
-        public bool IsLit => _lit;
+        public bool IsLit => _lit || Time.time < _flashUntil;
         public bool IsConsumed => _consumed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -77,7 +78,7 @@ namespace TideEcho
 
         public void Interact(PlayerController2D player)
         {
-            if (_consumed || (hiddenUntilLit && !_lit)) return;
+            if (_consumed || (hiddenUntilLit && !IsLit)) return;
 
             // 工具目标：手上拿着对应装备时按 E 也能用（手电要开着），否则提示需要什么。
             if (requiredTool != ToolType.None)
@@ -111,7 +112,7 @@ namespace TideEcho
 
         public bool CanBeUsedWith(ToolType tool)
         {
-            return requiredTool == tool && !_consumed && isActiveAndEnabled && (!hiddenUntilLit || _lit);
+            return requiredTool == tool && !_consumed && isActiveAndEnabled && (!hiddenUntilLit || IsLit);
         }
 
         /// <summary>手电照到 / 移开时调用。只影响需要照亮才显形的点。</summary>
@@ -122,10 +123,27 @@ namespace TideEcho
             RefreshVisibility();
         }
 
+        /// <summary>相机闪光灯：把需要照亮才显形的点短暂照出来。</summary>
+        public void FlashReveal(float seconds)
+        {
+            if (!hiddenUntilLit) return;
+            _flashUntil = Mathf.Max(_flashUntil, Time.time + seconds);
+            RefreshVisibility();
+        }
+
+        private void Update()
+        {
+            if (_flashUntil > 0f && Time.time >= _flashUntil)
+            {
+                _flashUntil = -1f;
+                RefreshVisibility();
+            }
+        }
+
         /// <summary>显示与可交互状态只由“是否已拾取”和“是否被照亮”决定。</summary>
         private void RefreshVisibility()
         {
-            bool available = !_consumed && (!hiddenUntilLit || _lit);
+            bool available = !_consumed && (!hiddenUntilLit || IsLit);
             SetVisualVisible(available);
             if (_colliders == null) _colliders = GetComponents<Collider2D>();
             foreach (var c in _colliders)

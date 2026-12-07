@@ -16,8 +16,11 @@ namespace TideEcho
 
         public SpriteRenderer background;
 
-        [Tooltip("夜色遮罩强度倍数：本身画成夜景的地图、室内调低。")]
-        [Range(0f, 1f)] public float nightDarkness = 1f;
+        [Tooltip("夜色遮罩强度倍数：本身画成夜景的地图、室内调低；洞穴等漆黑处可以大于 1。")]
+        [Range(0f, 1.5f)] public float nightDarkness = 1f;
+
+        [Tooltip("不论几点都至少这么暗（0–1）。礁洞这类没有光的地方设为 1：不开手电几乎什么都看不见。")]
+        [Range(0f, 1f)] public float ambientDarkness = 0f;
 
         [Tooltip("没有背景图时使用的镜头范围（世界坐标）。")]
         public Bounds fallbackBounds = new Bounds(Vector3.zero, new Vector3(20f, 12f, 0f));

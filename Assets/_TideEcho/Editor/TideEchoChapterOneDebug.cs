@@ -42,6 +42,15 @@ namespace TideEcho.EditorTools
             Go("west_night", "cave_mouth");
         }
 
+        [MenuItem(Menu + "State: Loop 1 (chapter one)")]
+        private static void LoopOne()
+        {
+            var s = TideEchoGame.Instance?.State;
+            if (s == null) return;
+            if (s.loopIndex < 1) s.SetInt(StoryKeys.LoopIndex, 1);
+            GameEvents.RaiseAll();
+        }
+
         [MenuItem(Menu + "State: Darkroom Done (seen S01-02, into darkroom)")]
         private static void DarkDone()
         {
@@ -58,6 +67,7 @@ namespace TideEcho.EditorTools
         [MenuItem(Menu + "Give: Night Kit (light, crowbar, route photos, film, notice)", true)]
         [MenuItem(Menu + "State: Darkroom Done (seen S01-02, into darkroom)", true)]
         [MenuItem(Menu + "Go: Cave Mouth (west passed, night kit)", true)]
+        [MenuItem(Menu + "State: Loop 1 (chapter one)", true)]
         private static bool Playing() => Application.isPlaying;
     }
 }

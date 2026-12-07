@@ -15,7 +15,7 @@ namespace TideEcho
     ///          "location"（text=地点名） "rewind"（key=Bell/Interruption/BadEnd/Debug，text=原因）
 ///          "ending"（key=结局 id，记录已见结局）
     ///          "screenFlash"（text=white/blue/red/black，value=毫秒）  "cg"（key=CG 名，"off" 隐藏；text=blue 为蓝色调闪回）
-    ///          "refillBattery"（手电充满）
+    ///          "refillBattery"（手电充满）  "toast"（屏幕提示 text）
     ///          "checkpoint"（key=回溯点 id：到达危机前的决策节点，当场拍快照；写在决策之前）
     ///          "negatives"（key=排对底片后进入的节点；对话结束后打开看片台）
     ///          "tideTimer"（value=秒数，key=超时节点；value=0 停止）
@@ -137,6 +137,9 @@ namespace TideEcho
                     break;
                 case "cg":
                     CgView.Instance?.Show(e.key, e.text == "blue" ? new Color(0.55f, 0.75f, 1f, 1f) : Color.white);
+                    break;
+                case "toast":
+                    GameEvents.Toast(e.text);
                     break;
                 case "refillBattery":
                     PlayerController2D.Instance?.GetComponent<ToolUseSystem>()?.RefillBattery();

@@ -139,8 +139,12 @@ namespace TideEcho
             ScreenFlash.Instance?.Flash(Color.white, 0.75f, 0.28f);
             VfxPool.CameraFlash(front);
 
+            // 闪光灯一闪：前方漆黑里藏着的东西会短暂显形。
+            int revealed = RevealHidden(front, 2.4f, 2.5f);
+
             var target = FindTarget(ToolType.Camera, facing);
             if (target != null) target.TryUseTool(ToolType.Camera);
+            else if (revealed > 0) GameEvents.Toast("闪光灯一闪，黑暗里有什么东西反了一下光——");
             else GameEvents.Toast("咔嚓——取景框里什么也没有。");
         }
 
@@ -183,6 +187,21 @@ namespace TideEcho
                 bool lit = d <= lightRange && (d < 0.4f || Vector2.Dot(to / d, dir) >= cos);
                 p.SetLit(lit);
             }
+        }
+
+        private int RevealHidden(Vector3 center, float radius, float seconds)
+        {
+            int count = 0;
+            var points = InvestigationPoint.All;
+            for (int i = 0; i < points.Count; i++)
+            {
+                var p = points[i];
+                if (p == null || !p.hiddenUntilLit || !p.isActiveAndEnabled || p.IsConsumed) continue;
+                if (Vector2.Distance(p.transform.position, center) > radius) continue;
+                p.FlashReveal(seconds);
+                count++;
+            }
+            return count;
         }
 
         private void SetFlashlight(bool on)

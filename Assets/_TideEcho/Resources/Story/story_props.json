@@ -3,14 +3,27 @@
   {
    "id": "west_blockade",
    "area": "west_night",
-   "rect": [368, 1150, 722, 1186],
-   "sprite": "StoryProps/blockade_tape",
+   "rect": [
+    426,
+    1134,
+    608,
+    1206
+   ],
+   "sprite": "StoryProps/west_barrier",
    "solid": true,
-   "tile": true,
+   "tile": false,
    "sortingOrder": 4,
    "showWhen": [
-    {"key": "loopIndex", "op": ">=", "value": 1},
-    {"key": "west_pass", "op": "!flag", "value": 0}
+    {
+     "key": "loopIndex",
+     "op": ">=",
+     "value": 1
+    },
+    {
+     "key": "west_pass",
+     "op": "!flag",
+     "value": 0
+    }
    ]
   }
  ]

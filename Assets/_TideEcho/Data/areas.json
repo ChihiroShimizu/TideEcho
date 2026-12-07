@@ -497,8 +497,8 @@
         {
           "dialogueNodeId": "WEST_WAREHOUSE",
           "px": [
-            705,
-            1215
+            675,
+            1255
           ]
         },
         {
@@ -511,8 +511,8 @@
         {
           "dialogueNodeId": "WEST_REEF_PATH",
           "px": [
-            370,
-            1110
+            425,
+            1235
           ]
         },
         {
@@ -521,9 +521,16 @@
             210,
             275
           ]
+        },
+        {
+          "dialogueNodeId": "REEF_MARK",
+          "px": [
+            255,
+            620
+          ]
         }
       ],
-      "nightDarkness": 0.6
+      "nightDarkness": 1.25
     },
     {
       "id": "festival",
@@ -904,7 +911,8 @@
           ]
         }
       ],
-      "nightDarkness": 0.75
+      "nightDarkness": 1.4,
+      "ambientDarkness": 1.0
     }
   ]
 }

@@ -576,7 +576,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u65E7\u6E14\u5177\u4ED3\u5E93\u540E\u95E8"
-    position: {x: 303.24, y: -9.82, z: 0}
+    position: {x: 302.64, y: -10.62, z: 0}
     dialogueNodeId: WEST_WAREHOUSE
     evidenceId: 
     notebookEntry: 
@@ -621,7 +621,7 @@ MonoBehaviour:
     gazeNodeId: 
     gazeWhen: []
   - displayName: "\u9000\u6F6E\u7684\u7901\u77F3\u5C0F\u8DEF"
-    position: {x: 296.54, y: -7.72, z: 0}
+    position: {x: 297.64, y: -10.22, z: 0}
     dialogueNodeId: WEST_REEF_PATH
     evidenceId: 
     notebookEntry: 
@@ -682,7 +682,7 @@ MonoBehaviour:
       op: '!flag'
       value: 0
     requiredTool: 0
-    hiddenUntilLit: 0
+    hiddenUntilLit: 1
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
@@ -703,7 +703,7 @@ MonoBehaviour:
       op: '!flag'
       value: 0
     requiredTool: 0
-    hiddenUntilLit: 0
+    hiddenUntilLit: 1
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
@@ -724,7 +724,28 @@ MonoBehaviour:
       op: '!flag'
       value: 0
     requiredTool: 0
-    hiddenUntilLit: 0
+    hiddenUntilLit: 1
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u7901\u77F3\u4E0A\u7684\u767D\u6F06\u8BB0\u53F7"
+    position: {x: 294.24, y: 2.08, z: 0}
+    dialogueNodeId: REEF_MARK
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: west_pass
+      op: '!flag'
+      value: 0
+    - key: reef_mark_seen
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 1
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []

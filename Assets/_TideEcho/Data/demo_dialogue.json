@@ -2189,6 +2189,10 @@
               "op": "tideTimer",
               "key": "VALVES_TIME_FAIL",
               "value": 150
+            },
+            {
+              "op": "toast",
+              "text": "洞里伸手不见五指。装备手电（2），按 Q 打开——阀门要照到才看得见。"
             }
           ]
         },
@@ -2215,6 +2219,10 @@
               "op": "tideTimer",
               "key": "VALVES_TIME_FAIL",
               "value": 150
+            },
+            {
+              "op": "toast",
+              "text": "洞里伸手不见五指。装备手电（2），按 Q 打开——阀门要照到才看得见。"
             }
           ]
         }
@@ -4838,6 +4846,36 @@
           "tideDelta": 0,
           "text": "……",
           "nextNode": "S01_05_RURI_ASK"
+        }
+      ]
+    },
+    {
+      "id": "REEF_MARK",
+      "speaker": "澄人",
+      "characterId": "sumito_kaibara",
+      "emotion": "neutral",
+      "useCinematic": false,
+      "lines": [
+        "手电的光扫过湿透的礁石——石面上有一串褪了色的白漆箭头，一个接一个，指向礁石滩深处。",
+        "漆是很多年前刷的。箭头旁边还有两个歪歪扭扭的字母：W.N.",
+        "……七濑航。他当年就是沿着这条记号走的。"
+      ],
+      "effects": [
+        {
+          "op": "flag",
+          "key": "reef_mark_seen"
+        },
+        {
+          "op": "notebook",
+          "text": "西岸礁石滩：手电照出一串旧白漆箭头，署名 W.N.，一路指向礁洞方向。"
+        }
+      ],
+      "choices": [
+        {
+          "trustDelta": 0,
+          "tideDelta": 0,
+          "text": "记下来",
+          "nextNode": "END"
         }
       ]
     }

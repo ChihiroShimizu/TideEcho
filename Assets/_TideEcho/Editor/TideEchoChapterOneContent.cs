@@ -119,16 +119,25 @@ namespace TideEcho.EditorTools
             Point(list, "WEST_SHADOW", "巡查亭边的阴影", "", Loop1, C("west_pass", "!flag"), C("patrol_notice", "item"));
             Point(list, "WEST_REEF_PATH", "退潮的礁石小路", "", Loop1, C("west_pass", "!flag"), C("s00_believed", "flag"));
             Point(list, "CAVE_ENTRANCE", "礁洞入口", "", Loop1, C("west_pass", "flag"));
-            Point(list, "VALVE_LEFT", "锈死的阀门（左）", "", Loop1, C("valves_done", "!flag"));
-            Point(list, "VALVE_MID", "阀门（中）", "", Loop1, C("valves_done", "!flag"));
-            Point(list, "VALVE_RIGHT", "阀门（右）", "", Loop1, C("valves_done", "!flag"));
+            // 礁洞里漆黑一片：阀门只有被手电（或相机闪光）照到才看得见、摸得着。
+            Lit(Point(list, "VALVE_LEFT", "锈死的阀门（左）", "", Loop1, C("valves_done", "!flag")));
+            Lit(Point(list, "VALVE_MID", "阀门（中）", "", Loop1, C("valves_done", "!flag")));
+            Lit(Point(list, "VALVE_RIGHT", "阀门（右）", "", Loop1, C("valves_done", "!flag")));
+            // 西岸礁石滩上的白漆记号：只有手电照到才显形（序章和第一章都能找到）。
+            Lit(Point(list, "REEF_MARK", "礁石上的白漆记号", "", C("west_pass", "!flag"), C("reef_mark_seen", "!flag")));
 
             db.points = list.ToArray();
             EditorUtility.SetDirty(db);
             notes.Add("调查点 " + db.points.Length);
         }
 
-        private static void Point(List<InteractionSpawnDefinition> list, string node, string name, string evidence, params DialogueCondition[] when)
+        private static void Lit(InteractionSpawnDefinition def)
+        {
+            def.hiddenUntilLit = true;
+            def.requiredTool = ToolType.None;
+        }
+
+        private static InteractionSpawnDefinition Point(List<InteractionSpawnDefinition> list, string node, string name, string evidence, params DialogueCondition[] when)
         {
             var def = list.FirstOrDefault(p => p.dialogueNodeId == node);
             if (def == null) { def = new InteractionSpawnDefinition { dialogueNodeId = node }; list.Add(def); }
@@ -142,6 +151,7 @@ namespace TideEcho.EditorTools
             def.showWhen = when;
             def.requiredTool = ToolType.None;
             def.hiddenUntilLit = false;
+            return def;
         }
 
         // ---------------- CG / 海岸 ----------------
