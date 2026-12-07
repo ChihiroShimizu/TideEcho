@@ -1,0 +1,8 @@
+{
+ "fallback": "clear",
+ "schedule": [
+  {"day": 12, "from": "18:00", "to": "21:00", "weather": "cloudy"},
+  {"day": 12, "from": "21:00", "to": "22:20", "weather": "rain"},
+  {"day": 12, "from": "22:20", "to": "05:00", "weather": "fog"}
+ ]
+}

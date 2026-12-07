@@ -225,6 +225,8 @@ namespace TideEcho
             bool moving = player.IsMoving;
 
             if (moving) _noiseThisFrame = player.IsRunning ? _config.hearRunning : _config.hearWalking;
+            // 雨声会盖住脚步声
+            if (Weather.Current == WeatherKind.Rain) _noiseThisFrame *= 0.55f;
 
             bool inDark = _darkZone != null && Contains(_darkZone, pos);
             player.speedMultiplier = inDark && !lit ? _config.darkSpeedMultiplier : 1f;
@@ -245,6 +247,17 @@ namespace TideEcho
 
         // ---------------- 巡查 ----------------
 
+        // 雾里看不远，但手电光在雾里反而显眼；雨幕也会挡一点视线。
+        private static float WeatherViewFactor(bool lit)
+        {
+            switch (Weather.Current)
+            {
+                case WeatherKind.Fog: return lit ? 0.9f : 0.6f;
+                case WeatherKind.Rain: return 0.85f;
+                default: return 1f;
+            }
+        }
+
         private void UpdateGuard(PlayerController2D player, Vector2 playerPos)
         {
             if (_guard == null || _path == null || _path.Length == 0) return;
@@ -255,7 +268,7 @@ namespace TideEcho
             bool lit = tools != null && tools.FlashlightOn;
             Vector2 toPlayer = playerPos - g;
             float dist = toPlayer.magnitude;
-            float range = _config.viewRange * (lit ? _config.flashlightVisibility : 1f);
+            float range = _config.viewRange * (lit ? _config.flashlightVisibility : 1f) * WeatherViewFactor(lit);
             Vector2 facing = Direction4Util.ToVector(_guardFacing);
             bool inCone = dist <= range && (dist < 0.35f || Vector2.Angle(facing, toPlayer) <= _config.viewAngle * 0.5f);
             bool heard = _noiseThisFrame > 0f && dist <= _noiseThisFrame;

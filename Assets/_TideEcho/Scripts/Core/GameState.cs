@@ -259,7 +259,8 @@ namespace TideEcho
         public int AnchorCount => persistent.anchoredItemIds.Count;
 
         public string currentTimeLabel =>
-            "8月" + loop.day + "日 " + (loop.minuteOfDay / 60).ToString("00") + ":" + (loop.minuteOfDay % 60).ToString("00");
+            "8月" + loop.day + "日 " + (loop.minuteOfDay / 60).ToString("00") + ":" + (loop.minuteOfDay % 60).ToString("00")
+            + " " + Weather.DisplayName(GetInt(Weather.OverrideKey) > 0 ? (WeatherKind)(GetInt(Weather.OverrideKey) - 1) : Weather.Scheduled(loop.day, loop.minuteOfDay));
 
         public string currentLocationLabel => loop.locationLabel;
 

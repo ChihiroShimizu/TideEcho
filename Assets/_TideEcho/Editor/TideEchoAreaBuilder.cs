@@ -63,8 +63,11 @@ namespace TideEcho.EditorTools
             public float cameraSize = 5f;
             [Tooltip("夜色遮罩强度（本身就是夜景的地图调低，室内调低）。")]
             public float nightDarkness = 1f;
-            [Tooltip("不论几点都至少这么暗（0–1），礁洞等没有光的地方用。")]
-            public float ambientDarkness = 0f;
+            [Tooltip("没有室外光时的暗度（0–1）。")]
+            public float baseDarkness = 1f;
+            [Tooltip("室外光透进来的比例（0–1）。")]
+            public float daylight = 1f;
+            public bool indoor;
             public SpawnConfig[] spawns;
             public ExitConfig[] exits;
             public NpcConfig[] npcs;
@@ -215,7 +218,9 @@ namespace TideEcho.EditorTools
             area.displayName = a.displayName;
             area.cameraSize = a.cameraSize;
             area.nightDarkness = Mathf.Max(0f, a.nightDarkness);
-            area.ambientDarkness = Mathf.Clamp01(a.ambientDarkness);
+            area.baseDarkness = Mathf.Clamp01(a.baseDarkness);
+            area.daylight = Mathf.Clamp01(a.daylight);
+            area.indoor = a.indoor;
 
             var background = new GameObject("Background");
             background.transform.SetParent(root.transform, false);

@@ -421,7 +421,8 @@
           ]
         }
       ],
-      "nightDarkness": 0.35
+      "nightDarkness": 0.35,
+      "indoor": true
     },
     {
       "id": "west_night",
@@ -719,7 +720,10 @@
           ]
         }
       ],
-      "nightDarkness": 0.0
+      "nightDarkness": 1.0,
+      "indoor": true,
+      "baseDarkness": 0.8,
+      "daylight": 0.55
     },
     {
       "id": "clinic",
@@ -799,7 +803,8 @@
           ]
         }
       ],
-      "nightDarkness": 0.3
+      "nightDarkness": 0.3,
+      "indoor": true
     },
     {
       "id": "ward",
@@ -854,7 +859,8 @@
           ]
         }
       ],
-      "nightDarkness": 0.2
+      "nightDarkness": 0.2,
+      "indoor": true
     },
     {
       "id": "reef_cave",
@@ -883,8 +889,8 @@
           "spawnId": "ruri_cave",
           "characterId": "ruri_nanase",
           "px": [
-            650,
-            430
+            430,
+            395
           ]
         }
       ],
@@ -912,7 +918,9 @@
         }
       ],
       "nightDarkness": 1.4,
-      "ambientDarkness": 1.0
+      "indoor": true,
+      "baseDarkness": 1.0,
+      "daylight": 0.35
     }
   ]
 }

@@ -6,15 +6,17 @@ namespace TideEcho
     /// 夜色：挂在主相机子物体上的暗色精灵（Mask Interaction = Visible Outside Mask）。
     /// 手电筒的 SpriteMask 会在夜色上“挖”出光锥。
     ///
-    /// 暗度 = max(随时间的夜色, 区域的 ambientDarkness) × 区域的 nightDarkness。
+    /// 暗度 = 区域.baseDarkness − 区域.daylight × 室外光照（时间 × 天气，见 Weather），再乘区域的 nightDarkness。
     /// 夜色贴图是以玩家为中心的径向渐变：脚边稍微亮一点（眼睛适应黑暗），越远越黑，
     /// 所以漆黑的地方不开手电只能看清身边一小圈。
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class NightLighting : MonoBehaviour
     {
+        public static NightLighting Instance { get; private set; }
+
         public Color nightColor = new Color(0.02f, 0.05f, 0.14f, 0.68f);
-        [Tooltip("开始变暗 / 完全天黑的时刻（当天分钟）。")]
+        [Tooltip("（旧字段，已改由 Weather 的时间表决定）")]
         public int duskStartMinute = 19 * 60;
         public int nightMinute = 21 * 60 + 30;
         public int dawnMinute = 5 * 60;
@@ -29,63 +31,58 @@ namespace TideEcho
 
         private SpriteRenderer _renderer;
         private Camera _camera;
-        private float _timeTarget;
         private float _current;
         private float _areaFactor = -1f;
-        private float _areaAmbient;
+        private MapArea _area;
         private Sprite _vignette;
         private float _builtFor;
 
+        /// <summary>当前暗度 0–1（随时间、天气、区域变化，未乘区域倍数）。</summary>
         public float Darkness => _current;
+        /// <summary>画面上实际的暗度（乘了区域倍数，可 &gt; 1）。用来判断“够不够亮、不用照也看得见”。</summary>
+        public float EffectiveDarkness => _current * Mathf.Max(0f, _areaFactor);
 
         private void Awake()
         {
+            Instance = this;
             _renderer = GetComponent<SpriteRenderer>();
             _renderer.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
             _camera = GetComponentInParent<Camera>();
+            if (_camera != null && _camera.GetComponentInChildren<WeatherView>(true) == null)
+            {
+                var go = new GameObject("WeatherView");
+                go.transform.SetParent(_camera.transform, false);
+                go.AddComponent<WeatherView>();
+            }
         }
 
         private void OnEnable()
         {
-            GameEvents.StateChanged += Recalculate;
-            Recalculate();
             ReadArea();
-            _current = Target;
+            _current = Target();
             ApplyColor();
         }
 
-        private void OnDisable()
+        private float Target()
         {
-            GameEvents.StateChanged -= Recalculate;
-        }
-
-        private float Target => Mathf.Max(_timeTarget, _areaAmbient);
-
-        private void Recalculate()
-        {
-            var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
-            if (state == null) { _timeTarget = 0f; return; }
-            int m = state.loop.minuteOfDay;
-            if (m >= nightMinute || m < dawnMinute) _timeTarget = 1f;
-            else if (m >= duskStartMinute) _timeTarget = (m - duskStartMinute) / (float)(nightMinute - duskStartMinute);
-            else _timeTarget = 0f;
+            if (_area != null) return _area.CurrentDarkness();
+            return Mathf.Clamp01(1f - Weather.OutsideLight());
         }
 
         private bool ReadArea()
         {
             var area = AreaManager.Instance != null ? AreaManager.Instance.CurrentArea : null;
             float factor = area != null ? area.nightDarkness : 1f;
-            float ambient = area != null ? area.ambientDarkness : 0f;
-            bool changed = !Mathf.Approximately(factor, _areaFactor) || !Mathf.Approximately(ambient, _areaAmbient);
+            bool changed = area != _area || !Mathf.Approximately(factor, _areaFactor);
+            _area = area;
             _areaFactor = factor;
-            _areaAmbient = ambient;
             return changed;
         }
 
         private void LateUpdate()
         {
             bool areaChanged = ReadArea();
-            float target = Target;
+            float target = Target();
             if (areaChanged)
             {
                 // 换区域时直接跳到目标亮度，不要在山洞门口慢慢变黑。

@@ -273,7 +273,7 @@ MonoBehaviour:
     displayName: "\u4E03\u6FD1\u7483"
     characterId: ruri_nanase
     prefab: {fileID: 5526419329590063183, guid: 6b6361c9418b0407590a73626ea756bd, type: 3}
-    position: {x: 900.9727, y: 2.6727273, z: 0}
+    position: {x: 898.9727, y: 2.990909, z: 0}
     dialogueNodeId: NPC_RURI_CAVE
     scale: {x: 1, y: 1, z: 1}
     colliderRadius: 0.75

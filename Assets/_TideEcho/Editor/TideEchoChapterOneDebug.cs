@@ -42,6 +42,32 @@ namespace TideEcho.EditorTools
             Go("west_night", "cave_mouth");
         }
 
+        [MenuItem(Menu + "Weather: Auto (schedule)")] private static void WAuto() => SetWeather("auto");
+        [MenuItem(Menu + "Weather: Clear")] private static void WClear() => SetWeather("clear");
+        [MenuItem(Menu + "Weather: Rain")] private static void WRain() => SetWeather("rain");
+        [MenuItem(Menu + "Weather: Fog")] private static void WFog() => SetWeather("fog");
+        private static void SetWeather(string w) { Weather.SetOverride(w); GameEvents.RaiseAll(); }
+
+        [MenuItem(Menu + "Time: Noon (12:00)")]
+        private static void Noon()
+        {
+            TideEchoGame.Instance?.TimeLoop?.SetTime(12, 12 * 60);
+            GameEvents.RaiseAll();
+        }
+
+        [MenuItem(Menu + "Go: Reef Cave With Ruri (loop 1, 22:40)")]
+        private static void CaveWithRuri()
+        {
+            var game = TideEchoGame.Instance;
+            if (game == null) return;
+            if (game.State.loopIndex < 1) game.State.SetInt(StoryKeys.LoopIndex, 1);
+            game.State.SetFlag("ruri_inside", true);
+            game.State.SetFlag("in_cave", true);
+            game.TimeLoop?.SetTime(12, 22 * 60 + 40);
+            GameEvents.RaiseAll();
+            Go("reef_cave", "entrance");
+        }
+
         [MenuItem(Menu + "State: Loop 1 (chapter one)")]
         private static void LoopOne()
         {
@@ -68,6 +94,9 @@ namespace TideEcho.EditorTools
         [MenuItem(Menu + "State: Darkroom Done (seen S01-02, into darkroom)", true)]
         [MenuItem(Menu + "Go: Cave Mouth (west passed, night kit)", true)]
         [MenuItem(Menu + "State: Loop 1 (chapter one)", true)]
+        [MenuItem(Menu + "Go: Reef Cave With Ruri (loop 1, 22:40)", true)]
+        [MenuItem(Menu + "Weather: Auto (schedule)", true)] [MenuItem(Menu + "Weather: Clear", true)]
+        [MenuItem(Menu + "Weather: Rain", true)] [MenuItem(Menu + "Weather: Fog", true)] [MenuItem(Menu + "Time: Noon (12:00)", true)]
         private static bool Playing() => Application.isPlaying;
     }
 }

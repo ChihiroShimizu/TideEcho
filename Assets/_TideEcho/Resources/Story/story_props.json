@@ -25,6 +25,33 @@
      "value": 0
     }
    ]
+  },
+  {
+   "id": "ruri_phone_light",
+   "area": "reef_cave",
+   "rect": [
+    415,
+    360,
+    445,
+    400
+   ],
+   "sprite": "",
+   "solid": false,
+   "tile": false,
+   "sortingOrder": 4,
+   "lightRadius": 1.5,
+   "showWhen": [
+    {
+     "key": "ruri_inside",
+     "op": "flag",
+     "value": 0
+    },
+    {
+     "key": "in_cave",
+     "op": "flag",
+     "value": 0
+    }
+   ]
   }
  ]
 }

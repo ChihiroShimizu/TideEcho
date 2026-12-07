@@ -162,29 +162,43 @@ namespace TideEcho
             if (target != null) target.TryUseTool(ToolType.Melee);
         }
 
+        [Header("不用照也看得见")]
+        [Tooltip("画面暗度低于这个值时（白天、透光的地方），“需要照亮”的点直接可见。")]
+        public float ambientRevealDarkness = 0.5f;
+
         private void LateUpdate()
         {
-            if (!FlashlightOn || _player == null) return;
+            if (_player == null) return;
 
             var facing = _player.Facing;
-            if (flashlightCone != null)
+            if (FlashlightOn && flashlightCone != null)
             {
                 flashlightCone.localPosition = flashlightOffset;
                 flashlightCone.localRotation = Quaternion.Euler(0f, 0f, Direction4Util.ToAngle(facing));
             }
 
-            // 照亮光锥里的隐藏线索。
+            // 需要照亮才显形的点：手电光锥、场景里的小光源（璃的手机等）、或者环境本身够亮。
+            var night = NightLighting.Instance;
+            bool brightEnough = night == null || night.EffectiveDarkness < ambientRevealDarkness;
             Vector2 origin = (Vector2)transform.position + flashlightOffset;
             Vector2 dir = Direction4Util.ToVector(facing);
             float cos = Mathf.Cos(lightHalfAngle * Mathf.Deg2Rad);
+            var lights = LightSource.All;
             var points = InvestigationPoint.All;
             for (int i = 0; i < points.Count; i++)
             {
                 var p = points[i];
                 if (p == null || !p.hiddenUntilLit || !p.isActiveAndEnabled) continue;
-                Vector2 to = (Vector2)p.transform.position - origin;
-                float d = to.magnitude;
-                bool lit = d <= lightRange && (d < 0.4f || Vector2.Dot(to / d, dir) >= cos);
+                Vector2 pos = p.transform.position;
+                bool lit = brightEnough;
+                if (!lit && FlashlightOn)
+                {
+                    Vector2 to = pos - origin;
+                    float d = to.magnitude;
+                    lit = d <= lightRange && (d < 0.4f || Vector2.Dot(to / d, dir) >= cos);
+                }
+                for (int k = 0; !lit && k < lights.Count; k++)
+                    if (lights[k] != null && lights[k].Covers(pos)) lit = true;
                 p.SetLit(lit);
             }
         }
@@ -208,12 +222,7 @@ namespace TideEcho
         {
             FlashlightOn = on;
             if (flashlightCone != null) flashlightCone.gameObject.SetActive(on);
-            if (!on)
-            {
-                var points = InvestigationPoint.All;
-                for (int i = 0; i < points.Count; i++)
-                    if (points[i] != null && points[i].hiddenUntilLit) points[i].SetLit(false);
-            }
+            // 关灯后由 LateUpdate 按环境光 / 其他光源重新判断。
         }
 
         private Vector3 FrontPoint(Direction4 facing, float distance)

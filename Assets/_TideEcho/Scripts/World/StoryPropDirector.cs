@@ -24,6 +24,7 @@ namespace TideEcho
             public bool solid = true;
             public bool tile = true;       // 精灵沿宽度平铺
             public int sortingOrder = 4;
+            public float lightRadius;      // > 0：在这里放一个小光源（世界单位）
             public DialogueCondition[] showWhen;
         }
 
@@ -106,6 +107,11 @@ namespace TideEcho
                         var s = sprite.bounds.size;
                         go.transform.localScale = new Vector3(size.x / Mathf.Max(0.01f, s.x), size.y / Mathf.Max(0.01f, s.y), 1f);
                     }
+                }
+                if (def.lightRadius > 0f)
+                {
+                    var light = go.AddComponent<LightSource>();
+                    light.radius = def.lightRadius;
                 }
                 _props.Add((go, def.showWhen));
             }
