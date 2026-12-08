@@ -165,9 +165,12 @@ namespace TideEcho
                 // 剧情、演出、切换区域时不允许打开背包（关闭总是允许）。
                 if (IsOpen || CanOpenNow()) Toggle();
             }
-            else if (IsOpen && Input.GetKeyDown(KeyCode.Escape))
+            else if (IsOpen && (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)))
             {
-                Close();
+                // Esc / 右键：先关详情，再关背包
+                var detail = GetDetailPanel();
+                if (detail != null && detail.activeSelf) HideDetailPopup();
+                else Close();
             }
         }
 
@@ -530,11 +533,24 @@ namespace TideEcho
                 detailPanel.transform.SetAsLastSibling();
             }
 
-            if (detailPanel != null && detailPanel.transform.Find("DetailCloseButton") == null)
+            if (detailPanel != null)
             {
-                var closeDetail = CreateButton(detailPanel.transform, "DetailCloseButton", "返回", new Vector2(1, 1), new Vector2(-24, -24), new Vector2(104, 40));
-                StyleButton(closeDetail, new Color(0.84f, 0.93f, 0.78f, 0.98f), new Color(0.94f, 1.00f, 0.84f, 1f));
-                closeDetail.onClick.AddListener(HideDetailPopup);
+                // 按钮可能已经存在于场景里（之前搭建时存下来的），点击事件是运行时加的、不会被保存，
+                // 所以每次都要重新绑定，否则“返回”点了没反应。
+                var existing = detailPanel.transform.Find("DetailCloseButton");
+                Button closeDetail;
+                if (existing == null)
+                {
+                    closeDetail = CreateButton(detailPanel.transform, "DetailCloseButton", "返回", new Vector2(1, 1), new Vector2(-24, -24), new Vector2(104, 40));
+                    StyleButton(closeDetail, new Color(0.84f, 0.93f, 0.78f, 0.98f), new Color(0.94f, 1.00f, 0.84f, 1f));
+                }
+                else closeDetail = existing.GetComponent<Button>();
+                if (closeDetail != null)
+                {
+                    closeDetail.onClick.RemoveListener(HideDetailPopup);
+                    closeDetail.onClick.AddListener(HideDetailPopup);
+                    closeDetail.transform.SetAsLastSibling();   // 别被详情里的其他元素挡住
+                }
             }
         }
 
