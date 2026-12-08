@@ -319,6 +319,11 @@ namespace TideEcho.EditorTools
             for (int k = 0; k < tiles.Length; k++) tiles[k] = colliderTile;
             tilemap.SetTiles(cells.ToArray(), tiles);
             tilemap.CompressBounds();
+            // 立即生成碰撞形状并写进场景（否则重新打开场景后可能是空的）
+            tilemapCollider.enabled = false;
+            tilemapCollider.enabled = true;
+            tilemapCollider.ProcessTilemapChanges();
+            composite.GenerateGeometry();
 
             // 出生点
             if (a.spawns != null)

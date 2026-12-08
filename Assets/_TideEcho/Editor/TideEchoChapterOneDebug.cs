@@ -68,6 +68,41 @@ namespace TideEcho.EditorTools
             Go("reef_cave", "entrance");
         }
 
+        [MenuItem(Menu + "Log: Collision")]
+        private static void LogCollision()
+        {
+            var sb = new System.Text.StringBuilder("[Tide Echo][Collision]\n");
+            foreach (var c in Object.FindObjectsOfType<UnityEngine.CompositeCollider2D>(true))
+                sb.AppendLine(c.transform.parent.parent.name + "  paths=" + c.pathCount + " points=" + c.pointCount + " enabled=" + c.enabled + " active=" + c.gameObject.activeInHierarchy + " shapes=" + c.shapeCount);
+            foreach (var t in Object.FindObjectsOfType<UnityEngine.Tilemaps.TilemapCollider2D>(true))
+            {
+                var tm = t.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+                tm.CompressBounds();
+                var b = tm.cellBounds;
+                int used = tm.GetUsedTilesCount();
+                string ct = "";
+                foreach (var pos in b.allPositionsWithin) { if (tm.HasTile(pos)) { ct = tm.GetColliderType(pos) + " tile=" + tm.GetTile(pos)?.name; break; } }
+                sb.AppendLine(t.transform.parent.parent.name + "  tilemapShapes=" + t.shapeCount + " usedByComposite=" + t.usedByComposite + " enabled=" + t.enabled + " usedTiles=" + used + " bounds=" + b + " collider=" + ct + " grid=" + tm.layoutGrid?.cellSize);
+            }
+            var p = PlayerController2D.Instance;
+            if (p != null)
+            {
+                var col = p.GetComponent<Collider2D>();
+                var rb = p.GetComponent<Rigidbody2D>();
+                sb.AppendLine("player pos=" + p.transform.position + " collider=" + (col != null ? col.GetType().Name + " enabled=" + col.enabled + " trigger=" + col.isTrigger : "none") + " rb=" + (rb != null ? rb.bodyType + " simulated=" + rb.simulated : "none") + " layer=" + p.gameObject.layer);
+                var hits = Physics2D.OverlapPointAll(p.transform.position + new Vector3(0f, -0.34f, 0f));
+                foreach (var h in hits) sb.AppendLine("  overlap " + h.name + " (" + h.GetType().Name + ")");
+            }
+            Debug.Log(sb.ToString());
+        }
+
+        [MenuItem(Menu + "Fix: Regenerate Collision")]
+        private static void Regen()
+        {
+            foreach (var b in Object.FindObjectsOfType<WorldBlocker>(true)) b.RebuildGeometry();
+            LogCollision();
+        }
+
         [MenuItem(Menu + "State: Loop 1 (chapter one)")]
         private static void LoopOne()
         {
