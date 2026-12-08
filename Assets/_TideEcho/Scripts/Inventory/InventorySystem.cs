@@ -30,6 +30,9 @@ namespace TideEcho
 
         [Tooltip("每个周目开始时自动持有的道具（例如手电筒）。锚定的锚点物会另外加入。")]
         public List<string> loopStartItemIds = new List<string>();
+
+        /// <summary>澄人随身带着的东西：每次回到 8/12 16:20 时它们本来就在身上，不在地图上拾取。</summary>
+        public static readonly string[] CarriedItemIds = { "anchor_shell" };
         private readonly Dictionary<string, ItemDefinition> _definitions = new Dictionary<string, ItemDefinition>();
 
         public IReadOnlyList<string> ItemIds => itemIds;
@@ -41,6 +44,13 @@ namespace TideEcho
             itemIds.Clear();
             foreach (var id in loopStartItemIds)
                 if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
+            AddCarriedItems();
+        }
+
+        private void AddCarriedItems()
+        {
+            foreach (var id in CarriedItemIds)
+                if (!itemIds.Contains(id)) itemIds.Add(id);
         }
 
         public void LoadDefinitions()
@@ -157,7 +167,7 @@ namespace TideEcho
             return true;
         }
 
-        /// <summary>回溯时调用：普通道具、证据、线索清空，只保留开局道具和已锚定的锚点物。</summary>
+        /// <summary>回溯时调用：普通道具、证据、线索清空，只保留开局道具、随身物品和已锚定的锚点物。</summary>
         public void ResetForNewLoop()
         {
             itemIds.Clear();
@@ -165,6 +175,7 @@ namespace TideEcho
             {
                 if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
             }
+            AddCarriedItems();
 
             var game = TideEchoGame.Instance;
             if (game != null)
@@ -193,6 +204,7 @@ namespace TideEcho
                     if (!string.IsNullOrEmpty(id) && !itemIds.Contains(id)) itemIds.Add(id);
                 }
             }
+            AddCarriedItems();
             RefreshPanel();
         }
 

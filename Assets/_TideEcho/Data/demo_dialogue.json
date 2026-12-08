@@ -9,9 +9,9 @@
         "三年前，星见岛潮祭之夜，七濑航在灯塔方向失踪。搜救记录只留下“离岛未归”四个字。",
         "海原澄人从那天起离开了岛，也把关于航、关于璃、关于潮声的记忆一并锁了起来。",
         "昨夜，一张不该存在的照片被送到他的手机里：照片日期是昨天，画面里的人却是失踪三年的航。",
-        "发件人是七濑璃。她只写了一句话：如果你还记得那枚贝壳，就回码头。",
+        "发件人是七濑璃。她只写了一句话：如果你还留着那枚贝壳，就回来看看。",
         "客船靠岸，潮声压过广播。澄人再次踏上星见岛，时间停在 8 月 12 日 16:20。",
-        "脚边有一枚裂纹贝壳，像是有人提前放在这里，等他想起一切。"
+        "手机挂绳上的裂纹贝壳轻轻晃了一下。"
       ],
       "cinematicBeats": [
         {
@@ -113,15 +113,9 @@
         "三年没回来，码头的味道倒是一点没变。",
         "潮声、柴油味、晒裂的木栈桥……还有码头尽头那座白色的灯塔。",
         "（澄人看着灯塔，下意识按了一下太阳穴。）",
-        "……脚边这枚裂纹贝壳，是璃以前送我的那种。"
+        "（手机挂绳上的贝壳碰了一下他的手指。那道裂缝摸起来还是凉的。）"
       ],
       "choices": [
-        {
-          "text": "捡起裂纹贝壳",
-          "nextNode": "GET_SHELL",
-          "trustDelta": 0,
-          "tideDelta": 0
-        },
         {
           "text": "观察码头四周",
           "nextNode": "DOCK_LOOK_AROUND",
@@ -147,35 +141,6 @@
           "nextNode": "END",
           "trustDelta": 0,
           "tideDelta": 0
-        }
-      ]
-    },
-    {
-      "id": "GET_SHELL",
-      "speaker": "系统",
-      "characterId": "",
-      "emotion": "neutral",
-      "grantItemId": "anchor_shell",
-      "notebookEntry": "获得锚点：裂纹贝壳。它会在回溯后保留微弱触感。",
-      "lines": [
-        "获得：裂纹贝壳。",
-        "小时候璃送的护身符。三年前的某天裂开了——澄人不记得是怎么裂的。",
-        "它还没有被“锚定”。只有璃亲口承认它的来历，它才会跟着你穿过回溯。",
-        "（远处传来一声相机快门。）"
-      ],
-      "choices": [
-        {
-          "text": "收起贝壳",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
-        }
-      ],
-      "effects": [
-        {
-          "op": "screenFlash",
-          "text": "white",
-          "value": 450
         }
       ]
     },
@@ -392,17 +357,6 @@
           "nextNode": "RURI_DARK_PUZZLE_HINT",
           "trustDelta": 0,
           "tideDelta": 0
-        }
-      ],
-      "branches": [
-        {
-          "conditions": [
-            {
-              "key": "anchor_shell",
-              "op": "!item"
-            }
-          ],
-          "nextNode": "RURI_ASK_SHELL"
         }
       ]
     },
@@ -1253,23 +1207,6 @@
         "底片我再排一遍，你去问凪医生。"
       ],
       "useCinematic": false
-    },
-    {
-      "id": "RURI_ASK_SHELL",
-      "speaker": "七濑璃",
-      "characterId": "ruri_nanase",
-      "emotion": "serious",
-      "lines": [
-        "……你说我送过你一枚贝壳？",
-        "码头那枚裂纹贝壳——去拿来给我看看。要是真的是那枚，我就再信你一点。"
-      ],
-      "useCinematic": false,
-      "effects": [
-        {
-          "op": "notebook",
-          "text": "璃想看那枚裂纹贝壳。它应该还在码头。"
-        }
-      ]
     },
     {
       "id": "NPC_RENJI",

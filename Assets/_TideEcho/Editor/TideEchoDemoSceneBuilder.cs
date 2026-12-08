@@ -1200,9 +1200,6 @@ namespace TideEcho.EditorTools
 
         private static void CreateInteractables()
         {
-            CreatePoint("裂纹贝壳", new Vector3(-24f, -15.5f, 0), "GET_SHELL", "anchor_shell",
-                "获得锚点：裂纹贝壳。它会在回溯后保留微弱触感。");
-
             CreatePoint("候船亭时刻表", new Vector3(-16f, -8.5f, 0), "DOCK_LOOK_AROUND", "dock_timetable",
                 "候船亭时刻表停在 16:20，和底片日期相同。");
 

@@ -192,27 +192,6 @@
       ]
     },
     {
-      "id": "loop_get_shell",
-      "text": "回码头捡回裂纹贝壳，带给璃看。",
-      "conditions": [
-        {
-          "key": "loopIndex",
-          "op": ">=",
-          "value": 1
-        },
-        {
-          "key": "anchor_shell",
-          "op": "!anchored",
-          "value": 0
-        },
-        {
-          "key": "anchor_shell",
-          "op": "!item",
-          "value": 0
-        }
-      ]
-    },
-    {
       "id": "loop_show_shell",
       "text": "把裂纹贝壳拿给暗房里的璃看。",
       "conditions": [
@@ -274,16 +253,6 @@
     {
       "id": "meet_ruri",
       "text": "去七濑照相馆见璃。",
-      "conditions": [
-        {
-          "key": "anchor_shell",
-          "op": "item"
-        }
-      ]
-    },
-    {
-      "id": "pick_shell",
-      "text": "捡起码头上的裂纹贝壳。",
       "conditions": []
     }
   ]

@@ -120,9 +120,10 @@ namespace TideEcho.EditorTools
             if (prologueGrantsShell)
                 errors.Add("Opening prologue should show the shell but must not auto-grant anchor_shell.");
 
-            var shellNode = database.nodes.FirstOrDefault(n => n != null && n.id == "GET_SHELL");
-            if (shellNode == null || shellNode.grantItemId != "anchor_shell")
-                errors.Add("GET_SHELL must grant anchor_shell when the player chooses to pick it up.");
+            if (!InventorySystem.CarriedItemIds.Contains("anchor_shell"))
+                errors.Add("anchor_shell is Sumito's own keepsake and must be carried from the start of every loop.");
+            if (database.nodes.Any(n => n != null && n.grantItemId == "anchor_shell"))
+                errors.Add("No dialogue node may grant anchor_shell: it is never picked up on the map.");
 
             foreach (var node in database.nodes)
             {
