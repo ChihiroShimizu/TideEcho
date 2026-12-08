@@ -98,9 +98,7 @@
       "choices": [
         {
           "text": "回到码头现在",
-          "nextNode": "S00_01_DOCK_ARRIVAL",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "S00_01_DOCK_ARRIVAL"
         }
       ]
     },
@@ -118,9 +116,7 @@
       "choices": [
         {
           "text": "观察码头四周",
-          "nextNode": "DOCK_LOOK_AROUND",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "DOCK_LOOK_AROUND"
         }
       ],
       "useCinematic": true
@@ -138,9 +134,7 @@
       "choices": [
         {
           "text": "结束观察",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ]
     },
@@ -163,8 +157,6 @@
         {
           "text": "相信她",
           "nextNode": "RURI_TRUST_PLUS",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "add",
@@ -185,8 +177,6 @@
         {
           "text": "先要求证据",
           "nextNode": "ASK_EVIDENCE",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "item",
@@ -202,8 +192,6 @@
         {
           "text": "劝她报警",
           "nextNode": "CALL_POLICE",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "add",
@@ -264,8 +252,6 @@
         {
           "text": "如实告诉她：你在送潮夜失踪了",
           "nextNode": "S01_02_TOLD_TRUTH",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "add",
@@ -281,8 +267,6 @@
         {
           "text": "“没什么，你一直在骂我。”",
           "nextNode": "S01_02_KEPT_SECRET",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "add",
@@ -306,9 +290,7 @@
       "choices": [
         {
           "text": "继续",
-          "nextNode": "S01_02_SHELL_CONFIRM",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "S01_02_SHELL_CONFIRM"
         }
       ]
     },
@@ -324,9 +306,7 @@
       "choices": [
         {
           "text": "继续",
-          "nextNode": "S01_02_SHELL_CONFIRM",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "S01_02_SHELL_CONFIRM"
         }
       ]
     },
@@ -354,9 +334,7 @@
       "choices": [
         {
           "text": "收好贝壳",
-          "nextNode": "RURI_DARK_PUZZLE_HINT",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "RURI_DARK_PUZZLE_HINT"
         }
       ]
     },
@@ -372,8 +350,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_02_PROMISE"
         }
@@ -391,8 +367,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_02_PROMISE"
         }
@@ -417,8 +391,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_02_PROMISE"
         }
@@ -436,8 +408,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "ASK_KUGA"
         }
@@ -457,9 +427,7 @@
       "choices": [
         {
           "text": "把照片作为证据记录",
-          "nextNode": "PHOTO_RECORDED",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "PHOTO_RECORDED"
         }
       ],
       "useCinematic": true
@@ -469,8 +437,6 @@
       "speaker": "系统",
       "characterId": "",
       "emotion": "neutral",
-      "grantItemId": "wataru_photo",
-      "notebookEntry": "证据：航的照片。日期是昨天，照片里却站着三年前失踪的人。",
       "lines": [
         "获得证据：航的照片。",
         "线索已写入回溯笔记。打开道具界面可以查看证据说明。"
@@ -478,9 +444,17 @@
       "choices": [
         {
           "text": "结束调查",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "wataru_photo"
+        },
+        {
+          "op": "notebook",
+          "text": "证据：航的照片。日期是昨天，照片里却站着三年前失踪的人。"
         }
       ]
     },
@@ -498,15 +472,11 @@
       "choices": [
         {
           "text": "收起异常底片",
-          "nextNode": "NEGATIVE_RECORDED",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "NEGATIVE_RECORDED"
         },
         {
           "text": "暂时离开暗房",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "useCinematic": true
@@ -516,8 +486,6 @@
       "speaker": "系统",
       "characterId": "",
       "emotion": "neutral",
-      "grantItemId": "photo_negative",
-      "notebookEntry": "证据：异常底片。编号、日期和照片内容互相矛盾。",
       "lines": [
         "获得证据：异常底片。",
         "你感觉某段时间被重复冲洗过。"
@@ -525,9 +493,17 @@
       "choices": [
         {
           "text": "结束调查",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "photo_negative"
+        },
+        {
+          "op": "notebook",
+          "text": "证据：异常底片。编号、日期和照片内容互相矛盾。"
         }
       ]
     },
@@ -536,8 +512,6 @@
       "speaker": "七濑璃",
       "characterId": "ruri_nanase",
       "emotion": "serious",
-      "grantItemId": "darkroom_note",
-      "notebookEntry": "便条：潮钟响起前，别让相机对准海面。",
       "lines": [
         "这张便条不是我写的。",
         "“潮钟响起前，别让相机对准海面。”",
@@ -548,18 +522,29 @@
         {
           "text": "记录便条",
           "nextNode": "CHAPTER_ONE_OBJECTIVE",
-          "trustDelta": 1,
-          "tideDelta": 0
+          "effects": [
+            {
+              "op": "add",
+              "key": "ruriTrust",
+              "value": 1
+            }
+          ]
         },
         {
           "text": "先测试相机",
-          "nextNode": "CAMERA_TUTORIAL",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "CAMERA_TUTORIAL"
         }
       ],
       "useCinematic": true,
       "effects": [
+        {
+          "op": "item",
+          "key": "darkroom_note"
+        },
+        {
+          "op": "notebook",
+          "text": "便条：潮钟响起前，别让相机对准海面。"
+        },
         {
           "op": "flag",
           "key": "note_found"
@@ -571,8 +556,6 @@
       "speaker": "系统",
       "characterId": "",
       "emotion": "neutral",
-      "grantItemId": "old_camera",
-      "notebookEntry": "获得道具：旧相机。可拍摄回声残留。",
       "lines": [
         "获得道具：旧相机后，可在道具界面装备，或按 3 快捷装备。",
         "按 Q 或鼠标左键使用已装备道具。旧相机可记录回声残留。"
@@ -580,9 +563,17 @@
       "choices": [
         {
           "text": "结束教程",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "item",
+          "key": "old_camera"
+        },
+        {
+          "op": "notebook",
+          "text": "获得道具：旧相机。可拍摄回声残留。"
         }
       ]
     },
@@ -599,9 +590,7 @@
       "choices": [
         {
           "text": "好",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ]
     },
@@ -610,7 +599,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：潮湿脚印。从码头通向照相馆，鞋底花纹和航旧鞋一致。",
       "lines": [
         "石板路是干的，只有这一串脚印像刚从海里走出来。",
         "脚印没有回头，一直朝照相馆方向延伸。",
@@ -620,9 +608,13 @@
       "choices": [
         {
           "text": "记录脚印",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：潮湿脚印。从码头通向照相馆，鞋底花纹和航旧鞋一致。"
         }
       ]
     },
@@ -631,7 +623,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：海堤旧灯柱。航的照片背景和这里一致。",
       "lines": [
         "旧灯柱的编号是 H-07，照片里也能看见同样的锈斑。",
         "灯罩内侧卡着一小片蓝色胶片，边缘被海盐磨白。",
@@ -641,9 +632,13 @@
       "choices": [
         {
           "text": "收起胶片碎片",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：海堤旧灯柱。航的照片背景和这里一致。"
         }
       ]
     },
@@ -652,7 +647,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：诊所记录板。三年前潮祭夜的急诊记录被涂改。",
       "lines": [
         "白石诊所的记录板被擦过很多次，最底下还留着浅浅的字痕。",
         "8 月 12 日，17:10，海堤外伤，未登记姓名。",
@@ -662,9 +656,13 @@
       "choices": [
         {
           "text": "记录涂改痕迹",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：诊所记录板。三年前潮祭夜的急诊记录被涂改。"
         }
       ]
     },
@@ -673,7 +671,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：潮位尺。读数停在满潮，但海面已经退下去。",
       "lines": [
         "潮位尺上还挂着湿痕，刻度停在满潮线。",
         "可现在明明是退潮，木桩底部都露出来了。",
@@ -683,9 +680,13 @@
       "choices": [
         {
           "text": "记录潮位异常",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：潮位尺。读数停在满潮，但海面已经退下去。"
         }
       ]
     },
@@ -694,7 +695,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：旧仓库门缝。有未干的显影液痕迹。",
       "lines": [
         "旧仓库门缝里有一条暗色水痕。",
         "不是海水，是显影液。味道和暗房里的一样。",
@@ -704,9 +704,13 @@
       "choices": [
         {
           "text": "记录仓库痕迹",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：旧仓库门缝。有未干的显影液痕迹。"
         }
       ]
     },
@@ -715,7 +719,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "线索：显影药水槽。药水表面浮着钟摆一样的白线。",
       "lines": [
         "显影液没有完全静止，水面上有一道白线来回摆动。",
         "像灯塔旧钟的钟摆。",
@@ -725,9 +728,13 @@
       "choices": [
         {
           "text": "记录药水槽",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：显影药水槽。药水表面浮着钟摆一样的白线。"
         }
       ]
     },
@@ -755,8 +762,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "排列底片",
           "nextNode": "END",
           "effects": [
@@ -767,8 +772,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "先不动",
           "nextNode": "END"
         }
@@ -779,7 +782,6 @@
       "speaker": "白石凪",
       "characterId": "nagi_shiraishi",
       "emotion": "neutral",
-      "notebookEntry": "线索：药柜。少了一卷绷带，登记时间同样是 16:20。",
       "lines": [
         "药柜少了一卷绷带，登记时间写着 16:20。",
         "可我记得那卷绷带是在傍晚之后才被拿走的。",
@@ -789,9 +791,13 @@
       "choices": [
         {
           "text": "记录药柜",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：药柜。少了一卷绷带，登记时间同样是 16:20。"
         }
       ]
     },
@@ -800,7 +806,6 @@
       "speaker": "御堂真砂",
       "characterId": "masago_mido",
       "emotion": "neutral",
-      "notebookEntry": "线索：手水舍水盘。倒影里出现灯塔而不是天空。",
       "lines": [
         "不要盯着水盘太久。",
         "水会把人想看的东西映出来，也会把人不敢看的东西留下。",
@@ -810,9 +815,13 @@
       "choices": [
         {
           "text": "记录水盘倒影",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：手水舍水盘。倒影里出现灯塔而不是天空。"
         }
       ]
     },
@@ -821,7 +830,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "neutral",
-      "notebookEntry": "线索：巡逻告示。灯塔封锁线 17:00 换岗；西岸入口夜间 22:15 换班。",
       "lines": [
         "巡逻告示写得很正式，像是怕人看不懂，又怕人真的看懂。",
         "灯塔封锁线：16:30 巡查，17:00 换岗，潮钟响后禁止通行。",
@@ -832,9 +840,13 @@
       "choices": [
         {
           "text": "记录巡逻时间",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：巡逻告示。灯塔封锁线 17:00 换岗；西岸入口夜间 22:15 换班。"
         }
       ]
     },
@@ -843,7 +855,6 @@
       "speaker": "御堂真砂",
       "characterId": "masago_mido",
       "emotion": "neutral",
-      "notebookEntry": "线索：神社参道被封，潮祭前夜的绳结挂反了。",
       "lines": [
         "参道今天不开放。",
         "潮祭前夜的绳结挂反了，说明有人在昨晚之后重新布置过。",
@@ -853,15 +864,17 @@
       "choices": [
         {
           "text": "追问绳结",
-          "nextNode": "MASAGO_SHRINE",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "MASAGO_SHRINE"
         },
         {
           "text": "暂时离开",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：神社参道被封，潮祭前夜的绳结挂反了。"
         }
       ]
     },
@@ -870,7 +883,6 @@
       "speaker": "澄人",
       "characterId": "sumito_kaibara",
       "emotion": "serious",
-      "notebookEntry": "目标：灯塔封锁线。需要钥匙或换岗时机。",
       "lines": [
         "封锁线后面是通往灯塔的坡道。",
         "铁门很新，锁却是旧式的，像临时从别处拿来。",
@@ -880,9 +892,13 @@
       "choices": [
         {
           "text": "记录灯塔目标",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
+        }
+      ],
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "目标：灯塔封锁线。需要钥匙或换岗时机。"
         }
       ]
     },
@@ -900,15 +916,11 @@
       "choices": [
         {
           "text": "询问钥匙",
-          "nextNode": "RENJI_KEY_WARNING",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "RENJI_KEY_WARNING"
         },
         {
           "text": "结束对话",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "effects": [
@@ -923,7 +935,6 @@
       "speaker": "久我莲司",
       "characterId": "renji_kuga",
       "emotion": "serious",
-      "notebookEntry": "线索：久我承认记录缺口存在，但不愿交出灯塔钥匙。",
       "lines": [
         "钥匙不在我身上。",
         "就算在，我也不会现在交给你。",
@@ -933,12 +944,16 @@
       "choices": [
         {
           "text": "记录久我的条件",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "useCinematic": true
+      "useCinematic": true,
+      "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：久我承认记录缺口存在，但不愿交出灯塔钥匙。"
+        }
+      ]
     },
     {
       "id": "NAGI_CLINIC",
@@ -954,9 +969,7 @@
       "choices": [
         {
           "text": "记录凪的证词",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "effects": [
@@ -981,8 +994,13 @@
         {
           "text": "记录真砂的话",
           "nextNode": "END",
-          "trustDelta": 1,
-          "tideDelta": 0
+          "effects": [
+            {
+              "op": "add",
+              "key": "ruriTrust",
+              "value": 1
+            }
+          ]
         }
       ],
       "effects": [
@@ -997,7 +1015,6 @@
       "speaker": "七濑航的回声",
       "characterId": "wataru_nanase",
       "emotion": "neutral",
-      "notebookEntry": "线索：航的回声重复 16:20，并指向灯塔方向。",
       "lines": [
         "……别让她来灯塔。",
         "16:20 不是开始，是最后一次能改写的时间。",
@@ -1007,13 +1024,15 @@
       "choices": [
         {
           "text": "记录回声",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "useCinematic": true,
       "effects": [
+        {
+          "op": "notebook",
+          "text": "线索：航的回声重复 16:20，并指向灯塔方向。"
+        },
         {
           "op": "flag",
           "key": "seen_WATARU_ECHO"
@@ -1033,9 +1052,7 @@
       "choices": [
         {
           "text": "开始下一轮",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "useCinematic": true
@@ -1066,9 +1083,7 @@
       "choices": [
         {
           "text": "结束",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ]
     },
@@ -1094,9 +1109,7 @@
       "choices": [
         {
           "text": "结束",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ]
     },
@@ -1255,15 +1268,11 @@
       "choices": [
         {
           "text": "再问钥匙的事",
-          "nextNode": "RENJI_KEY_WARNING",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "RENJI_KEY_WARNING"
         },
         {
           "text": "结束对话",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "effects": [
@@ -1286,15 +1295,11 @@
       "choices": [
         {
           "text": "再问钥匙的事",
-          "nextNode": "RENJI_KEY_WARNING",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "RENJI_KEY_WARNING"
         },
         {
           "text": "结束对话",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ]
     },
@@ -1497,8 +1502,6 @@
         {
           "text": "嗯，晚上旧甲板见。",
           "nextNode": "NIGHT_FALLS",
-          "trustDelta": 0,
-          "tideDelta": 0,
           "effects": [
             {
               "op": "time",
@@ -1513,9 +1516,7 @@
         },
         {
           "text": "我再看看。",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "effects": []
@@ -1650,8 +1651,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "打开行李箱",
           "nextNode": "S01_01_NOTEBOOK",
           "conditions": [
@@ -1663,8 +1662,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "去照相馆。确认璃还在不在。",
           "nextNode": "END",
           "conditions": [
@@ -1690,12 +1687,15 @@
       "choices": [
         {
           "text": "收起手电筒",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "grantItemId": "flashlight"
+      "effects": [
+        {
+          "op": "item",
+          "key": "flashlight"
+        }
+      ]
     },
     {
       "id": "GET_CROWBAR",
@@ -1710,12 +1710,15 @@
       "choices": [
         {
           "text": "带上撬棍",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "grantItemId": "crowbar"
+      "effects": [
+        {
+          "op": "item",
+          "key": "crowbar"
+        }
+      ]
     },
     {
       "id": "CROWBAR_CRATE",
@@ -1731,12 +1734,15 @@
       "choices": [
         {
           "text": "收起胶卷",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "grantItemId": "film_1996"
+      "effects": [
+        {
+          "op": "item",
+          "key": "film_1996"
+        }
+      ]
     },
     {
       "id": "CAMERA_ECHO_TRACE",
@@ -1752,12 +1758,15 @@
       "choices": [
         {
           "text": "收起照片",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "grantItemId": "echo_photo"
+      "effects": [
+        {
+          "op": "item",
+          "key": "echo_photo"
+        }
+      ]
     },
     {
       "id": "FLASH_BLUE_FILM",
@@ -1772,12 +1781,15 @@
       "choices": [
         {
           "text": "收起胶片",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
-      "grantItemId": "blue_film"
+      "effects": [
+        {
+          "op": "item",
+          "key": "blue_film"
+        }
+      ]
     },
     {
       "id": "NIGHT_PLAN",
@@ -1802,8 +1814,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "出发去西岸",
           "nextNode": "END",
           "effects": [
@@ -1827,8 +1837,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "先去准备一下",
           "nextNode": "END"
         }
@@ -1846,8 +1854,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "出示照片晾架上的连拍：航每隔 27 分钟出现在不同位置",
           "nextNode": "RENJI_ALLOW_ROUTE",
           "conditions": [
@@ -1866,8 +1872,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "拿出那卷 1996 年的胶卷",
           "nextNode": "RENJI_ALLOW_1996",
           "conditions": [
@@ -1890,14 +1894,10 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "不跟他废话，硬闯",
           "nextNode": "BAD_END_A_ARREST"
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……我再想想。",
           "nextNode": "END"
         }
@@ -1915,8 +1915,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "WEST_PASS_OPEN"
         }
@@ -1934,8 +1932,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "WEST_PASS_OPEN"
         }
@@ -1970,8 +1966,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "WEST_PASS_OPEN"
         }
@@ -1990,8 +1984,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "BAD_END_A_ARREST"
         }
@@ -2024,8 +2016,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "WEST_PASS_OPEN"
         }
@@ -2059,8 +2049,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……潮声倒卷",
           "nextNode": "END"
         }
@@ -2093,8 +2081,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "一起进去",
           "nextNode": "END",
           "effects": [
@@ -2119,8 +2105,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "你在外面望风",
           "nextNode": "END",
           "effects": [
@@ -2229,8 +2213,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "VALVES_STUCK_FAIL"
         }
@@ -2249,8 +2231,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RECORDING"
         }
@@ -2284,8 +2264,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RECORDING"
         }
@@ -2338,8 +2316,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RECORDING"
         }
@@ -2357,8 +2333,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
@@ -2382,8 +2356,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
@@ -2407,8 +2379,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
@@ -2439,8 +2409,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……潮声倒卷",
           "nextNode": "END"
         }
@@ -2458,8 +2426,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RURI_ASK",
           "conditions": [
@@ -2471,8 +2437,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S01_05_RURI_RUNS_IN",
           "conditions": [
@@ -2506,8 +2470,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "我不知道。",
           "nextNode": "S01_05_RURI_2"
         }
@@ -2524,8 +2486,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "那次我是真的知道。这次是真的不知道。",
           "nextNode": "S01_05_SEAL"
         }
@@ -2569,8 +2529,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -2605,9 +2563,7 @@
       "choices": [
         {
           "text": "重新开始",
-          "nextNode": "END",
-          "trustDelta": 0,
-          "tideDelta": 0
+          "nextNode": "END"
         }
       ],
       "effects": [
@@ -2640,8 +2596,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "西岸？那边以前不是放烟花的地方吗。",
           "nextNode": "S00_01_CREW_2"
         }
@@ -2658,8 +2612,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "那挺省电话费的。",
           "nextNode": "S00_01_CREW_3"
         }
@@ -2686,8 +2638,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "结束对话",
           "nextNode": "END"
         }
@@ -2704,8 +2654,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "晚上别靠近西岸，潮声听久了会听见人说话。",
           "nextNode": "S01_01_CREW_2"
         }
@@ -2722,8 +2670,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "你。大概三天以后的你。开玩笑的。",
           "nextNode": "END"
         }
@@ -2741,8 +2687,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "结束观察",
           "nextNode": "END"
         }
@@ -2770,8 +2714,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "七点，潮灯屋。",
           "nextNode": "END"
         }
@@ -2910,8 +2852,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "他留下的灯塔钥匙还在吗？",
           "nextNode": "S00_03_INN_2"
         }
@@ -2929,8 +2869,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_INN_3"
         }
@@ -2949,8 +2887,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_INN_4"
         }
@@ -2967,8 +2903,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_INN_5"
         }
@@ -2991,8 +2925,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_INN_6"
         }
@@ -3009,8 +2941,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_INN_7"
         }
@@ -3037,8 +2967,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3067,8 +2995,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "结束观察",
           "nextNode": "END"
         }
@@ -3086,8 +3012,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "结束观察",
           "nextNode": "END"
         }
@@ -3106,8 +3030,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "记下合照",
           "nextNode": "END",
           "effects": [
@@ -3150,8 +3072,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_03_FLASHBACK_END"
         }
@@ -3179,8 +3099,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3209,8 +3127,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "躺下休息",
           "nextNode": "S00_04_SMS",
           "effects": [
@@ -3221,8 +3137,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "再看看",
           "nextNode": "END"
         }
@@ -3253,8 +3167,6 @@
       "effects": [],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "现在过去",
           "nextNode": "END",
           "effects": [
@@ -3299,8 +3211,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3319,8 +3229,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3339,8 +3247,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3357,8 +3263,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3382,8 +3286,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_FORCED_2"
         }
@@ -3401,8 +3303,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_ECHO_FAR"
         }
@@ -3429,8 +3329,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_RENJI_ARRIVES"
         }
@@ -3457,8 +3355,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "先别过去。太安静了，连虫都不叫。",
           "nextNode": "S00_04_ECHO_2"
         }
@@ -3475,8 +3371,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_ECHO_3"
         }
@@ -3493,8 +3387,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_ECHO_4"
         }
@@ -3511,8 +3403,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_ECHO_5"
         }
@@ -3530,8 +3420,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_04_ECHO_6"
         }
@@ -3564,8 +3452,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……他为什么跟我道歉？",
           "nextNode": "S00_04_RENJI_ARRIVES"
         }
@@ -3582,8 +3468,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "S00_05_MONTAGE"
         }
@@ -3657,8 +3541,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_05_ARRIVE"
         }
@@ -3695,8 +3577,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "捡起相机",
           "nextNode": "END"
         }
@@ -3727,8 +3607,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "S00_05_BROADCAST"
         }
@@ -3745,8 +3623,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "璃！你在哪？",
           "nextNode": "S00_05_ECHO_RURI"
         }
@@ -3765,8 +3641,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "三年？下一次？",
           "nextNode": "S00_05_MASAGO"
         }
@@ -3784,8 +3658,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "这次“也”？",
           "nextNode": "S00_05_RESET"
         }
@@ -3814,8 +3686,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -3844,8 +3714,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "WEST_PASS_OPEN"
         }
@@ -3874,8 +3742,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "S01_00_LOOP_START",
           "effects": [
@@ -3916,8 +3782,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "合上笔记本。先去照相馆。",
           "nextNode": "END",
           "effects": [
@@ -3949,8 +3813,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "继续",
           "nextNode": "END",
           "effects": [
@@ -3973,8 +3835,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "抢先说出她的台词",
           "nextNode": "S01_02_STEAL_LINES_1"
         }
@@ -3993,8 +3853,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "跟她进暗房",
           "nextNode": "END",
           "effects": [
@@ -4086,8 +3944,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "去看片台",
           "nextNode": "END"
         }
@@ -4105,8 +3961,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "记下",
           "nextNode": "END"
         }
@@ -4144,8 +3998,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "这就是能让久我先生放行的证据。",
           "nextNode": "S01_02_ROUTE_FOUND_2"
         }
@@ -4164,8 +4016,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "好",
           "nextNode": "END"
         }
@@ -4219,8 +4069,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "好",
           "nextNode": "END"
         }
@@ -4244,8 +4092,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "但你没开。",
           "nextNode": "S01_03_CLINIC_2"
         }
@@ -4269,8 +4115,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……还有呢？",
           "nextNode": "S01_03_CLINIC_3"
         }
@@ -4295,8 +4139,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "如果不是呢？",
           "nextNode": "S01_03_CLINIC_4"
         }
@@ -4335,8 +4177,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "我会记住的。",
           "nextNode": "S01_03_CLINIC_5"
         }
@@ -4354,8 +4194,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "嗯",
           "nextNode": "END"
         }
@@ -4372,8 +4210,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -4391,8 +4227,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -4421,8 +4255,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "放回原处",
           "nextNode": "END"
         }
@@ -4466,8 +4298,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "嗯",
           "nextNode": "END"
         }
@@ -4485,8 +4315,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "嗯",
           "nextNode": "END"
         }
@@ -4531,8 +4359,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "撬开它",
           "nextNode": "NIGHT_GO_WAREHOUSE",
           "conditions": [
@@ -4544,8 +4370,6 @@
           ]
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "算了",
           "nextNode": "END"
         }
@@ -4563,8 +4387,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -4581,14 +4403,10 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "缩在这里等",
           "nextNode": "NIGHT_GO_SHIFT"
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "不等了",
           "nextNode": "END"
         }
@@ -4605,14 +4423,10 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "跟着璃走礁石",
           "nextNode": "NIGHT_GO_REEF_SECRET"
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "等一下",
           "nextNode": "END"
         }
@@ -4644,8 +4458,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "走",
           "nextNode": "END"
         }
@@ -4662,14 +4474,10 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "进去",
           "nextNode": "CAVE_GATE_PLAN"
         },
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "再等等",
           "nextNode": "END"
         }
@@ -4687,8 +4495,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "拧下去",
           "nextNode": "CRISIS_VALVES"
         }
@@ -4706,8 +4512,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -4725,8 +4529,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }
@@ -4743,8 +4545,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "CAVE_FLOOD_FAIL"
         }
@@ -4762,8 +4562,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "嗯",
           "nextNode": "END"
         }
@@ -4780,8 +4578,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "S01_02_STEAL_LINES_2"
         }
@@ -4798,8 +4594,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "S01_05_RURI_ASK"
         }
@@ -4828,8 +4622,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "记下来",
           "nextNode": "END"
         }
@@ -4847,8 +4639,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "好",
           "nextNode": "END"
         }
@@ -4866,8 +4656,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "嗯",
           "nextNode": "END"
         }
@@ -4893,8 +4681,6 @@
       ],
       "choices": [
         {
-          "trustDelta": 0,
-          "tideDelta": 0,
           "text": "……",
           "nextNode": "END"
         }

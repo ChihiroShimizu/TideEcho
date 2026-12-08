@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using CharacterAnim2D;
 
 namespace TideEcho
 {

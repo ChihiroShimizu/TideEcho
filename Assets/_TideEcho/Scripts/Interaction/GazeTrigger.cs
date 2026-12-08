@@ -1,4 +1,5 @@
 using UnityEngine;
+using DialogueStage;
 
 namespace TideEcho
 {

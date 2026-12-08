@@ -14,21 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pointPrefab: {fileID: 7442227175636438641, guid: 426eb07ffbec242c5978d47703fa1b92, type: 3}
   points:
-  - displayName: "\u88C2\u7EB9\u8D1D\u58F3"
-    position: {x: 1.05, y: -9.65, z: 0}
-    dialogueNodeId: GET_SHELL
-    evidenceId: anchor_shell
-    notebookEntry: "\u83B7\u5F97\uFF1A\u88C2\u7EB9\u8D1D\u58F3\u3002\u5B83\u4F1A\u4F5C\u4E3A\u56DE\u6EAF\u951A\u70B9\u8BB0\u5F55\u5728\u9053\u5177\u680F\u3002"
-    hideHintAfterInteract: 1
-    showIcon: 1
-    iconScale: 0.22
-    colliderRadius: 0.6
-    showWhen: []
-    requiredTool: 0
-    hiddenUntilLit: 0
-    gazeSeconds: 0
-    gazeNodeId: 
-    gazeWhen: []
   - displayName: "\u5019\u8239\u4EAD\u65F6\u523B\u8868"
     position: {x: 4.8, y: -7.65, z: 0}
     dialogueNodeId: DOCK_LOOK_AROUND

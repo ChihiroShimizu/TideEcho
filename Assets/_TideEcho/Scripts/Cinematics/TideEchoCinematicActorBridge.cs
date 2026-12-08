@@ -1,24 +1,14 @@
+using CharacterAnim2D;
+using CharacterAnim2D.DialogueStageIntegration;
+using DialogueStage;
 using UnityEngine;
 
 namespace TideEcho
 {
+    /// <summary>潮汐回声的演出角色桥接。通用逻辑在 CompositeAnimatorCinematicAdapter，这里保留旧接口。</summary>
     [RequireComponent(typeof(ReusableCinematicActor))]
-    public class TideEchoCinematicActorBridge : MonoBehaviour
+    public class TideEchoCinematicActorBridge : CompositeAnimatorCinematicAdapter
     {
-        public CompositeCharacterAnimator animator;
-        public Direction4 facing = Direction4.Down;
-
-        private void Awake()
-        {
-            if (animator == null) animator = GetComponent<CompositeCharacterAnimator>();
-        }
-
-        public void Face(Direction4 direction)
-        {
-            facing = direction;
-            animator?.SetAction("idle", facing);
-        }
-
         public void PlayUpperOnce(string action)
         {
             animator?.PlayActionOnce(action, facing, 0.45f);

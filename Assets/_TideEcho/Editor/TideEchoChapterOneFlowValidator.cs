@@ -5,6 +5,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using CharacterAnim2D;
+using DialogueStage;
 
 namespace TideEcho.EditorTools
 {
@@ -12,6 +14,12 @@ namespace TideEcho.EditorTools
 
     public static class TideEchoChapterOneFlowValidator
     {
+
+        private static bool GrantsShell(DialogueEffect[] effects)
+        {
+            return effects != null && effects.Any(e => e != null && e.op == "item" && e.key == "anchor_shell");
+        }
+
         private const string Root = "Assets/_TideEcho";
         private const string ScenePath = Root + "/Scenes/Demo_TideEcho.unity";
         private const string DialoguePath = Root + "/Data/demo_dialogue.json";
@@ -116,13 +124,13 @@ namespace TideEcho.EditorTools
 
             var prologue = database.nodes.FirstOrDefault(n => n != null && n.id == "S00_00_PROLOGUE");
             bool prologueGrantsShell = prologue?.cinematicBeats != null
-                && prologue.cinematicBeats.Any(beat => beat != null && beat.grantItemId == "anchor_shell");
+                && prologue.cinematicBeats.Any(beat => beat != null && GrantsShell(beat.effects));
             if (prologueGrantsShell)
                 errors.Add("Opening prologue should show the shell but must not auto-grant anchor_shell.");
 
             if (!InventorySystem.CarriedItemIds.Contains("anchor_shell"))
                 errors.Add("anchor_shell is Sumito's own keepsake and must be carried from the start of every loop.");
-            if (database.nodes.Any(n => n != null && n.grantItemId == "anchor_shell"))
+            if (database.nodes.Any(n => n != null && (GrantsShell(n.effects) || (n.choices != null && n.choices.Any(c => c != null && GrantsShell(c.effects))))))
                 errors.Add("No dialogue node may grant anchor_shell: it is never picked up on the map.");
 
             foreach (var node in database.nodes)

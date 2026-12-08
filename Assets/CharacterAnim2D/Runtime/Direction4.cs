@@ -1,7 +1,8 @@
 using UnityEngine;
 
-namespace TideEcho
+namespace CharacterAnim2D
 {
+    /// <summary>俯视角四方向。行走、朝向和动画目录名（down / left / right / up）都用它。</summary>
     public enum Direction4
     {
         Down,
@@ -12,6 +13,7 @@ namespace TideEcho
 
     public static class Direction4Util
     {
+        /// <summary>按向量的主轴取方向；向量太短时返回 fallback。</summary>
         public static Direction4 FromVector(Vector2 input, Direction4 fallback)
         {
             if (input.sqrMagnitude < 0.001f) return fallback;
@@ -43,16 +45,29 @@ namespace TideEcho
             }
         }
 
+        /// <summary>方向的小写名，与动画目录名一致。</summary>
         public static string ToKey(Direction4 direction)
         {
             switch (direction)
             {
-                case Direction4.Down: return "down";
                 case Direction4.Left: return "left";
                 case Direction4.Right: return "right";
                 case Direction4.Up: return "up";
                 default: return "down";
             }
+        }
+
+        /// <summary>解析 "down/left/right/up"（也接受 front/back、south/west/east/north）。名字里包含方向词也算。</summary>
+        public static bool TryParse(string value, out Direction4 direction)
+        {
+            direction = Direction4.Down;
+            if (string.IsNullOrEmpty(value)) return false;
+            string v = value.Trim().ToLowerInvariant();
+            if (v == "back" || v == "north" || v.Contains("up")) { direction = Direction4.Up; return true; }
+            if (v == "front" || v == "south" || v.Contains("down")) { direction = Direction4.Down; return true; }
+            if (v == "west" || v.Contains("left")) { direction = Direction4.Left; return true; }
+            if (v == "east" || v.Contains("right")) { direction = Direction4.Right; return true; }
+            return false;
         }
     }
 }

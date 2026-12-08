@@ -6,6 +6,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using CharacterAnim2D;
+using DialogueStage;
 
 namespace TideEcho.EditorTools
 {

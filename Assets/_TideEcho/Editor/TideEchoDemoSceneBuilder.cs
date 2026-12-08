@@ -9,6 +9,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using CharacterAnim2D;
+using DialogueStage;
 
 namespace TideEcho.EditorTools
 {

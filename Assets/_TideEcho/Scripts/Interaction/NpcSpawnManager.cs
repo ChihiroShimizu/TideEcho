@@ -1,4 +1,6 @@
 using UnityEngine;
+using CharacterAnim2D;
+using DialogueStage;
 
 namespace TideEcho
 {

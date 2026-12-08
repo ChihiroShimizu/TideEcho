@@ -1,12 +1,31 @@
 using System;
 using System.Collections;
-using TideEcho;
 using UnityEngine;
 using UnityEngine.UI;
 
+namespace DialogueStage
+{
+/// <summary>
+/// 演出导演：上下遮幅、字幕、画面闪光，以及按 CinematicBeat 操作角色和镜头。
+/// 镜头通过 CameraRig（ICinematicCamera）控制；角色按 ReusableCinematicActor.actorId 查找，
+/// 项目也可以设置 ActorResolver 自定义查找方式。
+/// </summary>
 public class ReusableCinematicDirector : MonoBehaviour
 {
     public static ReusableCinematicDirector Instance { get; private set; }
+
+    /// <summary>所有导演共用的默认镜头（项目启动时设置一次即可）。</summary>
+    public static ICinematicCamera DefaultCameraRig;
+
+    /// <summary>自定义角色查找。返回 null 时按 actorId / 物体名查找。</summary>
+    public static Func<string, ReusableCinematicActor> ActorResolver;
+
+    private ICinematicCamera _cameraRig;
+    public ICinematicCamera CameraRig
+    {
+        get => _cameraRig ?? DefaultCameraRig;
+        set => _cameraRig = value;
+    }
 
     [Header("References")]
     public Canvas canvas;
@@ -124,7 +143,7 @@ public class ReusableCinematicDirector : MonoBehaviour
                 actor.Face(direction);
 
             if (beat.moveToPosition) actor.MoveTo(beat.moveTo, beat.moveSeconds > 0f ? beat.moveSeconds : actor.defaultMoveSeconds);
-            if (!string.IsNullOrEmpty(beat.action)) PlayActorAction(actor, beat.action);
+            if (!string.IsNullOrEmpty(beat.action)) actor.PlayAction(beat.action);
             if (!string.IsNullOrEmpty(beat.cue)) actor.PlayCue(beat.cue);
             if (beat.hideActor) actor.gameObject.SetActive(false);
         }
@@ -249,20 +268,12 @@ public class ReusableCinematicDirector : MonoBehaviour
         if (maskRoot != null) maskRoot.SetAsFirstSibling();
     }
 
-    private ReusableCinematicActor ResolveActor(string key)
+    public ReusableCinematicActor ResolveActor(string key)
     {
         if (string.IsNullOrEmpty(key)) return null;
+        var custom = ActorResolver?.Invoke(key);
+        if (custom != null) return custom;
         string normalizedKey = NormalizeKey(key);
-
-        if (normalizedKey == "player")
-        {
-            var player = FindObjectOfType<PlayerController2D>();
-            if (player != null)
-            {
-                var actor = player.GetComponent<ReusableCinematicActor>();
-                if (actor != null) return actor;
-            }
-        }
 
         // 同一角色可能有多个日程实例（白天 / 夜里），优先当前显示的那个。
         var actors = FindObjectsOfType<ReusableCinematicActor>(true);
@@ -291,9 +302,9 @@ public class ReusableCinematicDirector : MonoBehaviour
             : value.Replace("NPC_", "").Replace(" ", "").Trim().ToLowerInvariant();
     }
 
-    private static bool TryParseDirection(string value, out Direction4 direction)
+    private static bool TryParseDirection(string value, out Vector2 direction)
     {
-        direction = Direction4.Down;
+        direction = Vector2.down;
         if (string.IsNullOrEmpty(value)) return false;
 
         switch (value.Trim().ToLowerInvariant())
@@ -301,48 +312,39 @@ public class ReusableCinematicDirector : MonoBehaviour
             case "up":
             case "back":
             case "north":
-                direction = Direction4.Up;
+                direction = Vector2.up;
                 return true;
             case "down":
             case "front":
             case "south":
-                direction = Direction4.Down;
+                direction = Vector2.down;
                 return true;
             case "left":
             case "west":
-                direction = Direction4.Left;
+                direction = Vector2.left;
                 return true;
             case "right":
             case "east":
-                direction = Direction4.Right;
+                direction = Vector2.right;
                 return true;
             default:
                 return false;
         }
     }
 
-    private static void PlayActorAction(ReusableCinematicActor actor, string action)
-    {
-        if (actor == null || string.IsNullOrEmpty(action)) return;
-
-        var bridge = actor.GetComponent<TideEchoCinematicActorBridge>();
-        if (bridge != null)
-        {
-            bridge.PlayUpperOnce(action);
-            return;
-        }
-
-        var animator = actor.GetComponent<CompositeCharacterAnimator>();
-        animator?.PlayActionOnce(action, Direction4.Down, 0.45f);
-    }
+    private bool _cameraTargetSaved;
 
     private void SetCameraTarget(Transform target)
     {
-        var cameraFollow = Camera.main != null ? Camera.main.GetComponent<CameraFollow2D>() : null;
-        if (cameraFollow == null || target == null) return;
+        var rig = CameraRig;
+        if (rig == null || target == null) return;
 
-        if (_previousCameraTarget == null) _previousCameraTarget = cameraFollow.target;
-        cameraFollow.target = target;
+        if (!_cameraTargetSaved)
+        {
+            _previousCameraTarget = rig.Target;
+            _cameraTargetSaved = true;
+        }
+        rig.Target = target;
     }
 
     private void SetCameraPosition(Vector3 position)
@@ -354,18 +356,16 @@ public class ReusableCinematicDirector : MonoBehaviour
 
     private void RestoreCameraTarget()
     {
-        var cameraFollow = Camera.main != null ? Camera.main.GetComponent<CameraFollow2D>() : null;
-        if (cameraFollow == null) return;
+        var rig = CameraRig;
+        if (rig == null) return;
 
-        if (_previousCameraTarget != null)
-        {
-            cameraFollow.target = _previousCameraTarget;
-            _previousCameraTarget = null;
-            return;
-        }
+        if (_cameraTargetSaved && _previousCameraTarget != null)
+            rig.Target = _previousCameraTarget;
+        else
+            rig.RestoreDefaultTarget();
 
-        var player = FindObjectOfType<PlayerController2D>();
-        if (player != null) cameraFollow.target = player.transform;
+        _previousCameraTarget = null;
+        _cameraTargetSaved = false;
     }
 
     private void PlayEffect(string effect)
@@ -521,4 +521,5 @@ public class ReusableCinematicDirector : MonoBehaviour
         text.raycastTarget = false;
         return text;
     }
+}
 }
