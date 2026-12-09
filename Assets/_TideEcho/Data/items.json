@@ -20,7 +20,7 @@
       "name": "手电筒",
       "type": "Tool",
       "toolType": "Flashlight",
-      "description": "夜间探路与照出隐藏线索的照明道具。",
+      "description": "渔协储物柜里的手电，电池还剩一半。数字键选中，Q 开关。",
       "icon": "icon_flashlight"
     },
     {
@@ -28,7 +28,7 @@
       "name": "撬棍",
       "type": "Tool",
       "toolType": "Melee",
-      "description": "近战挥击和破坏障碍用。",
+      "description": "栈桥边木箱里卡着的撬棍，锈了一半。撬锁、撬锈死的东西。",
       "icon": "icon_crowbar"
     },
     {
@@ -131,9 +131,9 @@
     },
     {
       "id": "drying_photos",
-      "name": "航的移动路线",
+      "name": "晾架上的照片",
       "type": "Clue",
-      "description": "照片晾架上的连拍，按底片里的钟排好之后：航每隔 27 分钟出现在不同的地方，一路走向旧灯塔。能拿给久我先生看。",
+      "description": "三年前送潮夜的下午，航站在西岸的礁石上。那天有人拿着他的相机，跟了他一路。璃放大了这一张给我：“给谁看都行。”",
       "icon": "icon_drying_photos"
     },
     {
@@ -210,7 +210,7 @@
       "id": "rewind_notebook",
       "name": "回溯笔记",
       "type": "Clue",
-      "description": "行李箱里多出来的旧笔记本，前几页被撕掉了。会自动记下每一轮的关键句。",
+      "description": "包里多出来的旧笔记本，前几页被撕掉了。N 打开：推理板、今晚、词卡、死亡档案。",
       "icon": "icon_rewind_notebook"
     }
   ]

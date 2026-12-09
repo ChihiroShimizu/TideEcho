@@ -20,7 +20,9 @@ namespace TideEcho
         /// <summary>{time} 当前时间、{tide} 潮位、{checkpoint} 本周目最后到达的回溯点、{loop} 周目。</summary>
         public string ExpandText(string line)
         {
-            if (string.IsNullOrEmpty(line) || line.IndexOf('{') < 0) return line;
+            if (string.IsNullOrEmpty(line)) return line;
+            line = DeductionBoard.ExpandText(line, true);
+            if (line.IndexOf('{') < 0) return line;
             var state = TideEchoGame.Instance != null ? TideEchoGame.Instance.State : null;
             if (state == null) return line;
             return line.Replace("{time}", state.currentTimeLabel)

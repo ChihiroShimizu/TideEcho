@@ -78,6 +78,38 @@
             560,
             745
           ]
+        },
+        {
+          "spawnId": "ruri_dock",
+          "characterId": "ruri_nanase",
+          "px": [
+            575,
+            1150
+          ]
+        },
+        {
+          "spawnId": "ruri_dock_s00",
+          "characterId": "ruri_nanase",
+          "px": [
+            575,
+            1150
+          ]
+        },
+        {
+          "spawnId": "kuga_dock",
+          "characterId": "renji_kuga",
+          "px": [
+            530,
+            160
+          ]
+        },
+        {
+          "spawnId": "masago_dock",
+          "characterId": "masago_mido",
+          "px": [
+            560,
+            640
+          ]
         }
       ],
       "interactions": [
@@ -184,6 +216,20 @@
           "px": [
             600,
             240
+          ]
+        },
+        {
+          "dialogueNodeId": "CH1_CAT",
+          "px": [
+            640,
+            230
+          ]
+        },
+        {
+          "dialogueNodeId": "AZHE_DOCK",
+          "px": [
+            600,
+            760
           ]
         }
       ],
@@ -322,7 +368,15 @@
             478
           ],
           "targetArea": "darkroom",
-          "targetSpawn": "door"
+          "targetSpawn": "door",
+          "openWhen": [
+            {
+              "key": "darkroom_locked",
+              "op": "!flag",
+              "value": 0
+            }
+          ],
+          "closedNode": "SHOP_DOOR_GATE"
         },
         {
           "id": "to_clinic",
@@ -497,6 +551,22 @@
             365,
             880
           ]
+        },
+        {
+          "spawnId": "masago_dinner",
+          "characterId": "masago_mido",
+          "px": [
+            540,
+            640
+          ]
+        },
+        {
+          "spawnId": "nagi_dinner",
+          "characterId": "nagi_shiraishi",
+          "px": [
+            365,
+            880
+          ]
         }
       ],
       "interactions": [
@@ -519,6 +589,13 @@
           "px": [
             884,
             210
+          ]
+        },
+        {
+          "dialogueNodeId": "INN_PHOTO_FRAME",
+          "px": [
+            300,
+            760
           ]
         }
       ],
@@ -755,6 +832,14 @@
             455,
             1330
           ]
+        },
+        {
+          "spawnId": "ruri_cave_mouth",
+          "characterId": "ruri_nanase",
+          "px": [
+            270,
+            300
+          ]
         }
       ],
       "interactions": [
@@ -791,6 +876,20 @@
           "px": [
             255,
             620
+          ]
+        },
+        {
+          "dialogueNodeId": "WEST_SIGN",
+          "px": [
+            600,
+            1300
+          ]
+        },
+        {
+          "dialogueNodeId": "KUGA_BOOTH",
+          "px": [
+            610,
+            1230
           ]
         }
       ],
@@ -1622,6 +1721,34 @@
             760,
             900
           ]
+        },
+        {
+          "dialogueNodeId": "DARK_RACK",
+          "px": [
+            500,
+            705
+          ]
+        },
+        {
+          "dialogueNodeId": "DARK_TINS",
+          "px": [
+            350,
+            830
+          ]
+        },
+        {
+          "dialogueNodeId": "DARK_TANK",
+          "px": [
+            430,
+            760
+          ]
+        },
+        {
+          "dialogueNodeId": "DARK_DRAWER",
+          "px": [
+            760,
+            900
+          ]
         }
       ],
       "indoor": true,
@@ -1748,6 +1875,13 @@
           "px": [
             560,
             700
+          ]
+        },
+        {
+          "dialogueNodeId": "CH1_CLINIC_SIGN",
+          "px": [
+            600,
+            1080
           ]
         }
       ],
@@ -1972,6 +2106,27 @@
           "px": [
             760,
             370
+          ]
+        },
+        {
+          "dialogueNodeId": "CAVE_MARKS",
+          "px": [
+            768,
+            462
+          ]
+        },
+        {
+          "dialogueNodeId": "CAVE_CRACK",
+          "px": [
+            820,
+            600
+          ]
+        },
+        {
+          "dialogueNodeId": "CAVE_SPEAKER",
+          "px": [
+            632,
+            353
           ]
         }
       ],

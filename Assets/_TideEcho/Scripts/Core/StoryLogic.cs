@@ -24,6 +24,9 @@ namespace TideEcho
     ///          "rewind" 的 key 还可以是 Story（剧情强制回溯，默认不涨潮）
     ///          "travel"（key=区域 id，text=出生点 id；对话结束后带淡入淡出移动过去）
     ///
+    /// 推理板：条件 board / !board / boardFill / boardIs / !boardIs / word / !word / tonight；
+    ///         效果 word / tonight / deathLog / boardStrike / boardWrong / openBoard / openTonight（见 DeductionBoard）
+    ///
     /// 只读变量：day（日期）、minute（当天分钟数，22:00 = 1320），可用于条件。
     /// </summary>
     public static class StoryLogic
@@ -46,6 +49,7 @@ namespace TideEcho
             var state = game.State;
             var inventory = game.Inventory;
             string op = string.IsNullOrEmpty(c.op) ? ">=" : c.op;
+            if (DeductionBoard.TryCheck(c, out bool boardResult)) return boardResult;
 
             switch (op)
             {
@@ -178,7 +182,14 @@ namespace TideEcho
                     if (!string.IsNullOrEmpty(e.key) && !state.persistent.endingsSeen.Contains(e.key))
                         state.persistent.endingsSeen.Add(e.key);
                     break;
+                case "openBoard":
+                    DeductionPanel.OpenBoard();
+                    break;
+                case "openTonight":
+                    DeductionPanel.OpenTonight();
+                    break;
                 default:
+                    if (DeductionBoard.TryApply(e)) break;
                     Debug.LogWarning("[Tide Echo] 未知效果 op：" + e.op);
                     break;
             }

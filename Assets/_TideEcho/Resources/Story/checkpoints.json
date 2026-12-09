@@ -3,22 +3,17 @@
     {
       "id": "dock_arrival",
       "label": "码头·汽笛",
-      "decision": "先搜码头，还是直奔照相馆？",
+      "decision": "先去拿手电，还是先去码头找璃？",
       "crisis": "礁洞·潮位门",
       "rewindNodeId": "S01_00_LOOP_START",
       "need": 1,
       "clues": [
         {
-          "label": "照明（手电筒 / 旧相机）",
+          "label": "照明（码头的手电）",
           "conditions": [],
           "anyOf": [
             {
               "key": "flashlight",
-              "op": "item",
-              "value": 0
-            },
-            {
-              "key": "old_camera",
               "op": "item",
               "value": 0
             }
@@ -28,14 +23,14 @@
     },
     {
       "id": "darkroom_choice",
-      "label": "暗房·抉择",
-      "decision": "要不要告诉璃：她会在送潮夜失踪？",
+      "label": "暗房·底片",
+      "decision": "四张底片说明了什么？要不要告诉璃她会失踪？",
       "crisis": "西岸封锁",
-      "rewindNodeId": "S01_02_DARKROOM_REVISIT",
+      "rewindNodeId": "DARK_REVISIT",
       "need": 1,
       "clues": [
         {
-          "label": "说服莲司的证据（照片晾架的连拍 / 1996 年的胶卷）、巡逻告示，或者璃的礁石小路",
+          "label": "过西岸的办法：晾架上的照片 / 换班的时间 / 退潮的时间",
           "conditions": [],
           "anyOf": [
             {
@@ -44,18 +39,13 @@
               "value": 0
             },
             {
-              "key": "film_1996",
-              "op": "item",
+              "key": "B:1",
+              "op": "boardFill",
               "value": 0
             },
             {
-              "key": "patrol_notice",
-              "op": "item",
-              "value": 0
-            },
-            {
-              "key": "s00_believed",
-              "op": "flag",
+              "key": "B:2",
+              "op": "boardFill",
               "value": 0
             }
           ]
@@ -65,20 +55,15 @@
     {
       "id": "night_plan",
       "label": "入夜·约定",
-      "decision": "怎么去西岸：正面找莲司、穿旧仓库，还是等换班？",
-      "crisis": "西岸封锁",
+      "decision": "今晚怎么过西岸？",
+      "crisis": "礁洞·潮位门",
       "rewindNodeId": "NIGHT_PLAN",
       "need": 1,
       "clues": [
         {
-          "label": "按时赶到礁洞，或者带着撬棍",
+          "label": "撬棍（码头的木箱）",
           "conditions": [],
           "anyOf": [
-            {
-              "key": "late_to_cave",
-              "op": "!flag",
-              "value": 0
-            },
             {
               "key": "crowbar",
               "op": "item",
@@ -91,10 +76,10 @@
     {
       "id": "cave_gate",
       "label": "礁洞·潮位门前",
-      "decision": "让璃一起进礁洞，还是留在外面望风？",
+      "decision": "阀门先拧哪个？",
       "crisis": "礁洞·潮位门",
       "rewindNodeId": "CAVE_GATE_PLAN",
-      "need": 1,
+      "need": 0,
       "clues": []
     }
   ]

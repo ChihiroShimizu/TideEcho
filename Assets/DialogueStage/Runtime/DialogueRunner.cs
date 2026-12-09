@@ -44,6 +44,14 @@ namespace DialogueStage
         public event Action DialogueEnded;
 
         public DialogueNode CurrentNode => _currentNode;
+        /// <summary>当前显示到第几句（工具、自动测试用）。</summary>
+        public int CurrentLineIndex => _lineIndex;
+        /// <summary>正在等玩家选选项。</summary>
+        public bool IsAwaitingChoice => _awaitingChoice;
+        /// <summary>演出节拍（走位、等待）还在播，这时不能翻页。</summary>
+        public bool IsBeatPlaying => _beatPlaying;
+        /// <summary>当前能选的选项（已按条件过滤）。</summary>
+        public IReadOnlyList<DialogueChoice> VisibleChoices => _visibleChoices;
         public IReadOnlyDictionary<string, DialogueNode> Nodes => _nodes;
 
         private readonly Dictionary<string, DialogueNode> _nodes = new Dictionary<string, DialogueNode>();
@@ -299,7 +307,9 @@ namespace DialogueStage
 
             if (_visibleChoices.Count == 0)
             {
-                EndDialogue();
+                string next = _currentNode.next;
+                if (!string.IsNullOrEmpty(next) && next != "END") StartNode(next);
+                else EndDialogue();
                 return;
             }
 

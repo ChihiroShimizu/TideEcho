@@ -1,13 +1,266 @@
 {
   "deadlines": [
     {
+      "id": "ch1_kuga",
+      "day": 0,
+      "at": "16:40",
+      "until": "17:10",
+      "area": "harbor",
+      "node": "S01_01_KUGA",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "tl_seen_kuga",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_kuga_road",
+      "day": 0,
+      "at": "16:20",
+      "until": "16:45",
+      "area": "shop",
+      "node": "S01_01_KUGA_ROAD",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "tl_seen_kuga",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_quarrel",
+      "day": 0,
+      "at": "17:40",
+      "until": "18:10",
+      "area": "harbor",
+      "node": "S01_03_QUARREL",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ch1_masago_out",
+      "day": 0,
+      "at": "18:25",
+      "until": "18:35",
+      "area": "inn_exterior|inn",
+      "node": "S01_04_MASAGO_OUT",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ch1_door_sound",
+      "day": 0,
+      "at": "18:40",
+      "until": "18:55",
+      "area": "darkroom",
+      "node": "S01_04_DOOR_SOUND",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "s01_into_darkroom",
+          "op": "flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_alley",
+      "day": 0,
+      "at": "18:40",
+      "until": "18:55",
+      "area": "shop",
+      "node": "S01_04_ALLEY",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ch1_inn_early",
+      "day": 0,
+      "at": "19:00",
+      "until": "19:10",
+      "area": "inn",
+      "node": "S01_04_INN_EARLY",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ch1_dinner",
+      "day": 0,
+      "at": "19:10",
+      "until": "19:20",
+      "area": "inn",
+      "node": "S01_04_DINNER",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ch1_dinner_late",
+      "day": 0,
+      "at": "19:20",
+      "until": "20:00",
+      "area": "inn",
+      "node": "S01_04_DINNER_LATE",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "ch1_dinner",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_night_auto",
+      "day": 0,
+      "at": "21:30",
+      "until": "21:50",
+      "area": "darkroom",
+      "node": "NIGHT_PLAN",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "ch1_plan_made",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "night_go",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_ruri_go",
+      "day": 0,
+      "at": "21:50",
+      "until": "22:30",
+      "area": "darkroom|shop",
+      "node": "RURI_GO_NOW",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "ch1_plan_made",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "night_go",
+          "op": "!flag",
+          "value": 0
+        },
+        {
+          "key": "ruri_alone",
+          "op": "!flag",
+          "value": 0
+        },
+        {
+          "key": "ruri_sent_home",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "ch1_ruri_alone",
+      "day": 0,
+      "at": "21:50",
+      "until": "",
+      "area": "",
+      "node": "RURI_ALONE",
+      "conditions": [
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "ch1_plan_made",
+          "op": "flag",
+          "value": 0
+        },
+        {
+          "key": "night_go",
+          "op": "!flag",
+          "value": 0
+        },
+        {
+          "key": "ruri_sent_home",
+          "op": "!flag",
+          "value": 0
+        }
+      ]
+    },
+    {
       "id": "ch1_night",
       "day": 13,
       "at": "00:00",
       "node": "CH1_MISSED_NIGHT",
       "conditions": [
-        { "key": "loopIndex", "op": ">=", "value": 1 },
-        { "key": "ch1_cleared", "op": "!flag", "value": 0 }
+        {
+          "key": "loopIndex",
+          "op": ">=",
+          "value": 1
+        },
+        {
+          "key": "ch1_cleared",
+          "op": "!flag",
+          "value": 0
+        }
       ]
     }
   ]

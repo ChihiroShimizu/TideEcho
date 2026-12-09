@@ -103,8 +103,7 @@ namespace TideEcho.EditorTools
 
                 if (!ids.Add(node.id)) errors.Add("Duplicate dialogue node id: " + node.id);
                 if (node.lines == null || node.lines.Length == 0) errors.Add("Node has no lines: " + node.id);
-                if (node.useCinematic && !CriticalCinematicNodes.Contains(node.id))
-                    errors.Add("Only critical story nodes should use cinematic mode: " + node.id);
+                // v4 起，关键过场（进店、底片、入夜、门开了、死法）都用演出模式，不再限制只有几个节点能用。
                 if (node.cinematicBeats != null && node.lines != null && node.cinematicBeats.Length > node.lines.Length)
                     errors.Add("Node has more cinematic beats than dialogue lines: " + node.id);
             }

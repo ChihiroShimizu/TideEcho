@@ -67,20 +67,39 @@ namespace TideEcho.EditorTools
 
         private static GameObject Prefab(string id) => AssetDatabase.LoadAssetAtPath<GameObject>(NpcPrefabs + id + ".prefab");
 
+        private static DialogueCondition After(int h, int m) => C("minute", ">=", h * 60 + m);
+        private static DialogueCondition Before(int h, int m) => C("minute", "<", h * 60 + m);
+        private static DialogueCondition Loop0 => C("loopIndex", "==", 0);
+        private static DialogueCondition Never => C("loopIndex", "<", 0);
+
         private static void ConfigureNpcs(List<string> notes)
         {
             var db = AssetDatabase.LoadAssetAtPath<NpcSpawnDatabase>(NpcDb);
             var list = db.npcs != null ? db.npcs.ToList() : new List<NpcSpawnDefinition>();
 
-            // 照相馆外的璃：第一章跟她说完话就进暗房，之后在暗房里
-            var outside = list.FirstOrDefault(n => n.Key == "ruri_nanase");
-            if (outside != null) AddCondition(outside, C("s01_into_darkroom", "!flag"));
+            // 序章用的那几个（没有 spawnId 的）只在第 0 周目出现
+            foreach (var n in list.Where(n => string.IsNullOrEmpty(n.spawnId))) AddCondition(n, Loop0);
+            foreach (var key in new[] { "ruri_night", "masago_inn", "nagi_inn", "ruri_west", "wataru_west", "masago_fest" })
+            {
+                var n = list.FirstOrDefault(x => x.Key == key);
+                if (n != null) AddCondition(n, Loop0);
+            }
 
-            Upsert(list, "ruri_darkroom", "七濑璃", "ruri_nanase", "NPC_RURI_DARK", Loop1, C("s01_into_darkroom", "flag"), C("night_go", "!flag"));   // 璃一直在暗房等到出发
-            Upsert(list, "nagi_clinic", "白石凪", "nagi_shiraishi", "NPC_NAGI_CLINIC", Loop1, BeforeNight);
+            // ---- 第一章 v4 ----
+            // 序章：栈桥上的璃（16:20–17:00，说完话就走）
+            Upsert(list, "ruri_dock_s00", "七濑璃", "ruri_nanase", "S00_RURI_DOCK", Loop0, Before(17, 0), C("s00_ruri_dock", "!flag"));
+            // 第一章：栈桥上的璃
+            Upsert(list, "ruri_dock", "七濑璃", "ruri_nanase", "NPC_RURI_DOCK", Loop1, Before(17, 0), C("ch1_ruri_left", "!flag"));
+            Upsert(list, "kuga_dock", "久我莲司", "renji_kuga", "NPC_KUGA_DOCK", Loop1, After(16, 40), Before(17, 10));
+            Upsert(list, "masago_dock", "御堂真砂", "masago_mido", "MASAGO_DOCK_IDLE", Loop1, After(17, 40), Before(18, 0));
+            Upsert(list, "masago_dinner", "御堂真砂", "masago_mido", "NPC_MASAGO_DINNER", Loop1, After(19, 10), Before(21, 0));
+            Upsert(list, "nagi_dinner", "白石凪", "nagi_shiraishi", "NPC_NAGI_DINNER", Loop1, After(19, 10), Before(20, 0));
+            Upsert(list, "ruri_darkroom", "七濑璃", "ruri_nanase", "NPC_RURI_DARK", Loop1, C("s01_into_darkroom", "flag"), C("night_go", "!flag"));
+            Upsert(list, "nagi_clinic", "白石凪", "nagi_shiraishi", "NPC_NAGI_CLINIC", Loop1, After(20, 0), Before(23, 0));
             Upsert(list, "sawako_ward", "白石佐和子", "sawako_shiraishi", "NPC_SAWAKO", Loop1);
-            Upsert(list, "renji_west", "久我莲司", "renji_kuga", "NPC_RENJI_WEST", Loop1, C("west_pass", "!flag"), C("renji_away", "!flag"));
-            Upsert(list, "ruri_west_ch1", "七濑璃", "ruri_nanase", "NPC_RURI_WEST_CH1", Loop1, C("west_pass", "!flag"));
+            Upsert(list, "renji_west", "久我莲司", "renji_kuga", "NPC_RENJI_WEST", Loop1, C("west_pass", "!flag"), C("night_go", "flag"));
+            Upsert(list, "ruri_west_ch1", "七濑璃", "ruri_nanase", "NPC_RURI_WEST_CH1", Loop1, C("west_pass", "!flag"), C("night_go", "flag"));
+            Upsert(list, "ruri_cave_mouth", "七濑璃", "ruri_nanase", "NPC_RURI_CAVE_MOUTH", Loop1, C("west_pass", "flag"), C("ruri_inside", "!flag"));
             Upsert(list, "ruri_cave", "七濑璃", "ruri_nanase", "NPC_RURI_CAVE", Loop1, C("ruri_inside", "flag"));
 
             db.npcs = list.ToArray();
@@ -114,23 +133,65 @@ namespace TideEcho.EditorTools
             var db = AssetDatabase.LoadAssetAtPath<InteractionSpawnDatabase>(PointDb);
             var list = db.points != null ? db.points.ToList() : new List<InteractionSpawnDefinition>();
 
-            // 照片晾架改成看片台谜题：排对底片才拿到“航的移动路线”
-            Point(list, "PHOTO_DRYING_RACK", "照片晾架·看片台", "", Loop1);
+            // 序章才有的东西：第一章里不出现
+            foreach (var id in new[] { "DOCK_LOOK_AROUND", "HARBOR_WET_FOOTPRINTS", "BREAKWATER_LAMP", "TIDE_GAUGE", "WAREHOUSE_DOOR",
+                                       "LIGHTHOUSE_BLOCKADE", "CLINIC_NOTICE", "CLINIC_MEDICINE_CABINET", "SHRINE_APPROACH_LOCKED", "SHRINE_WATER_BASIN", "NPC_RURI" })
+            {
+                var def = list.FirstOrDefault(p => p.dialogueNodeId == id);
+                if (def != null) AddPointCondition(def, Loop0);
+            }
+            // 旧第一章的点：不用了
+            foreach (var id in new[] { "REWIND_TEST", "CROWBAR_CRATE", "CAMERA_ECHO_TRACE", "FLASH_BLUE_FILM", "S00_03_WATARU_PHOTO", "CAMERA_TUTORIAL",
+                                       "S00_04_DARKROOM_NEGATIVE", "S00_05_DARKROOM_NOTE", "DEVELOPER_TRAY", "PHOTO_DRYING_RACK", "WARD_RECORDER_OLD" })
+            {
+                var def = list.FirstOrDefault(p => p.dialogueNodeId == id);
+                if (def != null) def.showWhen = new[] { Never };
+            }
+
+            // 码头
+            Point(list, "GET_FLASHLIGHT", "渔协储物柜", "", Loop1, C("flashlight", "!item"));
+            Point(list, "GET_CROWBAR", "栈桥边的木箱", "", Loop1, C("crowbar", "!item"));
+            Point(list, "KUGA_PATROL_NOTICE", "告示板", "");
+            Point(list, "S00_01_CREW", "老岩", "", Before(18, 0));
+            Point(list, "CH1_CAT", "三花猫", "", Loop1);
+            Point(list, "AZHE_DOCK", "阿哲", "", Loop1, After(17, 0), Before(19, 0));
+            // 潮灯屋
+            Point(list, "INN_PHOTO_FRAME", "大厅相框", "", Loop1);
+            // 暗房
+            Point(list, "DARK_RACK", "看片台·晾架", "", Loop1);
+            Point(list, "DARK_TINS", "架子上的铁盒", "", Loop1);
+            Point(list, "DARK_TANK", "显影罐", "", Loop1);
+            Point(list, "DARK_DRAWER", "抽屉", "", Loop1);
+            // 诊所
+            Point(list, "CH1_CLINIC_SIGN", "门牌", "", Loop1, Before(20, 0));
             Point(list, "WARD_RECORDER", "床头的录音笔", "", Loop1);
-            Point(list, "WEST_WAREHOUSE", "旧渔具仓库后门", "", Loop1, C("west_pass", "!flag"));
-            Point(list, "WEST_SHADOW", "巡查亭边的阴影", "", Loop1, C("west_pass", "!flag"), C("patrol_notice", "item"));
-            Point(list, "WEST_REEF_PATH", "退潮的礁石小路", "", Loop1, C("west_pass", "!flag"), C("s00_believed", "flag"));
-            Point(list, "CAVE_ENTRANCE", "礁洞入口", "", Loop1, C("west_pass", "flag"));
-            // 礁洞里漆黑一片：阀门只有被手电（或相机闪光）照到才看得见、摸得着。
-            Lit(Point(list, "VALVE_LEFT", "锈死的阀门（左）", "", Loop1, C("valves_done", "!flag")));
+            // 西岸
+            Point(list, "WEST_SIGN", "潮位木牌", "", Loop1);
+            Point(list, "KUGA_BOOTH", "岗亭的窗口", "", Loop1);
+            Point(list, "WEST_WAREHOUSE", "西岸旧仓库", "", Loop1, C("west_pass", "!flag"));
+            Point(list, "WEST_SHADOW", "岗亭边的阴影", "", Loop1, C("west_pass", "!flag"));
+            Point(list, "WEST_REEF_PATH", "退潮的礁石滩", "", Loop1, C("west_pass", "!flag"));
+            Point(list, "CAVE_ENTRANCE", "礁洞入口", "", Loop1, C("west_pass", "flag"), C("ruri_inside", "!flag"));
+            Lit(Point(list, "REEF_MARK", "礁石上的白漆记号", "", C("west_pass", "!flag"), C("reef_mark_seen", "!flag")));
+            // 礁洞：黑的，只有手电照到才看得见
+            Lit(Point(list, "VALVE_LEFT", "阀门（左）", "", Loop1, C("valves_done", "!flag")));
             Lit(Point(list, "VALVE_MID", "阀门（中）", "", Loop1, C("valves_done", "!flag")));
             Lit(Point(list, "VALVE_RIGHT", "阀门（右）", "", Loop1, C("valves_done", "!flag")));
-            // 西岸礁石滩上的白漆记号：只有手电照到才显形（序章和第一章都能找到）。
-            Lit(Point(list, "REEF_MARK", "礁石上的白漆记号", "", C("west_pass", "!flag"), C("reef_mark_seen", "!flag")));
+            Lit(Point(list, "CAVE_MARKS", "洞壁的刻度", "", Loop1, C("valves_done", "!flag")));
+            Lit(Point(list, "CAVE_CRACK", "右边的裂缝", "", Loop1, C("valves_done", "!flag")));
+            Point(list, "CAVE_SPEAKER", "门边的扬声器", "", Loop1, C("valves_done", "!flag"));
 
             db.points = list.ToArray();
             EditorUtility.SetDirty(db);
             notes.Add("调查点 " + db.points.Length);
+        }
+
+        private static void AddPointCondition(InteractionSpawnDefinition def, DialogueCondition c)
+        {
+            var conds = def.showWhen != null ? def.showWhen.ToList() : new List<DialogueCondition>();
+            if (conds.Any(x => x.key == c.key && x.op == c.op && x.value == c.value)) return;
+            conds.Add(c);
+            def.showWhen = conds.ToArray();
         }
 
         private static void Lit(InteractionSpawnDefinition def)

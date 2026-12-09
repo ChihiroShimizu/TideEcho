@@ -118,6 +118,8 @@ namespace TideEcho
         public List<string> endingsSeen = new List<string>();
         /// <summary>每个回溯点最近一次到达时的快照（跨周目保留，存档一起写入）。</summary>
         public List<CheckpointSnapshot> checkpoints = new List<CheckpointSnapshot>();
+        /// <summary>推理板、词卡、「今晚」、死亡档案（跨周目）。</summary>
+        public DeductionState board = new DeductionState();
 
         public CheckpointSnapshot FindCheckpoint(string id)
         {

@@ -24,7 +24,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -39,7 +42,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -54,7 +60,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -69,7 +78,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -84,7 +96,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -99,7 +114,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -116,8 +134,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -134,8 +152,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -152,8 +170,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -170,8 +188,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -188,8 +206,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -206,8 +224,8 @@ MonoBehaviour:
     colliderRadius: 0.6
     showWhen:
     - key: loopIndex
-      op: '>='
-      value: 1
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -222,7 +240,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -238,19 +259,21 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u5DE1\u903B\u544A\u793A"
+  - displayName: "\u544A\u793A\u677F"
     position: {x: 1.05, y: 15.35, z: 0}
     dialogueNodeId: KUGA_PATROL_NOTICE
-    evidenceId: patrol_notice
-    notebookEntry: "\u7EBF\u7D22\uFF1A\u706F\u5854\u5C01\u9501\u7EBF\u6BCF\u5929
-      17:00 \u524D\u4F1A\u6362\u5C97\u3002"
-    hideHintAfterInteract: 1
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
@@ -269,7 +292,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -284,7 +310,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -299,7 +328,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: ==
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -314,37 +346,52 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: <
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u624B\u7535\u7B52"
+  - displayName: "\u6E14\u534F\u50A8\u7269\u67DC"
     position: {x: 1.05, y: -11.4, z: 0}
     dialogueNodeId: GET_FLASHLIGHT
-    evidenceId: flashlight
+    evidenceId: 
     notebookEntry: 
-    hideHintAfterInteract: 1
+    hideHintAfterInteract: 0
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: flashlight
+      op: '!item'
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u64AC\u68CD"
+  - displayName: "\u6808\u6865\u8FB9\u7684\u6728\u7BB1"
     position: {x: 3.925, y: 6.725, z: 0}
     dialogueNodeId: GET_CROWBAR
-    evidenceId: crowbar
+    evidenceId: 
     notebookEntry: 
-    hideHintAfterInteract: 1
+    hideHintAfterInteract: 0
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: crowbar
+      op: '!item'
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -359,7 +406,10 @@ MonoBehaviour:
     showIcon: 1
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: <
+      value: 0
     requiredTool: 1
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -374,7 +424,10 @@ MonoBehaviour:
     showIcon: 0
     iconScale: 0.22
     colliderRadius: 0.6
-    showWhen: []
+    showWhen:
+    - key: loopIndex
+      op: <
+      value: 0
     requiredTool: 3
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -390,24 +443,27 @@ MonoBehaviour:
     iconScale: 0.22
     colliderRadius: 0.6
     showWhen:
-    - key: minute
-      op: '>='
-      value: 1320
+    - key: loopIndex
+      op: <
+      value: 0
     requiredTool: 2
     hiddenUntilLit: 1
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u8239\u5458"
+  - displayName: "\u8001\u5CA9"
     position: {x: -0.075, y: -14.4, z: 0}
     dialogueNodeId: S00_01_CREW
     evidenceId: 
     notebookEntry: 
-    hideHintAfterInteract: 1
-    showIcon: 0
+    hideHintAfterInteract: 0
+    showIcon: 1
     iconScale: 0.22
-    colliderRadius: 0.7
-    showWhen: []
+    colliderRadius: 0.6
+    showWhen:
+    - key: minute
+      op: <
+      value: 1080
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
@@ -560,7 +616,7 @@ MonoBehaviour:
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u65E7\u6E14\u5177\u4ED3\u5E93\u540E\u95E8"
+  - displayName: "\u897F\u5CB8\u65E7\u4ED3\u5E93"
     position: {x: 302.64, y: -10.62, z: 0}
     dialogueNodeId: WEST_WAREHOUSE
     evidenceId: 
@@ -581,7 +637,7 @@ MonoBehaviour:
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u5DE1\u67E5\u4EAD\u8FB9\u7684\u9634\u5F71"
+  - displayName: "\u5C97\u4EAD\u8FB9\u7684\u9634\u5F71"
     position: {x: 302.64, y: -12.22, z: 0}
     dialogueNodeId: WEST_SHADOW
     evidenceId: 
@@ -597,15 +653,12 @@ MonoBehaviour:
     - key: west_pass
       op: '!flag'
       value: 0
-    - key: patrol_notice
-      op: item
-      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u9000\u6F6E\u7684\u7901\u77F3\u5C0F\u8DEF"
+  - displayName: "\u9000\u6F6E\u7684\u7901\u77F3\u6EE9"
     position: {x: 297.64, y: -10.22, z: 0}
     dialogueNodeId: WEST_REEF_PATH
     evidenceId: 
@@ -620,9 +673,6 @@ MonoBehaviour:
       value: 1
     - key: west_pass
       op: '!flag'
-      value: 0
-    - key: s00_believed
-      op: flag
       value: 0
     requiredTool: 0
     hiddenUntilLit: 0
@@ -645,12 +695,15 @@ MonoBehaviour:
     - key: west_pass
       op: flag
       value: 0
+    - key: ruri_inside
+      op: '!flag'
+      value: 0
     requiredTool: 0
     hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []
-  - displayName: "\u9508\u6B7B\u7684\u9600\u95E8\uFF08\u5DE6\uFF09"
+  - displayName: "\u9600\u95E8\uFF08\u5DE6\uFF09"
     position: {x: 898.2, y: 3.2181818, z: 0}
     dialogueNodeId: VALVE_LEFT
     evidenceId: 
@@ -731,6 +784,258 @@ MonoBehaviour:
       value: 0
     requiredTool: 0
     hiddenUntilLit: 1
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u4E09\u82B1\u732B"
+    position: {x: 2.425, y: 12.35, z: 0}
+    dialogueNodeId: CH1_CAT
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u963F\u54F2"
+    position: {x: 1.425, y: -0.9, z: 0}
+    dialogueNodeId: AZHE_DOCK
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: minute
+      op: '>='
+      value: 1020
+    - key: minute
+      op: <
+      value: 1140
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u5927\u5385\u76F8\u6846"
+    position: {x: 197.57, y: -0.36, z: 0}
+    dialogueNodeId: INN_PHOTO_FRAME
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u770B\u7247\u53F0\xB7\u667E\u67B6"
+    position: {x: 599.6929, y: 0.13571429, z: 0}
+    dialogueNodeId: DARK_RACK
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u67B6\u5B50\u4E0A\u7684\u94C1\u76D2"
+    position: {x: 598.6214, y: -0.75714284, z: 0}
+    dialogueNodeId: DARK_TINS
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u663E\u5F71\u7F50"
+    position: {x: 599.1929, y: -0.25714287, z: 0}
+    dialogueNodeId: DARK_TANK
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u62BD\u5C49"
+    position: {x: 601.55, y: -1.2571429, z: 0}
+    dialogueNodeId: DARK_DRAWER
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u95E8\u724C"
+    position: {x: 700.57, y: -3.56, z: 0}
+    dialogueNodeId: CH1_CLINIC_SIGN
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: minute
+      op: <
+      value: 1200
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u6F6E\u4F4D\u6728\u724C"
+    position: {x: 301.14, y: -11.52, z: 0}
+    dialogueNodeId: WEST_SIGN
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u5C97\u4EAD\u7684\u7A97\u53E3"
+    position: {x: 301.34, y: -10.12, z: 0}
+    dialogueNodeId: KUGA_BOOTH
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    requiredTool: 0
+    hiddenUntilLit: 0
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u6D1E\u58C1\u7684\u523B\u5EA6"
+    position: {x: 902.0455, y: 2.3818183, z: 0}
+    dialogueNodeId: CAVE_MARKS
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 1
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u53F3\u8FB9\u7684\u88C2\u7F1D"
+    position: {x: 902.5182, y: 1.1272727, z: 0}
+    dialogueNodeId: CAVE_CRACK
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 1
+    gazeSeconds: 0
+    gazeNodeId: 
+    gazeWhen: []
+  - displayName: "\u95E8\u8FB9\u7684\u626C\u58F0\u5668"
+    position: {x: 900.8091, y: 3.3727272, z: 0}
+    dialogueNodeId: CAVE_SPEAKER
+    evidenceId: 
+    notebookEntry: 
+    hideHintAfterInteract: 0
+    showIcon: 1
+    iconScale: 0.22
+    colliderRadius: 0.6
+    showWhen:
+    - key: loopIndex
+      op: '>='
+      value: 1
+    - key: valves_done
+      op: '!flag'
+      value: 0
+    requiredTool: 0
+    hiddenUntilLit: 0
     gazeSeconds: 0
     gazeNodeId: 
     gazeWhen: []

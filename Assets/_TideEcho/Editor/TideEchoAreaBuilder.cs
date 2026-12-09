@@ -73,7 +73,7 @@ namespace TideEcho.EditorTools
         }
 
         [Serializable] private class SpawnConfig { public string id; public float[] px; }
-        [Serializable] private class ExitConfig { public string id; public float[] rect; public string targetArea; public string targetSpawn; }
+        [Serializable] private class ExitConfig { public string id; public float[] rect; public string targetArea; public string targetSpawn; public DialogueStage.DialogueCondition[] openWhen; public string closedNode; }
         // spawnId：同一角色有多个日程位置时用来区分（对应 NpcSpawnDefinition.spawnId）；留空 = characterId。
         [Serializable] private class NpcConfig { public string characterId; public string spawnId; public float[] px; }
         [Serializable] private class InteractionConfig { public string dialogueNodeId; public float[] px; }
@@ -373,6 +373,8 @@ namespace TideEcho.EditorTools
                     var exit = go.AddComponent<AreaExit>();
                     exit.targetAreaId = e.targetArea;
                     exit.targetSpawnId = e.targetSpawn;
+                    exit.openWhen = e.openWhen != null && e.openWhen.Length > 0 ? e.openWhen : null;
+                    exit.closedNodeId = e.closedNode ?? "";
                 }
             }
 

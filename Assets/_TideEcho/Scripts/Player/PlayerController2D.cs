@@ -23,6 +23,11 @@ namespace TideEcho
         private ToolUseSystem _toolUse;
 
         public Direction4 Facing => _facing;
+        /// <summary>
+        /// 脚本驱动的走路方向（自动试玩等工具用）：不为零时按这个方向播走路动画。位置由调用方自己移动。
+        /// </summary>
+        [HideInInspector] public Vector2 scriptedWalk;
+        private bool _wasDirected;
 
         public static PlayerController2D Instance { get; private set; }
         /// <summary>本帧是否在移动 / 跑动（潜行的脚步声用）。</summary>
@@ -100,6 +105,32 @@ namespace TideEcho
         private void UpdateAnimation()
         {
             if (characterAnimator == null) return;
+
+            // 对话 / 演出进行中，动画交给演出（ReusableCinematicActor 播 walk_方向、转身、动作）。
+            // 这里每帧写 idle 会把演出里的走路动画盖掉，人物看起来就是在平移。
+            var director = ReusableCinematicDirector.Instance;
+            bool cinematic = director != null && director.IsActive;
+            if (DialogueManager.IsDialogueActive || cinematic)
+            {
+                // 普通对话框（不是演出）开始时停下脚步：按 E 时如果正在走，不要一直播走路
+                if (!_wasDirected && !cinematic) characterAnimator.SetAction("idle", _facing);
+                _wasDirected = true;
+                return;
+            }
+            if (_wasDirected)
+            {
+                // 演出结束：沿用演出最后的朝向，不要突然转回演出前的方向
+                _wasDirected = false;
+                var adapter = GetComponent<CharacterAnim2D.DialogueStageIntegration.CompositeAnimatorCinematicAdapter>();
+                if (adapter != null) _facing = adapter.facing;
+            }
+
+            if (scriptedWalk.sqrMagnitude > 0.0001f)
+            {
+                _facing = Direction4Util.FromVector(scriptedWalk, _facing);
+                characterAnimator.SetAction("walk", _facing);
+                return;
+            }
 
             bool moving = _moveInput.sqrMagnitude > 0.01f;
             bool running = moving && Input.GetKey(KeyCode.LeftShift);

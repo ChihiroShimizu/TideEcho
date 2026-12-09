@@ -122,6 +122,12 @@ namespace TideEcho.EditorTools
             GameEvents.RaiseAll();
         }
 
+        [MenuItem(Menu + "Autoplay: Chapter One · first-time, main path (x6)")] private static void AutoMain() => ChapterOneAutoplay.Run(6f, 1);
+        [MenuItem(Menu + "Autoplay: Chapter One · first-time, sees everything (x6)")] private static void AutoAll() => ChapterOneAutoplay.Run(6f, 2);
+        [MenuItem(Menu + "Autoplay: Chapter One · fast player (x6)")] private static void AutoFast() => ChapterOneAutoplay.Run(6f, 0);
+
+        [MenuItem(Menu + "Autoplay: Chapter One · first-time, main path (x6)", true)] [MenuItem(Menu + "Autoplay: Chapter One · first-time, sees everything (x6)", true)]
+        [MenuItem(Menu + "Autoplay: Chapter One · fast player (x6)", true)]
         [MenuItem(Menu + "Go: Shop Door", true)] [MenuItem(Menu + "Go: Shop Alley (clinic side)", true)]
         [MenuItem(Menu + "Go: Darkroom", true)] [MenuItem(Menu + "Go: Clinic", true)] [MenuItem(Menu + "Go: Inn Exterior", true)]
         [MenuItem(Menu + "Go: West Breakwater", true)] [MenuItem(Menu + "Go: Reef Cave", true)]

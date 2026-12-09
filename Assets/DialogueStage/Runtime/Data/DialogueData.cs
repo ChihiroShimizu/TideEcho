@@ -31,6 +31,8 @@ namespace DialogueStage
         public DialogueChoice[] choices;
         public DialogueBranch[] branches;
         public DialogueEffect[] effects;
+        /// <summary>台词说完、又没有可选的选项时，自动接到这个节点（多人轮流说话时不用每句都点“继续”）。</summary>
+        public string next;
     }
 
     /// <summary>演出节拍：一句台词之前，角色、镜头、画面要做的事。</summary>

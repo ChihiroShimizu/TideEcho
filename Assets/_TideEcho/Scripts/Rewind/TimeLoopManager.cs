@@ -115,7 +115,7 @@ namespace TideEcho
         {
             bool dialogueActive = DialogueManager.IsDialogueActive;
 
-            if (!_permanentlySealed && minutesPerRealSecond > 0f && !dialogueActive && !IsRewinding && !_rewindPending)
+            if (!_permanentlySealed && minutesPerRealSecond > 0f && !dialogueActive && !IsRewinding && !_rewindPending && !StoryUi.ModalOpen && !InventoryPanelController.IsOpen)
             {
                 _minuteAccumulator += Time.deltaTime * minutesPerRealSecond;
                 int whole = Mathf.FloorToInt(_minuteAccumulator);
