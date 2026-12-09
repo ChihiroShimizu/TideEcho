@@ -1,14 +1,14 @@
-# 《潮汐回声》旧地图剧情变体
+# Tide Echo: story variants of the old maps
 
-七个 PNG 都以对应的原始地图为依据，尺寸为 1086×1448 px。建议保留原图作为默认状态，按事件切换本包的同编号变体。
+All seven PNGs are based on the corresponding original map and are 1086×1448 px. Keep the original as the default state and switch to the variant with the same number for each event.
 
-| 原图 | 场景 |
+| Original | Scene |
 | --- | --- |
-| 02 | 真结局清晨；S06-01 的 1996 错位 |
-| 04 | S06-01 照相馆外的旧照与蓝雾 |
-| 05 | 尾声“记忆修复”展览 |
-| 07 | S06-04 神社参道的岛民与潮雾 |
-| 08 | S03-05、S05-03 下层观测室门前，附五个独立发光锚点 |
-| 09 | S05-04 航的三扇门 |
+| 02 | True ending morning; the 1996 displacement in S06-01 |
+| 04 | Old photos and blue fog outside the photo shop in S06-01 |
+| 05 | The "memory restoration" exhibition in the epilogue |
+| 07 | Islanders and tide fog on the shrine approach in S06-04 |
+| 08 | In front of the lower observation room door in S03-05 and S05-03, with five separate glowing anchors |
+| 09 | Wataru's three doors in S05-04 |
 
-对齐检测使用整张图的边缘相似度估计平移。光照、雾和新增道具会影响相似度，交互热区、覆盖关系和碰撞仍需在原工程中确认。
+Alignment was estimated as a translation from whole-image edge similarity. Lighting, fog and new props affect the similarity, so interaction hotspots, overlap and collision still need to be checked in the original project.

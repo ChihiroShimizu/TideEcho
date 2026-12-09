@@ -1,59 +1,60 @@
 # Water2D
 
-给手绘 2D 地图（俯视角 / 斜俯视角）里的水面加上动态效果。不依赖任何游戏代码，整个文件夹复制到别的 Unity 项目就能用（Built-in 渲染管线）。
+Animated water for hand-painted 2D maps (top-down or three-quarter view). It does not depend on any game code. Copy the whole folder into another Unity project to use it (Built-in Render Pipeline).
 
-**水面本身：**
-- **折射：** 原画上的水纹跟着波浪扭动。
-- **焦散：** 水下细碎的光纹。
-- **天光反射：** 跟着天色变化。
-- **阳光碎闪：** 天越亮越明显。
-- **岸边泡沫：** 在遮罩的软边上，随浪起伏。
-- **雨点涟漪。**
+**The water surface:**
+- **Refraction:** the painted ripples sway with the waves.
+- **Caustics:** fine patterns of light under the water.
+- **Sky reflection:** follows the color of the sky.
+- **Sun glints:** sparse patches of sparkle that get stronger as the sky gets brighter.
+- **Shore foam:** on the soft edge of the mask, rising and falling with the waves.
+- **Rain ripples:** small rings that spread and fade, only on open water.
 
-**倒影：**
-- **灯光倒影：** 灯在水面上拉出一条被小浪切碎的竖直光带，灯旁的水面闪光。需要一张光照贴图，例如 Lumen2D 的。
-- **角色倒影：** 角色走到水边时，水里出现上下翻转、随波摇晃、越远越淡的倒影。
+**Reflections:**
+- **Light reflections:** a lamp draws a vertical streak on the water, broken up by small waves, with sparkle near the lamp. Needs a light map, for example Lumen2D's.
+- **Character reflections:** when a character walks to the water's edge, an upside-down reflection appears in the water, swaying with the waves and fading with distance.
 
-## 文件
+## Files
 
-| 路径 | 说明 |
+| Path | Description |
 |---|---|
-| `Runtime/WaterSurface2D.cs` | 挂在地图的 SpriteRenderer 上，配一张水面遮罩 |
-| `Runtime/WaterReflection2D.cs` | 挂在角色或物体上，生成水中倒影 |
-| `Runtime/Water2DGlobals.cs` | 全局参数：天色、雨量、光照贴图 |
-| `Runtime/WaterNoise.cs` | 程序生成的噪声贴图 |
-| `Runtime/Resources/Water2D/*.shader` | 水面、灯光倒影、角色倒影三个 shader |
-| `Editor/WaterMaskBaker.cs` | 按颜色从原画生成水面遮罩 |
-| `Integrations/Lumen2D/` | 可选：接 Lumen2D 的光照贴图和天色。没用 Lumen2D 时删掉这个文件夹 |
+| `Runtime/WaterSurface2D.cs` | Put it on the map's SpriteRenderer together with a water mask |
+| `Runtime/WaterReflection2D.cs` | Put it on a character or object to create its reflection in the water |
+| `Runtime/Water2DGlobals.cs` | Global settings: sky color, rain, light map |
+| `Runtime/WaterNoise.cs` | Procedurally generated noise texture |
+| `Runtime/Resources/Water2D/*.shader` | Three shaders: water surface, light reflections, character reflections |
+| `Editor/WaterMaskBaker.cs` | Generates a water mask from the painting by color |
+| `Editor/Water2DDebugMenu.cs` | `Tools/Water2D/Log Status`: prints what is active (Play Mode) |
+| `Integrations/Lumen2D/` | Optional: connects Lumen2D's light map and sky color. Delete this folder if you do not use Lumen2D |
 
-## 用法
+## Usage
 
-1. **准备遮罩：** 一张和地图对齐的灰度图，白色是水。边缘要柔和（模糊 8–12 像素），岸边泡沫就画在这圈渐变上。
-   - 可以用 **Tools / Water2D / Water Mask Baker** 按颜色自动生成。夜景或屋顶也是蓝色的图，要用「包含矩形」限定范围，再在画图软件里修。
-   - 遮罩的导入设置：sRGB 关、不生成 Mipmap、Clamp。生成工具会自动设好。
-2. **挂水面：** 在地图的 SpriteRenderer 上加 `WaterSurface2D`，填 `waterMask`，用 `ApplyPreset` 或 Inspector 调外观。
-   - 预设有 `SeaDay`、`SeaNight`、`CavePool`、`Pond`。
-3. **挂倒影：** 在角色上加 `WaterReflection2D`。
-4. **（可选）全局参数：** 每帧设置一次。
+1. **Prepare a mask:** a grayscale image aligned with the map, where white is water. Keep the edge soft (blur it by 8–12 pixels); the shore foam is drawn on that gradient.
+   - **Tools / Water2D / Water Mask Baker** can generate one by color. On night scenes, or maps with blue roofs, limit it with the "include rectangle" and then touch it up in a paint program.
+   - Mask import settings: sRGB off, no mipmaps, Clamp. The baker sets these for you.
+2. **Add the water:** add `WaterSurface2D` to the map's SpriteRenderer, set `waterMask`, and tune the look with `ApplyPreset` or the Inspector.
+   - Presets: `SeaDay`, `SeaNight`, `CavePool`, `Pond`.
+3. **Add reflections:** add `WaterReflection2D` to characters.
+4. **(Optional) global settings:** set these once per frame.
 
 ```csharp
-Water2DGlobals.SetSky(skyColor, brightness01);   // 天光反射和碎闪的强弱
-Water2DGlobals.SetRain(isRaining ? 1f : 0f);      // 雨点涟漪
-Water2DGlobals.SetLightTexture(lightRT, flipY);   // 屏幕空间光照贴图 → 灯光倒影
+Water2DGlobals.SetSky(skyColor, brightness01);   // strength of sky reflection and glints
+Water2DGlobals.SetRain(isRaining ? 1f : 0f);      // rain ripples
+Water2DGlobals.SetLightTexture(lightRT, flipY);   // screen-space light map → light reflections
 ```
 
-用 Lumen2D 的话，在主相机上加 `LumenWaterBridge`，这三项会自动设好。
+With Lumen2D, add `LumenWaterBridge` to the main camera and all three are set for you.
 
-## 排序
+## Sorting
 
-| 层 | 排序 | 说明 |
+| Layer | Order | Notes |
 |---|---|---|
-| 水面层 | 地图排序 + `surfaceOrderOffset`（默认 +1） | 画在角色之下 |
-| 灯光倒影层 | `overlaySortingLayer` / `overlayOrder`（默认 Default / 30001） | 加法叠加，要排在全屏光照合成之后（Lumen2D 的合成是 30000），这样夜里没被照亮的地方也能看到灯的倒影 |
-| 角色倒影 | 源 Sprite 排序 + `orderOffset`（默认 −1） | 只在当前水面遮罩里显示 |
+| Water surface | map order + `surfaceOrderOffset` (+1 by default) | Drawn under characters |
+| Light reflections | `overlaySortingLayer` / `overlayOrder` (Default / 30001 by default) | Additive. It must come after the full-screen lighting composite (Lumen2D's is at 30000) so lamp reflections still show in unlit areas at night |
+| Character reflections | source sprite order + `orderOffset` (−1 by default) | Only visible inside the current water mask |
 
-## 小贴士
+## Tips
 
-- **水不动、全黑或画成方块：** 先看 Console 有没有「找不到 shader」。shader 必须在 `Resources/Water2D/` 下，打包时才会被带上。
-- **泡沫太宽或太窄：** 调 `foamWidth`，或者重新生成遮罩时改柔化半径。
-- **倒影位置不对：** 倒影以源 Sprite 的最低点为镜面。角色脚下有阴影或留白时，用 `mirrorOffset` 微调。
+- **Water doesn't move, is black, or shows up as a rectangle:** check the Console for "shader not found". The shaders must be under `Resources/Water2D/` to be included in builds.
+- **Foam too wide or too narrow:** adjust `foamWidth`, or regenerate the mask with a different blur radius.
+- **Reflection in the wrong place:** the mirror line is the lowest point of the source sprite. If a character has a shadow or empty space under the feet, adjust it with `mirrorOffset`.

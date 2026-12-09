@@ -1,34 +1,35 @@
 # DialogueStage
 
-数据驱动的对话 + 演出系统。不依赖任何游戏代码，整个文件夹复制到别的 Unity 项目就能用。依赖 uGUI（`com.unity.ugui`）。
+A data-driven dialogue and cinematic staging system. It does not depend on any game code. Copy the whole folder into another Unity project to use it. Requires uGUI (`com.unity.ugui`).
 
-## 内容
+## Contents
 
-| 路径 | 说明 |
+| Path | Description |
 |---|---|
-| `Runtime/Data/DialogueData.cs` | 数据结构：节点、台词、选项、分支、条件、效果、演出节拍 |
-| `Runtime/DialogueRunner.cs` | 对话流程：读 JSON、分支跳转、翻页、选项、键盘操作 |
-| `Runtime/DialogueInterfaces.cs` | 和项目对接的接口：`IDialogueHooks`、`IPortraitProvider`、`IDialogueView`、`ICinematicCamera`、`ICinematicActorAnimation` |
-| `Runtime/UI/ReusableDialogueView.cs` | uGUI 对话框（说话人、正文、立绘、选项） |
-| `Runtime/Cinematics/ReusableCinematicDirector.cs` | 演出导演：遮幅、字幕、闪光、按节拍操作角色和镜头 |
-| `Runtime/Cinematics/ReusableCinematicActor.cs` | 演出角色：走位、转向、动作、事件 |
+| `Runtime/Data/DialogueData.cs` | Data types: nodes, lines, choices, branches, conditions, effects, cinematic beats |
+| `Runtime/DialogueRunner.cs` | Dialogue flow: reading JSON, branching, paging, choices, keyboard input |
+| `Runtime/DialogueInterfaces.cs` | Interfaces your project implements: `IDialogueHooks`, `IPortraitProvider`, `IDialogueView`, `ICinematicCamera`, `ICinematicActorAnimation` |
+| `Runtime/UI/ReusableDialogueView.cs` | uGUI dialogue box (speaker, text, portrait, choices) |
+| `Runtime/Cinematics/ReusableCinematicDirector.cs` | Cinematic director: letterbox, subtitles, flashes, moving characters and the camera beat by beat |
+| `Runtime/Cinematics/ReusableCinematicActor.cs` | Cinematic actor: moving, turning, actions, events |
 
-## 最少接入步骤
+## Minimum setup
 
-1. **对话框：** 场景里放一个 Canvas，搭好对话框，挂 `ReusableDialogueView`，把 Text / Image / Button 拖进去。
-2. **流程组件：** 挂 `DialogueRunner`，填 `dialogueJson` 和 `view`。
-3. **游戏规则：** 实现 `IDialogueHooks`，赋给 `runner.Hooks`。
-4. **开始对话：** 调 `runner.StartNode("节点id")`。
+1. **Dialogue box:** add a Canvas to the scene, build a dialogue box, add `ReusableDialogueView` and drag in its Text / Image / Button references.
+   Optionally set `portraitRoot` to the portrait frame; it is hidden for lines without a portrait (narration).
+2. **Flow component:** add `DialogueRunner` and set `dialogueJson` and `view`.
+3. **Game rules:** implement `IDialogueHooks` and assign it to `runner.Hooks`.
+4. **Start a dialogue:** call `runner.StartNode("nodeId")`.
 
-### 3. 游戏规则：IDialogueHooks
+### Step 3. Game rules: IDialogueHooks
 
-条件和效果的含义完全由项目决定，对话系统只负责在对的时机调用：
+What conditions and effects mean is entirely up to your project. The dialogue system only calls them at the right moments:
 
 ```csharp
 public class MyHooks : IDialogueHooks
 {
-    public bool CheckConditions(DialogueCondition[] cs) { /* key / op / value 怎么判断 */ return true; }
-    public void ApplyEffects(DialogueEffect[] es) { /* op / key / value / text 怎么执行 */ }
+    public bool CheckConditions(DialogueCondition[] cs) { /* how to evaluate key / op / value */ return true; }
+    public void ApplyEffects(DialogueEffect[] es) { /* how to run op / key / value / text */ }
     public string ExpandText(string text) => text.Replace("{name}", playerName);
     public void OnNodeStarted(DialogueNode node) { }
     public void OnMissingNode(string id) => Debug.LogWarning(id);
@@ -37,29 +38,30 @@ public class MyHooks : IDialogueHooks
 runner.Hooks = new MyHooks();
 ```
 
-调用时机：
+When they are called:
 
-- 进入节点时，先按顺序检查 `branches`，第一个满足的分支直接跳走；没有跳走才执行节点的 `effects`。
-- 选中选项时，执行选项的 `effects`。
-- 演出节拍开始时，执行节拍的 `effects`。
+- On entering a node, `branches` are checked in order and the first one that matches jumps straight to its target. Only if no branch jumps are the node's `effects` applied.
+- When a choice is picked, its `effects` are applied.
+- When a cinematic beat starts, its `effects` are applied.
+- When a node's last line is done and it has no visible choices, the runner continues to `next` if it is set (useful for back-and-forth conversations split into one node per speaker); otherwise the dialogue ends.
 
-## 立绘
+## Portraits
 
-- 默认从 Resources 读：`Portraits/{角色id}/{角色id}_portrait_{表情}`。路径格式在 `DialogueRunner.portraits.pathFormat` 里改。
-- 找不到表情时，先查别名表（默认 annoyed→angry、worried→sad），再退回 neutral。
-- 想用别的方式取立绘（Addressables、图集），实现 `IPortraitProvider`，赋给 `runner.PortraitProvider`。
+- By default portraits are loaded from Resources: `Portraits/{characterId}/{characterId}_portrait_{emotion}`. Change the format in `DialogueRunner.portraits.pathFormat`.
+- If an emotion is missing, the alias table is checked first (by default annoyed→angry, worried→sad), then it falls back to neutral.
+- To load portraits another way (Addressables, sprite atlases), implement `IPortraitProvider` and assign it to `runner.PortraitProvider`.
 
-## 演出
+## Cinematics
 
-节点的 `useCinematic` 为 true 时，用 `ReusableCinematicDirector` 显示：上下遮幅、镜头跟随。`cinematicBeats[i]` 在第 i 句台词之前播放。
+When a node has `useCinematic: true`, it is shown through `ReusableCinematicDirector`: letterbox bars and a following camera. `cinematicBeats[i]` plays before line i.
 
 ```json
 {
   "id": "S01_ARRIVE",
   "useCinematic": true,
-  "speaker": "璃",
+  "speaker": "Ruri",
   "characterId": "ruri_nanase",
-  "lines": ["……你回来干什么。"],
+  "lines": ["...Why did you come back."],
   "cinematicBeats": [
     { "actor": "ruri", "moveToPosition": true, "moveTo": {"x": 3, "y": -2, "z": 0},
       "moveSeconds": 1.2, "waitSeconds": 1.2 }
@@ -67,36 +69,37 @@ runner.Hooks = new MyHooks();
 }
 ```
 
-节拍字段：
+Beat fields:
 
-| 类别 | 字段 |
+| Category | Fields |
 |---|---|
-| 位置 | `setPosition`、`position`（瞬移）；`moveToPosition`、`moveTo`、`moveSeconds`（走过去） |
-| 朝向 | `face`（down / left / right / up）；`lookAtPosition`、`lookAt` |
-| 动作 | `action`（一次性动作）；`cue`（触发角色上配置的 UnityEvent） |
-| 镜头与画面 | `cameraTarget`（镜头跟谁，默认跟 actor）；`effect`（echo / dark / memory / tide / flash 闪一下） |
-| 显隐与等待 | `showActor`、`hideActor`；`waitSeconds`（节拍后等几秒再出台词，走位时设成和 moveSeconds 一样） |
-| 效果 | `effects`（交给 Hooks） |
+| Position | `setPosition`, `position` (teleport); `moveToPosition`, `moveTo`, `moveSeconds` (walk there) |
+| Facing | `face` (down / left / right / up); `lookAtPosition`, `lookAt` |
+| Actions | `action` (one-shot action); `cue` (fires a UnityEvent configured on the actor) |
+| Camera and screen | `cameraTarget` (who the camera follows, the actor by default); `effect` (a short echo / dark / memory / tide / flash effect) |
+| Visibility and timing | `showActor`, `hideActor`; `waitSeconds` (seconds to wait after the beat before the line appears; when walking, set it to the same value as `moveSeconds`) |
+| Effects | `effects` (passed to the hooks) |
 
-### 角色
+### Actors
 
-- 角色挂 `ReusableCinematicActor`，`actorId` 就是节拍里的 `actor`。玩家用 `"player"`。
-- 也可以设置 `ReusableCinematicDirector.ActorResolver` 自定义查找。
-- 动画通过同一物体上的 `ICinematicActorAnimation` 播放。用 CharacterAnim2D 的话，挂 `CompositeAnimatorCinematicAdapter` 就行。
-- 走位默认只走横竖两段（`axisAlignedMoves`），每段播对应方向的 `walk`，到达后播 `idle`。
+- Characters carry `ReusableCinematicActor`. Its `actorId` is the beat's `actor`. Use `"player"` for the player.
+- You can also set `ReusableCinematicDirector.ActorResolver` to look actors up yourself.
+- Animation is played through an `ICinematicActorAnimation` on the same object. With CharacterAnim2D, add `CompositeAnimatorCinematicAdapter`.
+- By default actors only move in two straight segments (`axisAlignedMoves`). Each segment plays `walk` in its direction, and `idle` plays on arrival.
 
-### 镜头
+### Camera
 
-实现 `ICinematicCamera`（`Target` 的读写，以及演出结束时的 `RestoreDefaultTarget`），赋给 `ReusableCinematicDirector.DefaultCameraRig`。
+Implement `ICinematicCamera` (a readable and writable `Target`, plus `RestoreDefaultTarget` for when the cinematic ends) and assign it to `ReusableCinematicDirector.DefaultCameraRig`.
 
-## 键盘
+## Keyboard
 
-- 翻页：`continueKeys`，默认空格、回车、E。
-- 选项：数字键 1–9。
-- 关掉：`enableKeyboardInput = false`。
+- Next page: `continueKeys`, Space, Enter and E by default.
+- Choices: number keys 1–9.
+- To turn keyboard input off: `enableKeyboardInput = false`.
 
-## 事件与状态
+## Events and state
 
-- `runner.NodeStarted` / `runner.DialogueEnded`：节点开始、对话结束时触发。
-- `DialogueRunner.IsDialogueActive`：当前有没有对话在进行。
-- `DialogueRunner.LastClosedFrame`：对话结束的那一帧。同一帧里的按键可以据此忽略，避免一键两用。
+- `runner.NodeStarted` / `runner.DialogueEnded`: fired when a node starts and when a dialogue ends.
+- `DialogueRunner.IsDialogueActive`: whether a dialogue is currently running.
+- `DialogueRunner.LastClosedFrame`: the frame the last dialogue ended on. Use it to ignore a key press in that same frame so one key does not trigger two things.
+- `runner.CurrentNode`, `CurrentLineIndex`, `IsAwaitingChoice`, `IsBeatPlaying`, `VisibleChoices`: read-only state for tools and automated tests.

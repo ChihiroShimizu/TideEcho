@@ -1,7 +1,7 @@
-# 《潮汐回声》角色美术
+# Tide Echo: character art
 
-精灵图为透明 128×128 px，文件从 01 开始。四个朝向为 down、up、left、right。整身帧和横排条带可直接切片，条带每格 128 px。站立基准为大致 x=64、接地 y=120，部分姿态按头颈和身体中线校准，回声体离地且带透明度。
+Sprites are transparent 128×128 px, numbered from 01. The four directions are down, up, left and right. Full-body frames and horizontal strips can be sliced directly; each strip cell is 128 px. The standing anchor is roughly x=64 with the feet at y=120. Some poses are aligned to the head, neck and body center line. Echo characters float above the ground and are semi-transparent.
 
-长动作由专门的连续帧和关键姿态组合完成，部分次要动作使用整身姿态补间，运行中的步幅、轮廓与手持细节仍需试跑。岛民男女各有两套常规配色，以及独立的 1996 年便装。新增对白立绘为 1024×1024 px 透明 PNG。
+Long actions combine dedicated frame sequences with key poses. Some minor actions are tweened between full-body poses; stride, silhouette and held-item details in motion still need test runs. Male and female islanders each have two regular color schemes plus separate 1996 casual clothes. The new dialogue portraits are 1024×1024 px transparent PNGs.
 
-PNG 尺寸、色彩模式与完整文件路径见 asset_manifest.csv。素材尚未在游戏项目内联调。
+PNG sizes, color modes and full file paths are listed in asset_manifest.csv. The assets have not yet been tested together inside the game project.

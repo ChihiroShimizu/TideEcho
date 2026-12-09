@@ -1,5 +1,5 @@
-# 《潮汐回声》Demo 美术
+# Tide Echo: demo art
 
-包含 6 张基础地图及事件变体、CG 07–13 及补充图、全 38 项基础图标和对应变体、P0 界面图层及特效。白色／黑色可走草图仅为 Demo 初步草图。底片的时钟按 16:20、16:47、17:14、17:41 绘制，交互时间请按剧本绑定。
+Contains 6 base maps with event variants, CG 07–13 plus extras, all 38 base icons with their variants, P0 UI layers, and effects. The white/black walkable sketches are only rough drafts for the demo. The clocks on the film negatives are drawn at 16:20, 16:47, 17:14 and 17:41; bind the interaction times according to the script.
 
-PNG 尺寸、色彩模式与完整文件路径见 asset_manifest.csv。素材尚未在游戏项目内联调。
+PNG sizes, color modes and full file paths are listed in asset_manifest.csv. The assets have not yet been tested together inside the game project.

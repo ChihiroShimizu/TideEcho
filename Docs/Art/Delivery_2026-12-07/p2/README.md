@@ -1,5 +1,5 @@
-# 《潮汐回声》第四章至尾声美术
+# Tide Echo: art for chapter 4 to the epilogue
 
-地图采用 1086×1448 px，剧情 CG 采用 1920×1080 px。02、04、05、07、08、09 的完整剧情变体收录在独立的旧地图变体包中；本包也提供相关道具和特效叠层。
+Maps are 1086×1448 px; story CGs are 1920×1080 px. The full story variants of maps 02, 04, 05, 07, 08 and 09 are in the separate pack of old-map variants; this pack also contains the related props and effect overlays.
 
-PNG 尺寸、色彩模式与完整文件路径见 asset_manifest.csv。素材尚未在游戏项目内联调。
+PNG sizes, color modes and full file paths are listed in asset_manifest.csv. The assets have not yet been tested together inside the game project.
