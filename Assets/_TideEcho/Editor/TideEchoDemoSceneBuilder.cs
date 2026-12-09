@@ -1695,6 +1695,7 @@ namespace TideEcho.EditorTools
             dialogueView.speakerText = speaker;
             dialogueView.bodyText = body;
             dialogueView.portraitImage = portrait;
+            dialogueView.portraitRoot = portraitFrame;
             dialogueView.continueButton = continueButton;
             dialogueView.choiceContainer = choicePanel;
             dialogueView.choiceRoot = choiceRoot.transform;

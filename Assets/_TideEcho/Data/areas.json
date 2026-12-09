@@ -242,7 +242,11 @@
           "i": 0.7,
           "mode": "night"
         }
-      ]
+      ],
+      "water": {
+        "mask": "Assets/_TideEcho/Art/Maps/Water/harbor_water.png",
+        "preset": "sea_day"
+      }
     },
     {
       "id": "shop",
@@ -437,7 +441,11 @@
           "i": 0.8,
           "mode": "night"
         }
-      ]
+      ],
+      "water": {
+        "mask": "Assets/_TideEcho/Art/Maps/Water/shop_water.png",
+        "preset": "sea_day"
+      }
     },
     {
       "id": "inn",
@@ -1011,7 +1019,11 @@
           "i": 1.0,
           "mode": "night"
         }
-      ]
+      ],
+      "water": {
+        "mask": "Assets/_TideEcho/Art/Maps/Water/west_night_water.png",
+        "preset": "sea_night"
+      }
     },
     {
       "id": "festival",
@@ -1532,7 +1544,11 @@
           "i": 0.8,
           "mode": "night"
         }
-      ]
+      ],
+      "water": {
+        "mask": "Assets/_TideEcho/Art/Maps/Water/inn_exterior_water.png",
+        "preset": "sea_night"
+      }
     },
     {
       "id": "darkroom",
@@ -2052,7 +2068,11 @@
           "mode": "always",
           "flicker": 0.1
         }
-      ]
+      ],
+      "water": {
+        "mask": "Assets/_TideEcho/Art/Maps/Water/reef_cave_water.png",
+        "preset": "cave_pool"
+      }
     }
   ]
 }

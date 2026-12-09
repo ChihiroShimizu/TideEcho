@@ -15,6 +15,8 @@ namespace DialogueStage
         public Text speakerText;
         public Text bodyText;
         public Image portraitImage;
+        [UnityEngine.Tooltip("可选：肖像外框。旁白等没有肖像的台词会把整个外框一起隐藏，而不是留一个空框。")]
+        public GameObject portraitRoot;
         public Button continueButton;
         public GameObject choiceContainer;
         public Transform choiceRoot;
@@ -81,6 +83,7 @@ namespace DialogueStage
             portraitImage.sprite = portrait;
             portraitImage.preserveAspect = true;
             portraitImage.gameObject.SetActive(portrait != null);
+            if (portraitRoot != null) portraitRoot.SetActive(portrait != null);
         }
 
         public void ClearChoices()

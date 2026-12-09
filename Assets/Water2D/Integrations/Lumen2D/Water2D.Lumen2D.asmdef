@@ -1,0 +1,17 @@
+{
+    "name": "Water2D.Lumen2D",
+    "rootNamespace": "Water2D.Lumen2DIntegration",
+    "references": [
+        "Water2D.Runtime",
+        "Lumen2D.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

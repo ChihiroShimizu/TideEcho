@@ -133,6 +133,9 @@ namespace Lumen2D
                 if (_renderer == null) _renderer = go.AddComponent<SpriteRenderer>();
                 _block = new MaterialPropertyBlock();
             }
+            // 运行中重新编译脚本后，私有字段里的 Transform 会被保留，属性块不会，所以单独补上。
+            if (_block == null) _block = new MaterialPropertyBlock();
+            if (_renderer == null) _renderer = _visual.GetComponent<SpriteRenderer>();
             if (_visual.gameObject.layer != layer) _visual.gameObject.layer = layer;
             if (material != null && _renderer.sharedMaterial != material) _renderer.sharedMaterial = material;
             if (_builtShape != shape || (shape == LumenLightShape.Cone && !Mathf.Approximately(_builtCone, coneAngle)) || _renderer.sprite == null)

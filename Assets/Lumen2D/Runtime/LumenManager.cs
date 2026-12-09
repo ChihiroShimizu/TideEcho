@@ -36,6 +36,8 @@ namespace Lumen2D
         /// <summary>天空亮度 0–1（灯笼什么时候亮之类用）。</summary>
         public float SkyLevel { get; private set; } = 1f;
         public Color Ambient { get; private set; } = Color.white;
+        /// <summary>屏幕空间的光照贴图（只有灯光，不含环境光），和主相机画面对齐。其他系统（如水面倒影）可以读它。</summary>
+        public RenderTexture LightTexture => _rt;
         public LumenZone CurrentZone => _forcedZone != null ? _forcedZone : _autoZone;
 
         private static readonly List<LumenLight> Lights = new List<LumenLight>();

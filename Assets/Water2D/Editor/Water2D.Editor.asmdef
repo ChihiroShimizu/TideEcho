@@ -1,0 +1,18 @@
+{
+    "name": "Water2D.Editor",
+    "rootNamespace": "Water2D.EditorTools",
+    "references": [
+        "Water2D.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

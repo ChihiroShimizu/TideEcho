@@ -64,6 +64,7 @@ namespace TideEcho.EditorTools
             [Tooltip("室内：不下雨不起雾。")]
             public bool indoor;
             public LightingConfig lighting;
+            public WaterConfig water;
             public LightConfig[] lights;
             public SpawnConfig[] spawns;
             public ExitConfig[] exits;
@@ -77,6 +78,8 @@ namespace TideEcho.EditorTools
         [Serializable] private class NpcConfig { public string characterId; public string spawnId; public float[] px; }
         [Serializable] private class InteractionConfig { public string dialogueNodeId; public float[] px; }
         // 亮度（Lumen2D）：区域能吃到多少天光 + 最低亮度；灯的位置 / 半径用地图像素。
+        // 水面（Water2D）：遮罩和地图对齐，白 = 水；preset = sea_day / sea_night / cave_pool / pond。
+        [Serializable] private class WaterConfig { public string mask; public string preset = "sea_day"; }
         [Serializable] private class LightingConfig { public float skyExposure = 1f; public float floor = 0.03f; public string tint = ""; }
         [Serializable]
         private class LightConfig
@@ -90,6 +93,22 @@ namespace TideEcho.EditorTools
             public float angle = 60f;
             public float dir = 270f;
             public float flicker;
+        }
+
+        private static void BuildWater(GameObject background, SpriteRenderer renderer, AreaConfig a, StringBuilder report)
+        {
+            if (a.water == null || string.IsNullOrEmpty(a.water.mask)) return;
+            Water2D.EditorTools.WaterMaskBaker.ConfigureMaskImport(a.water.mask);
+            var mask = AssetDatabase.LoadAssetAtPath<Texture2D>(a.water.mask);
+            if (mask == null)
+            {
+                report.AppendLine("✗ " + a.id + "：找不到水面遮罩 " + a.water.mask);
+                return;
+            }
+            var water = background.AddComponent<Water2D.WaterSurface2D>();
+            water.target = renderer;
+            water.waterMask = mask;
+            water.ApplyPreset(Water2D.WaterStyle.TryParsePreset(a.water.preset, out var preset) ? preset : Water2D.WaterStyle.Preset.SeaDay);
         }
 
         private static void BuildLighting(GameObject root, MapArea area, AreaConfig a, int width, int height, float ppu)
@@ -270,6 +289,7 @@ namespace TideEcho.EditorTools
             renderer.sprite = sprite;
             renderer.sortingOrder = -100;
             area.background = renderer;
+            BuildWater(background, renderer, a, report);
 
             // 碰撞：遮罩里不可行走的格子 + 地图外一圈
             var gridGo = new GameObject("Collision");

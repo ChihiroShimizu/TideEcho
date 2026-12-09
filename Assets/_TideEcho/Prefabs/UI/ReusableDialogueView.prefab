@@ -211,6 +211,7 @@ MonoBehaviour:
   speakerText: {fileID: 193441360886826143}
   bodyText: {fileID: 7357274725216650002}
   portraitImage: {fileID: 1479354839813870643}
+  portraitRoot: {fileID: 3030067796251377911}
   continueButton: {fileID: 7570314204154111649}
   choiceContainer: {fileID: 1998313770236781713}
   choiceRoot: {fileID: 1657884241412092137}
